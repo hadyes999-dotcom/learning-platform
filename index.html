@@ -40,6 +40,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 <script>
 window.__resolvePackAudio=(function(){
   var blobCache={},packCache={},packOrder=[],scriptCache={};
+  var PACK_PARTS=[4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,4,4,4,4,4,4,5,4,4,4,4,4,4,5,4,4,4,4,5,4,4,4,4];
   function pad(i){return (i<10?"0":"")+i;}
   function rememberPack(i,buf){
     if(packCache[i])return;
@@ -82,11 +83,17 @@ window.__resolvePackAudio=(function(){
     try{embedded=embeddedPack(pack);}catch(e){embedded=null;}
     if(embedded){rememberPack(pack,embedded);return Promise.resolve(sliceFrom(embedded,offset,length));}
     if(!scriptCache[pack]){
-      scriptCache[pack]=fetch("assets/audio/pack-"+pad(pack)+".txt").then(function(res){
-        if(!res.ok)throw new Error("audio pack HTTP "+res.status);
-        return res.text();
-      }).then(function(t){
-        var buf=decodeBase64(t.replace(/\s+/g,""));
+      var partCount=PACK_PARTS[pack]||1,partReqs=[];
+      for(var pi=0;pi<partCount;pi++){
+        (function(part){
+          partReqs.push(fetch("assets/audio/pack-"+pad(pack)+"-"+part+".txt").then(function(res){
+            if(!res.ok)throw new Error("audio pack part HTTP "+res.status);
+            return res.text();
+          }));
+        })(pi);
+      }
+      scriptCache[pack]=Promise.all(partReqs).then(function(texts){
+        var buf=decodeBase64(texts.join("").replace(/\s+/g,""));
         rememberPack(pack,buf);
         return buf;
       });
