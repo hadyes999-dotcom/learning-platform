@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hady Yousef — Data Analyst | Visual Designer | Trainer</title>
+<meta name="description" content="Interactive portfolio: Excel & Power BI dashboards, SLA reporting, executive presentations and visual design. Remote from Egypt.">
+<meta property="og:title" content="Hady Yousef — Turning complex data into clear decisions">
+<meta property="og:description" content="Data Analyst | Presentation & Visual Designer | Trainer. Interactive demo dashboard, case studies and selected work.">
+<style>
+:root{--navy:#0a1628;--ink:#14181f;--ivory:#f5f2eb;--copper:#b87333;--gold:#c9a86a;--teal:#1f7a72;--mut:#5b6472;--line:#e3ded2;--card:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--ivory)}
+.sans,nav,.btn,.kpi b,.tag,select,label{font-family:Helvetica,Arial,sans-serif}
+nav{position:sticky;top:0;z-index:9;background:rgba(10,22,40,.96);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;flex-wrap:wrap;gap:10px}
+nav b{letter-spacing:.18em}nav a{color:#e8e2d4;text-decoration:none;margin-left:18px;font-size:14px}nav a:hover{color:var(--gold)}
+.hero{background:radial-gradient(900px 500px at 85% 10%,#1d3a5f,var(--navy) 60%);color:#fff;padding:84px 5vw 64px}
+.eyebrow{letter-spacing:.28em;color:var(--gold);font-family:Helvetica,Arial,sans-serif;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,72px);line-height:1.05;margin:16px 0;max-width:900px}h1 em{color:var(--gold)}
+.hero p{font-size:clamp(17px,2vw,21px);color:#d8dee9;max-width:760px;line-height:1.6}
+.btn{display:inline-block;background:var(--copper);color:#fff;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:700;margin:14px 10px 0 0}
+.btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:44px}
+.proof div{border:1px solid #ffffff2a;border-radius:14px;padding:18px;background:#ffffff0d}
+.proof b{font-size:32px;color:var(--gold);display:block;font-family:Helvetica,Arial,sans-serif}
+section{padding:72px 5vw;max-width:1280px;margin:auto}
+h2{font-size:clamp(30px,4vw,46px);margin:8px 0 12px}.sub{color:var(--mut);font-size:18px;line-height:1.6;max-width:820px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 10px 30px #0a16280d}
+.card h3{margin:0 0 10px;font-size:21px}.card p{color:var(--mut);line-height:1.65}
+.num{font-family:Helvetica,Arial,sans-serif;color:var(--copper);font-weight:800;letter-spacing:.15em;font-size:12px}
+.learn{margin-top:22px;background:var(--navy);color:#fff;border-radius:18px;padding:24px}
+.tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 14px;margin:6px 6px 0 0;font-size:13px}
+.dark{background:var(--ink);color:#fff;max-width:none}.dark .inner{max-width:1280px;margin:auto}.dark .sub{color:#c6ccd6}
+.filters{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0}label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#c6ccd6}
+select{display:block;margin-top:6px;padding:11px 14px;border-radius:10px;border:1px solid #ffffff33;background:#1e242e;color:#fff;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.kpi{background:#1e242e;border:1px solid #ffffff1f;border-radius:16px;padding:20px}.kpi span{color:#aeb6c2;font-family:Helvetica,Arial,sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
+.kpi b{display:block;font-size:36px;margin-top:8px;color:#fff}.kpi i{color:var(--gold);font-style:normal}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:18px}
+.chart{background:#1e242e;border:1px solid #ffffff1f;border-radius:16px;padding:22px}.chart h3{margin-top:0}
+.bar-row{display:grid;grid-template-columns:92px 1fr 44px;align-items:center;gap:10px;margin:12px 0;font-family:Helvetica,Arial,sans-serif;font-size:13px}
+.track{height:16px;background:#ffffff14;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:99px;transition:width .5s}
+svg{width:100%;height:190px}.note{color:#9aa3b1;font-size:14px}
+.case h3{font-size:23px}.case dl{margin:0}.case dt{font-family:Helvetica,Arial,sans-serif;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);margin-top:14px}
+.case dd{margin:4px 0 0;color:var(--mut);line-height:1.6}
+.mock{height:170px;border-radius:14px;margin-bottom:18px;padding:18px;color:#fff;font-family:Helvetica,Arial,sans-serif}
+.m1{background:linear-gradient(135deg,#0a1628,#1f7a72)}.m2{background:linear-gradient(135deg,#2b2118,#b87333)}.m3{background:linear-gradient(135deg,#1c1c22,#5b4a8a)}.m4{background:linear-gradient(135deg,#12263a,#c9a86a)}
+.mock b{font-size:28px;display:block}.mock span{opacity:.85}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:30px}
+.step{border-top:3px solid var(--copper);padding-top:16px}.step b{font-size:20px}.step p{color:var(--mut);line-height:1.6}
+footer{background:var(--navy);color:#d8dee9;padding:56px 5vw;text-align:center}footer a{color:var(--gold)}
+@media(max-width:640px){nav a{margin-left:10px;font-size:13px}.hero{padding-top:56px}section{padding:52px 5vw}}
+</style></head><body>
+<nav><b>HADY YOUSEF</b><div><a href="#expertise">Expertise</a><a href="#demo">Live Demo</a><a href="#cases">Case Studies</a><a href="#work">Work</a><a href="#about">About</a><a href="https://www.linkedin.com/in/hadye9">LinkedIn</a></div></nav>
+<header class="hero"><div class="eyebrow">Data Analyst · Presentation &amp; Visual Designer · Trainer</div>
+<h1>Turning complex data into <em>clear decisions.</em></h1>
+<p>I turn messy operational data into Excel &amp; Power BI dashboards, SLA reports and executive presentations managers actually use. Alexandria-based, working remotely from Egypt in Arabic and English.</p>
+<a class="btn" href="#demo">Try the live demo</a><a class="btn ghost" href="https://www.linkedin.com/in/hadye9">Connect on LinkedIn</a>
+<div class="proof"><div><b>1,000+</b>service requests tracked into SLA reports &amp; dashboards</div><div><b>100–150</b>team members scheduled and coordinated</div><div><b>Since 2022</b>administration &amp; professional data analysis</div><div><b>Excel · Power BI</b>reporting, dashboards &amp; executive decks</div></div></header>
+
+<section id="expertise"><div class="eyebrow">Expertise</div><h2>Analysis, reporting and design — one workflow.</h2>
+<p class="sub">Most reports fail at the last mile: the number is right, but nobody acts on it. I connect the data work to the decision — clean data, honest KPIs, and visuals a manager reads in seconds.</p>
+<div class="grid">
+<div class="card"><span class="num">01</span><h3>Data Analysis &amp; BI</h3><p>Operational analysis, KPI design and business reporting that starts from the decision, not the chart.</p></div>
+<div class="card"><span class="num">02</span><h3>Advanced Excel Reporting</h3><p>Structured workbooks, live formulas, data cleaning, validation and SLA/backlog tracking systems.</p></div>
+<div class="card"><span class="num">03</span><h3>Power BI Dashboards</h3><p>Executive dashboards with clear hierarchy, honest scales and filters that answer real questions.</p></div>
+<div class="card"><span class="num">04</span><h3>Operations &amp; Process</h3><p>Scheduling, workload control and process optimisation for teams of 100–150 people.</p></div>
+<div class="card"><span class="num">05</span><h3>Presentations</h3><p>Executive decks that compress dense material without losing a single fact that matters.</p></div>
+<div class="card"><span class="num">06</span><h3>Visual Design &amp; Documents</h3><p>Visual identity, social design, video editing, and professional Word/PDF documentation.</p></div>
+</div>
+<div class="learn"><b class="sans">Currently learning</b><p style="color:#c6ccd6">Building depth in the modern data stack — shown honestly as in-progress, not claimed as expertise.</p>
+<span class="tag">SQL</span><span class="tag">Python for Data Analysis</span><span class="tag">DAX &amp; Power Query</span><span class="tag">Tableau</span><span class="tag">Statistics</span></div></section>
+
+<section class="dark" id="demo"><div class="inner"><div class="eyebrow">Interactive Demonstration</div>
+<h2>Don't take my word for it. Filter it yourself.</h2>
+<p class="sub">A working operations dashboard built with local data and vanilla JavaScript — the same thinking I apply in Excel and Power BI: KPIs first, filters that matter, charts that stay honest.</p>
+<div class="filters">
+<label>Team<select id="fTeam"><option value="all">All teams</option></select></label>
+<label>Status<select id="fStatus"><option value="all">All statuses</option><option>Resolved</option><option>In progress</option><option>Overdue</option></select></label>
+<label>Period<select id="fPeriod"><option value="all">Full period</option><option value="early">Months 1–3</option><option value="late">Months 4–6</option></select></label>
+</div>
+<div class="kpis">
+<div class="kpi"><span>Requests</span><b id="kTotal">–</b></div>
+<div class="kpi"><span>SLA met</span><b id="kSla">–</b></div>
+<div class="kpi"><span>Avg. resolution</span><b id="kAvg">–</b></div>
+<div class="kpi"><span>Open backlog</span><b id="kBack">–</b></div>
+</div>
+<div class="charts">
+<div class="chart"><h3>Requests by team</h3><div id="bars"></div></div>
+<div class="chart"><h3>Monthly trend — requests vs SLA %</h3><svg id="trend" viewBox="0 0 520 190" role="img" aria-label="Monthly trend chart"></svg></div>
+</div>
+<p class="note">Demonstration — fictional data, generated locally in your browser. No external APIs, no tracking.</p>
+</div></section>
+
+<section id="cases"><div class="eyebrow">Case Studies</div><h2>How the work actually happens.</h2>
+<p class="sub">Capability case studies based on my real workflow. Results are framed as what the system enables — never invented client outcomes.</p>
+<div class="grid">
+<article class="card case"><h3>Excel SLA Reporting System</h3><dl><dt>Problem</dt><dd>1,000+ service requests tracked across scattered sheets; overdue items surfaced too late.</dd><dt>Approach</dt><dd>One structured workbook: validated entry, live status formulas, ageing buckets, conditional alerts.</dd><dt>Tools</dt><dd>Excel — tables, formulas, conditional formatting, data validation.</dd><dt>Value</dt><dd>Backlog and SLA risk visible at a glance, every day, without manual recounting.</dd></dl></article>
+<article class="card case"><h3>Power BI Executive Dashboard</h3><dl><dt>Problem</dt><dd>Correct numbers, unread reports — managers asked for the same figures in meetings.</dd><dt>Approach</dt><dd>Decision-first layout: five questions before the first chart, KPI cards, drill-down filters.</dd><dt>Tools</dt><dd>Power BI, Excel data modelling.</dd><dt>Value</dt><dd>A dashboard that answers “what changed, who owns it, what now?” in under a minute.</dd></dl></article>
+<article class="card case"><h3>Scheduling &amp; Backlog Control</h3><dl><dt>Problem</dt><dd>Coordinating 100–150 people with shifting demand and no single source of truth.</dd><dt>Approach</dt><dd>Central schedule, capacity view, exception flags and a weekly review rhythm.</dd><dt>Tools</dt><dd>Excel, Access records, structured reporting.</dd><dt>Value</dt><dd>Coverage gaps spotted before they become service failures.</dd></dl></article>
+<article class="card case"><h3>Executive Presentation Redesign</h3><dl><dt>Problem</dt><dd>Dense, text-heavy decks that buried the decision under detail.</dd><dt>Approach</dt><dd>One message per slide, visual hierarchy, numbers as headlines, appendix for depth.</dd><dt>Tools</dt><dd>PowerPoint, visual design system.</dd><dt>Value</dt><dd>The same facts, understood in one read — by design, not by luck.</dd></dl></article>
+</div></section>
+
+<section id="work"><div class="eyebrow">Selected Work</div><h2>Dashboards, decks and design.</h2>
+<div class="grid">
+<div class="card"><div class="mock m1"><span>OPERATIONS</span><b>SLA Dashboard</b><span>KPI cards · ageing · alerts</span></div><h3>Operations Reporting</h3><p>Excel &amp; Power BI reporting systems for service operations.</p></div>
+<div class="card"><div class="mock m2"><span>EXECUTIVE</span><b>Decision Decks</b><span>One message per slide</span></div><h3>Presentation Design</h3><p>Board-ready decks that respect the reader's time.</p></div>
+<div class="card"><div class="mock m3"><span>VISUAL</span><b>Design Systems</b><span>Identity · social · print</span></div><h3>Visual Design</h3><p>Six years of design across digital and print.</p></div>
+<div class="card"><div class="mock m4"><span>VIDEO</span><b>Motion &amp; Editing</b><span>Short-form · documentary</span></div><h3>Video Editing</h3><p>Edited stories with pacing, titles and sound design.</p></div>
+</div>
+<div class="steps">
+<div class="step"><b>1 · Understand</b><p>The decision first: who acts, on what number, by when.</p></div>
+<div class="step"><b>2 · Clean</b><p>Duplicates out, structure in, validation at entry.</p></div>
+<div class="step"><b>3 · Analyse</b><p>KPIs that measure the operation, not vanity.</p></div>
+<div class="step"><b>4 · Visualise</b><p>Hierarchy, honest scales, one-read clarity.</p></div>
+<div class="step"><b>5 · Decide</b><p>Every report ends with an owner and a next step.</p></div>
+</div></section>
+
+<section id="about"><div class="eyebrow">About</div><h2>Hady Yousef</h2>
+<p class="sub">Data Analyst, Presentation &amp; Visual Designer and Trainer based in Alexandria, Egypt, working remotely worldwide. Since 2022 I have run administration and professional data analysis — scheduling teams of 100–150 and turning 1,000+ service requests into SLA reports and dashboards in Excel and Power BI. I also train people to do the same: clear data, clear visuals, clear decisions.</p>
+<div class="grid">
+<div class="card"><h3>Education</h3><p>Benha University — LL.B. 2022 · Postgraduate Diploma in Private Law 2024 · Postgraduate Diploma in Arbitration 2025 · LL.M. 2025 (Very Good).</p></div>
+<div class="card"><h3>Certifications</h3><p>DataCamp — Associate Data Analyst (Oct 2026) · Data Analyst (Nov 2026).</p></div>
+<div class="card"><h3>Working together</h3><p>Remote, Arabic &amp; English. Dashboards, reporting systems, executive decks and visual design.</p><a class="btn" href="https://www.linkedin.com/in/hadye9">Message me on LinkedIn</a></div>
+</div></section>
+<footer><b class="sans" style="letter-spacing:.18em">HADY YOUSEF</b><p>Turning complex data into clear decisions · Remote from Egypt</p><p><a href="https://www.linkedin.com/in/hadye9">linkedin.com/in/hadye9</a></p><p>© Hady Yousef</p></footer>
+<script>
+// Fictional demonstration dataset — generated deterministically, no external data.
+const teams=["Support","Operations","Logistics","Quality"];
+let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+const rows=[];
+for(let m=1;m<=6;m++)for(const t of teams){const n=38+Math.floor(rnd()*46);
+ for(let i=0;i<n;i++){const r=rnd();const status=r<.72?"Resolved":r<.9?"In progress":"Overdue";
+ rows.push({month:m,team:t,status,days:+(0.6+rnd()*5.4).toFixed(1),sla:status==="Resolved"&&rnd()<.88});}}
+const sel=document.getElementById('fTeam');teams.forEach(t=>{const o=document.createElement('option');o.textContent=t;sel.appendChild(o)});
+function filtered(){const t=sel.value,s=document.getElementById('fStatus').value,p=document.getElementById('fPeriod').value;
+ return rows.filter(r=>(t==="all"||r.team===t)&&(s==="all"||r.status===s)&&(p==="all"||(p==="early"?r.month<=3:r.month>3)));}
+function render(){const d=filtered(),res=d.filter(r=>r.status==="Resolved");
+ document.getElementById('kTotal').textContent=d.length.toLocaleString();
+ document.getElementById('kSla').innerHTML=res.length?Math.round(100*res.filter(r=>r.sla).length/res.length)+"<i>%</i>":"–";
+ document.getElementById('kAvg').innerHTML=res.length?(res.reduce((a,r)=>a+r.days,0)/res.length).toFixed(1)+"<i> days</i>":"–";
+ document.getElementById('kBack').textContent=d.filter(r=>r.status!=="Resolved").length.toLocaleString();
+ const counts=teams.map(t=>({t,n:d.filter(r=>r.team===t).length})),mx=Math.max(1,...counts.map(c=>c.n));
+ document.getElementById('bars').innerHTML=counts.map(c=>`<div class="bar-row"><span>${c.t}</span><div class="track"><div class="fill" style="width:${100*c.n/mx}%"></div></div><span>${c.n}</span></div>`).join('');
+ const months=[1,2,3,4,5,6].map(m=>{const md=d.filter(r=>r.month===m),mr=md.filter(r=>r.status==="Resolved");
+  return{m,n:md.length,sla:mr.length?100*mr.filter(r=>r.sla).length/mr.length:0}});
+ const maxN=Math.max(1,...months.map(x=>x.n));
+ const pts=months.map((x,i)=>`${40+i*88},${160-130*x.n/maxN}`).join(' ');
+ const pts2=months.map((x,i)=>`${40+i*88},${160-1.3*x.sla}`).join(' ');
+ document.getElementById('trend').innerHTML=
+  `<line x1="40" y1="160" x2="500" y2="160" stroke="#ffffff33"/><polyline points="${pts}" fill="none" stroke="#c9a86a" stroke-width="3"/><polyline points="${pts2}" fill="none" stroke="#2ea89c" stroke-width="3"/>`+
+  months.map((x,i)=>`<circle cx="${40+i*88}" cy="${160-130*x.n/maxN}" r="4" fill="#c9a86a"/><text x="${32+i*88}" y="182" fill="#aeb6c2" font-size="12" font-family="Helvetica">M${x.m}</text>`).join('')+
+  `<text x="40" y="18" fill="#c9a86a" font-size="12" font-family="Helvetica">— Requests</text><text x="140" y="18" fill="#2ea89c" font-size="12" font-family="Helvetica">— SLA %</text>`;}
+['fTeam','fStatus','fPeriod'].forEach(id=>document.getElementById(id).addEventListener('change',render));render();
+</script></body></html>
