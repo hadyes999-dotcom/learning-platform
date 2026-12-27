@@ -1,0 +1,30 @@
+// Executive Revenue & Operations Intelligence — DAX measures (Power BI-ready model)
+// Tables: fact_requests, dim_date, dim_team, dim_region, dim_sla_policy
+// Relationships: fact_requests[date_key] -> dim_date[date_key]; [department] -> dim_team; [region] -> dim_region; [priority] -> dim_sla_policy
+
+Total Requests = COUNTROWS ( fact_requests )
+Closed Requests = CALCULATE ( [Total Requests], fact_requests[status] = "Closed" )
+Open Backlog = [Total Requests] - [Closed Requests]
+SLA Met Requests = CALCULATE ( [Closed Requests], fact_requests[sla_met] = TRUE () )
+SLA % = DIVIDE ( [SLA Met Requests], [Closed Requests] )
+SLA % YTD = CALCULATE ( [SLA %], DATESYTD ( dim_date[date] ) )
+SLA % PY = CALCULATE ( [SLA %], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+SLA % MoM pts =
+VAR _cur = [SLA %]
+VAR _prev = CALCULATE ( [SLA %], DATEADD ( dim_date[date], -1, MONTH ) )
+RETURN IF ( NOT ISBLANK ( _prev ), ( _cur - _prev ) * 100 )
+SLA % YoY pts = IF ( NOT ISBLANK ( [SLA % PY] ), ( [SLA %] - [SLA % PY] ) * 100 )
+Median Resolution h = MEDIANX ( FILTER ( fact_requests, fact_requests[status] = "Closed" ), fact_requests[resolution_h] )
+Cost per Ticket = DIVIDE ( SUM ( fact_requests[cost_usd] ), [Total Requests] )
+Penalty Exposure = SUM ( fact_requests[penalty_usd] )
+Penalty per Breach = DIVIDE ( [Penalty Exposure], [Closed Requests] - [SLA Met Requests] )
+Backlog 0-7d = CALCULATE ( [Open Backlog], DATEDIFF ( fact_requests[created_at], TODAY (), DAY ) <= 7 )
+Backlog 8-30d = CALCULATE ( [Open Backlog], DATEDIFF ( fact_requests[created_at], TODAY (), DAY ) > 7, DATEDIFF ( fact_requests[created_at], TODAY (), DAY ) <= 30 )
+Backlog 31-90d = CALCULATE ( [Open Backlog], DATEDIFF ( fact_requests[created_at], TODAY (), DAY ) > 30, DATEDIFF ( fact_requests[created_at], TODAY (), DAY ) <= 90 )
+Backlog 90d+ = CALCULATE ( [Open Backlog], DATEDIFF ( fact_requests[created_at], TODAY (), DAY ) > 90 )
+Rolling 30d SLA % =
+VAR _max = MAX ( dim_date[date] )
+RETURN CALCULATE ( [SLA %], DATESINPERIOD ( dim_date[date], _max, -30, DAY ) )
+Region SLA Rank = RANKX ( ALL ( dim_region[region] ), [SLA %],, DESC, DENSE )
+Department SLA Rank = RANKX ( ALL ( dim_team[department] ), [SLA %],, DESC, DENSE )
+Target Gap pts = ( [SLA %] - AVERAGE ( dim_team[target_sla_pct] ) / 100 ) * 100
