@@ -290,6 +290,16 @@ section,footer#contact{transition:background-color 1.1s ease}
  .bar-row{grid-template-columns:64px minmax(0,1fr) 50px}
 }
 @media(prefers-reduced-motion:reduce){.coral-cta{transition:none}}
+
+/* screenshot fix: no crop, no floating captions, balanced media */
+.gallery img{aspect-ratio:16/9!important;object-fit:contain!important;background:#0a0f18}
+.gallery figure:hover img{transform:none}
+.ba img{aspect-ratio:16/9!important;object-fit:contain!important;background:#111}
+.poster-row img{aspect-ratio:4/5!important;object-fit:contain!important;background:#100B0A}
+.creative-grid img{aspect-ratio:16/10;object-fit:contain;background:#0d1117}
+.showcase-fig img{object-fit:contain}
+figure{box-shadow:0 24px 60px rgba(0,0,0,.35)}
+@media(max-width:700px){.poster-row{max-width:400px}.gallery{grid-template-columns:minmax(0,1fr)!important}section{padding-bottom:96px}}
 </style></head><body>
 <div id="cursor"></div><div id="bar"></div>
 <nav><a href="#top">HADY YOUSEF</a><div><a href="#works">CORE WORK</a><a href="#data">DATA &amp; BI</a><a href="#code">CODE</a><a href="#slides">PRESENTATIONS</a><a href="#design">DESIGN</a><a href="#video">VIDEO</a><a href="#services">SERVICES</a></div><a href="#contact">CONTACT</a></nav><div class="mnav"><a href="#works">WORK</a><a href="#data">DATA</a><a href="#design">DESIGN</a><a href="#video">VIDEO</a><a href="#services">SERVICES</a><a href="#contact">CONTACT</a></div>
@@ -439,7 +449,7 @@ FROM d ORDER BY sla_pct;
 <div class="skill"><h3>CODE &amp; DATABASES</h3><ul><li class="learn">SQL</li><li class="learn">Python</li><li>Microsoft Access</li><li>VBA</li></ul></div>
 <div class="skill"><h3>PRESENTATION</h3><ul><li>Presentation Design</li><li>Microsoft PowerPoint</li></ul></div><div class="skill"><h3>CREATIVE STUDIO</h3><ul><li>Graphic Design</li><li>Brand Identity</li><li>Video Editing</li><li>Motion Graphics</li></ul></div>
 </div>
-<p class="lede reveal" style="margin-top:36px">Proof map: Data Analysis, Excel, KPI Reporting, Dashboards, Reporting → Project 01 · Power BI, Data Visualization → Project 02 · SQL, Python → Project 03 · Presentation Design, PowerPoint → Project 04 · Access, VBA → Project 03 downloads (VBA module + Access-ready schema) · Graphic Design, Brand Identity → Section 05 Meridian identity &amp; campaign · Video Editing, Motion Graphics → Section 06 product film &amp; vertical reel.</p>
+<p class="lede reveal" style="margin-top:36px">Proof map: Data Analysis, Excel, KPI Reporting, Dashboards, Reporting → Project 1 · Power BI, Data Visualization → Project 2 · SQL, Python → Project 3 · Presentation Design, PowerPoint → Project 4 · Access, VBA → Project 3 downloads (VBA module + Access-ready schema) · Graphic Design, Brand Identity → Section 5 Meridian identity &amp; campaign · Video Editing, Motion Graphics → Section 6 product film &amp; vertical reel.</p>
 <p class="lede reveal" style="margin-top:20px">Professional experience, in context: since 2022 I track 1,000+ service requests into SLA reports and dashboards — intake, owner, deadline, breach follow-up — and build workforce schedules for teams of 100–150. The five core projects above are demonstration builds on fictional data; that operating routine is the real experience behind them. Benha University law degrees and DataCamp data credentials.</p></section>
 
 <section id="services"><div class="room-num reveal">08</div><h2 class="reveal">Start with<br>the outcome.</h2>
@@ -447,9 +457,9 @@ FROM d ORDER BY sla_pct;
 <div class="dls reveal" style="margin-top:28px"><a class="btn" href="mailto:hadyelsanabary@gmail.com?subject=Project%20enquiry%20for%20Hady%20Yousef">EMAIL: hadyelsanabary@gmail.com</a> <a class="btn" href="https://www.linkedin.com/in/hadye9" target="_blank" rel="noopener">MESSAGE ON LINKEDIN</a> <a class="btn" download="Hady-Yousef-CV.pdf" href="downloads/Hady-Yousef-CV.pdf">DOWNLOAD CV (PDF)</a> <a class="btn" download="Hady-Yousef-Executive-Brief.pdf" href="downloads/Hady-Yousef-Executive-Brief.pdf">BRIEF PDF</a> <a class="btn" download="Hady-Yousef-Executive-Brief.pptx" href="downloads/Hady-Yousef-Executive-Brief.pptx">BRIEF PPTX</a></div>
 <div class="svc reveal">
 <article><h3>Dashboard &amp; KPI reporting</h3><p><b>Problem:</b> messy sheets, no decision.</p><p><b>You get:</b> Excel/Power BI-ready dashboard, KPI definitions, report.</p><p><b>Proof:</b> Projects 01–02.</p></article>
-<article><h3>Data cleanup &amp; automation</h3><p><b>Problem:</b> manual, error-prone reporting.</p><p><b>You get:</b> cleaned data, formulas/VBA logic, checks.</p><p><b>Proof:</b> Project 03.</p></article>
-<article><h3>Executive presentations</h3><p><b>Problem:</b> dense slides nobody reads.</p><p><b>You get:</b> editable PPTX, one message per slide.</p><p><b>Proof:</b> Project 04.</p></article>
-<article><h3>Brand &amp; campaign design</h3><p><b>Problem:</b> a product people cannot remember.</p><p><b>You get:</b> identity system, guidelines, campaign and social assets.</p><p><b>Proof:</b> Section 05 — Meridian.</p></article> <article><h3>Video &amp; motion graphics</h3><p><b>Problem:</b> a launch nobody watches to the end.</p><p><b>You get:</b> product film, vertical reel, captions and storyboard.</p><p><b>Proof:</b> Section 06 — Meridian film &amp; reel.</p></article> <article><h3>How it starts</h3><p><b>1.</b> Send the file and the decision it must support.</p><p><b>2.</b> You get scope, deliverables and deadline in writing.</p><p><b>3.</b> Delivery includes source files + handover note.</p></article>
+<article><h3>Data cleanup &amp; automation</h3><p><b>Problem:</b> manual, error-prone reporting.</p><p><b>You get:</b> cleaned data, formulas/VBA logic, checks.</p><p><b>Proof:</b> Project 3.</p></article>
+<article><h3>Executive presentations</h3><p><b>Problem:</b> dense slides nobody reads.</p><p><b>You get:</b> editable PPTX, one message per slide.</p><p><b>Proof:</b> Project 4.</p></article>
+<article><h3>Brand &amp; campaign design</h3><p><b>Problem:</b> a product people cannot remember.</p><p><b>You get:</b> identity system, guidelines, campaign and social assets.</p><p><b>Proof:</b> Section 5 — Meridian.</p></article> <article><h3>Video &amp; motion graphics</h3><p><b>Problem:</b> a launch nobody watches to the end.</p><p><b>You get:</b> product film, vertical reel, captions and storyboard.</p><p><b>Proof:</b> Section 6 — Meridian film &amp; reel.</p></article> <article><h3>How it starts</h3><p><b>1.</b> Send the file and the decision it must support.</p><p><b>2.</b> You get scope, deliverables and deadline in writing.</p><p><b>3.</b> Delivery includes source files + handover note.</p></article>
 <article><h3>Credentials</h3><p>Benha University: LL.B., postgraduate diplomas, LL.M. DataCamp: Associate Data Analyst &amp; Data Analyst (2026). Data/operations experience since 2022.</p></article>
 </div></section>
 <footer id="contact"><h2>HAVE A PROJECT<br>IN MIND?</h2>
