@@ -1,357 +1,277 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hady Yousef — The Decision Room | Data, Operations & Visual Design</title>
-<meta name="description" content="Step into the 09:00 decision room: Hady Yousef turns messy operations into dashboards, reports and presentations people act on. Excel, Power BI, operations reporting, visual design — remote from Egypt.">
-<meta property="og:title" content="Hady Yousef — The Decision Room">
-<meta property="og:description" content="The report was correct. Nobody acted. An interactive portfolio about fixing that.">
+<title>Hady Yousef — Data · Operations · Design · Video | Interactive Portfolio</title>
+<meta name="description" content="A multi-disciplinary portfolio: data analytics, BI, Excel & Power BI, operations reporting, presentation design, graphic design and video editing. 17 skills, each with a working demonstration. Remote from Egypt.">
+<meta property="og:title" content="Hady Yousef — 17 Skills, 5 Disciplines, Working Proof">
+<meta property="og:description" content="Explore practical demonstrations across data, automation, presentation, design and video.">
 <style>
-:root{--ink:#0b0f0e;--ink2:#111715;--panel:#161d1a;--bone:#ede6d6;--bone2:#cfc6ae;--amber:#e8a33d;--teal:#2ea89c;--red:#d1543a;--line:#ede6d62b;--mut:#9aa39c}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--bone);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--amber);color:var(--ink)}a{color:inherit}
-.mono,.rail a,.ticker,.kicker,.ledger,.btn,button,label,.tag,.dossier-meta,.scene-no{font-family:"SF Mono",Consolas,"Roboto Mono",monospace}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-/* scene rail */
-.rail{position:fixed;left:0;top:0;bottom:0;width:74px;z-index:60;border-right:1px solid var(--line);background:#0b0f0ef2;display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:8px}
-.rail .mark{font-size:30px;color:var(--amber);line-height:1;margin-bottom:14px}
-.rail a{writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut);padding:12px 4px}
-.rail a:hover,.rail a.on{color:var(--amber)}
-.rail .clock{margin-top:auto;font-family:Consolas,monospace;font-size:11px;color:var(--bone2);writing-mode:vertical-rl;letter-spacing:.2em}
-main{margin-left:74px}
-/* ticker */
-.ticker{border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);padding:10px 0}
-.ticker div{display:inline-block;animation:tick 38s linear infinite}
-.ticker b{color:var(--amber);font-weight:400}
-@keyframes tick{to{transform:translateX(-50%)}}
-section{padding:90px 5vw;max-width:1500px;margin:auto;position:relative}
-.kicker{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--amber)}
-.scene-no{position:absolute;right:5vw;top:64px;font-size:clamp(60px,9vw,130px);color:transparent;-webkit-text-stroke:1px #ede6d633;line-height:1}
-h1,h2{font-weight:800;letter-spacing:-.035em;line-height:.92;margin:16px 0}
-h2{font-size:clamp(44px,6.4vw,96px)}h2 em{color:var(--amber);font-style:normal}
-.lead{font-size:clamp(18px,1.9vw,23px);line-height:1.6;color:var(--bone2);max-width:820px}
-/* opening incident */
-.open{min-height:calc(100svh - 40px);display:flex;flex-direction:column;justify-content:center;padding-top:44px}
-.open-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:5vw;align-items:center}
-.time{font-size:clamp(90px,15vw,230px);font-weight:800;letter-spacing:-.05em;line-height:.85}
-.time span{color:var(--amber)}
-h1{font-size:clamp(40px,5.6vw,84px)}
-h1 em{color:var(--amber);font-style:normal}
-.arabic{font-size:clamp(20px,2.4vw,30px);color:var(--bone2)}
-.incident{border:1px solid var(--line);background:var(--ink2);padding:26px}
-.incident h3{margin:0 0 6px;font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--red);font-family:Consolas,monospace;font-weight:400}
-.incident p{color:var(--bone2);line-height:1.6;margin:8px 0 18px}
-.meters{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-bottom:18px}
-.meter{padding:16px;border-right:1px solid var(--line)}.meter:last-child{border:0}
-.meter span{display:block;font-family:Consolas,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.meter b{font-size:clamp(28px,3.4vw,44px);font-weight:800}
-.meter b.bad{color:var(--red)}.meter b.good{color:var(--teal)}
-.choices{display:grid;gap:10px}
-.choice{text-align:left;background:transparent;color:var(--bone);border:1px solid var(--line);padding:16px 18px;font-size:15px;cursor:pointer;display:flex;justify-content:space-between;gap:14px;transition:.2s}
-.choice small{color:var(--mut);font-family:Consolas,monospace}
-.choice:hover{border-color:var(--amber);transform:translateX(6px)}
-.choice[aria-pressed="true"]{background:var(--amber);color:var(--ink);border-color:var(--amber)}
-.choice[aria-pressed="true"] small{color:#5a3d10}
-.verdict{margin-top:18px;border-left:4px solid var(--amber);padding:4px 0 4px 16px;line-height:1.65;color:var(--bone);min-height:52px}
-.king-wrap{position:relative;text-align:center}
-.king{font-size:clamp(170px,24vw,340px);line-height:1;color:var(--bone);text-shadow:14px 14px 0 #e8a33d33}
-.ring{position:absolute;inset:0;margin:auto;width:min(430px,90%);aspect-ratio:1;animation:spin 46s linear infinite}
-.ring text{font-family:Consolas,monospace;font-size:12.5px;letter-spacing:4px;fill:var(--mut);text-transform:uppercase}
-@keyframes spin{to{transform:rotate(360deg)}}
-.ledger{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:56px}
-.ledger div{padding:20px 18px 4px 0;border-right:1px solid var(--line)}.ledger div:last-child{border:0}
-.ledger b{display:block;font-size:clamp(30px,4vw,54px);font-weight:800}
-.ledger span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
-.btn{display:inline-block;padding:15px 26px;border:1px solid var(--amber);background:var(--amber);color:var(--ink);text-decoration:none;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:.2s}
-.btn:hover{background:transparent;color:var(--amber)}
-.btn.ghost{background:transparent;color:var(--bone);border-color:var(--line)}.btn.ghost:hover{border-color:var(--amber);color:var(--amber)}
-/* five questions */
-.q{border-top:1px solid var(--line)}
-.q button{width:100%;background:none;border:0;color:var(--bone);cursor:pointer;display:grid;grid-template-columns:90px 1fr auto;gap:20px;align-items:baseline;text-align:left;padding:28px 0;font:inherit}
-.q .n{font-family:Consolas,monospace;color:var(--amber);font-size:14px;letter-spacing:.2em}
-.q .t{font-size:clamp(26px,3.6vw,48px);font-weight:800;letter-spacing:-.02em}
-.q .plus{font-size:30px;color:var(--amber);transition:.3s}
-.q.open .plus{transform:rotate(45deg)}
-.q .a{max-height:0;overflow:hidden;transition:max-height .45s ease}
-.q .a p{margin:0 0 30px 110px;max-width:760px;color:var(--bone2);line-height:1.7;font-size:17px}
-.q .a b{color:var(--amber)}
-/* simulator */
-.sim{background:var(--ink2);border:1px solid var(--line);padding:34px;margin-top:40px}
-.sim-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px}
-.ctrl{margin-bottom:28px}.ctrl label{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
-.ctrl label output{color:var(--amber);font-size:15px}
-input[type=range]{width:100%;accent-color:var(--amber);height:28px;cursor:pointer}
-select{background:var(--panel);color:var(--bone);border:1px solid var(--line);padding:11px 13px;font-size:14px}
-.forecast{display:flex;align-items:flex-end;gap:6px;height:230px;border-bottom:1px solid var(--line);padding-top:10px}
-.forecast i{flex:1;background:var(--teal);min-height:3px;transition:height .45s;position:relative}
-.forecast i.hot{background:var(--red)}
-.sim-out{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:22px}
-.sim-out div{padding:18px;border-right:1px solid var(--line)}.sim-out div:last-child{border:0}
-.sim-out span{display:block;font-family:Consolas,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.sim-out b{font-size:clamp(26px,3vw,40px)}
-.note{color:var(--mut);font-size:13px;line-height:1.6;font-family:Consolas,monospace}
-.filters{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}
-.filters label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);display:grid;gap:7px}
-/* dossiers */
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 0}
-.chip{background:transparent;color:var(--bone);border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-.chip[aria-pressed="true"]{background:var(--bone);color:var(--ink)}
-.index{border-top:2px solid var(--bone);margin-top:26px}
-.row{border-bottom:1px solid var(--line)}
-.row>button{width:100%;background:none;border:0;color:var(--bone);cursor:pointer;display:grid;grid-template-columns:70px 1.4fr 1fr 130px 40px;gap:18px;align-items:center;text-align:left;padding:24px 0;font:inherit;transition:.2s}
-.row>button:hover{padding-left:14px}
-.row .no{font-family:Consolas,monospace;color:var(--amber)}
-.row .name{font-size:clamp(22px,3vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
-.row .kind{color:var(--mut);font-family:Consolas,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
-.row .yr{color:var(--bone2);font-family:Consolas,monospace}
-.row .arr{font-size:26px;color:var(--amber);transition:.3s}
-.row.open .arr{transform:rotate(90deg)}
-.dossier{max-height:0;overflow:hidden;transition:max-height .55s ease}
-.dossier-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;padding:8px 0 42px 88px}
-.art{border:1px solid var(--line);min-height:270px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-.art .big{font-size:clamp(44px,5vw,72px);font-weight:800;line-height:.95;letter-spacing:-.03em}
-.art .dossier-meta{font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
-.art svg{width:100%;height:110px}
-.dossier dl{margin:0}.dossier dt{font-family:Consolas,monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--amber);margin-top:18px}
-.dossier dt:first-child{margin-top:0}.dossier dd{margin:6px 0 0;color:var(--bone2);line-height:1.65;font-size:16px}
-.hidden{display:none!important}
-/* disciplines */
-.discs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:44px}
-.disc{padding:34px;border-right:1px solid var(--line)}.disc:last-child{border:0}
-.disc .letter{font-size:90px;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--amber);line-height:1}
-.disc h3{font-size:27px;margin:18px 0 10px;line-height:1.15}
-.disc p{color:var(--mut);line-height:1.65}
-.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin:0 6px 8px 0;font-size:11px}
-.tag.learn{border-style:dashed;color:var(--amber);border-color:#e8a33d88}
-/* about / footer */
-.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:5vw}
-.cred{border-top:1px solid var(--line);padding:20px 0}.cred h3{margin:0 0 6px;font-size:20px}.cred p{margin:0;color:var(--mut);line-height:1.65}
-footer{border-top:2px solid var(--bone);padding:90px 5vw 40px;max-width:1500px;margin:auto}
-footer h2{font-size:clamp(52px,9vw,140px)}
-.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px;margin-top:56px;font-family:Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.foot a{color:var(--amber)}
-.reveal{opacity:0;transform:translateY(26px);transition:.7s}.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
-@media(max-width:980px){.open-grid,.sim-grid,.about-grid,.dossier-in{grid-template-columns:1fr}.discs{grid-template-columns:1fr}.disc{border-right:0;border-bottom:1px solid var(--line)}.king-wrap{order:-1}.king{font-size:150px}.dossier-in{padding-left:0}.row>button{grid-template-columns:44px 1fr 34px}.row .kind,.row .yr{display:none}}
-@media(max-width:680px){.rail{left:0;right:0;top:auto;bottom:0;width:auto;height:58px;flex-direction:row;justify-content:space-around;padding:0 8px;border-right:0;border-top:1px solid var(--line)}
-.rail a{writing-mode:horizontal-tb;transform:none;padding:8px 2px;font-size:9px}.rail .mark,.rail .clock{display:none}
-main{margin-left:0;padding-bottom:58px}section{padding:64px 5vw}.ledger{grid-template-columns:1fr 1fr}.meters,.sim-out{grid-template-columns:1fr}.meter,.sim-out div{border-right:0;border-bottom:1px solid var(--line)}
-.q button{grid-template-columns:44px 1fr auto}.q .a p{margin-left:0}.scene-no{display:none}}
+:root{--ink:#101418;--ink2:#171d24;--paper:#f4efe4;--paper2:#ebe3d0;--copper:#b87333;--gold:#c9a86a;--teal:#17877b;--blue:#2b5ea7;--plum:#7a3b69;--red:#c24b38;--mut:#5c6570;--line:#10141822}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--copper);color:#fff}a{color:inherit}:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.mono{font-family:Consolas,"Roboto Mono",monospace}.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:50;background:#f4efe4ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:26px;padding:14px 0}nav .brand{font-weight:900;letter-spacing:.14em}nav .brand span{color:var(--copper)}
+nav a{text-decoration:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}nav a:hover{color:var(--ink)}
+nav .cta{margin-left:auto;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px}
+@media(max-width:760px){nav a:not(.cta):not(.brand){display:none}}
+/* HERO */
+.hero{background:var(--ink);color:var(--paper);padding:64px 0 0;position:relative;overflow:hidden}
+.hero:before{content:"♚";position:absolute;right:-40px;top:-90px;font-size:480px;color:#ffffff08;line-height:1}
+.kicker{font-family:Consolas,monospace;letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+h1{font-size:clamp(44px,8.5vw,112px);line-height:.94;margin:18px 0 10px;letter-spacing:-.02em;font-weight:900}
+h1 em{font-style:normal;color:var(--gold)}h1 .thin{font-weight:200;color:#cfd6dd}
+.hero p.lead{max-width:720px;font-size:clamp(17px,2.2vw,21px);line-height:1.55;color:#d8dde2}
+.proof{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 40px}.proof span{border:1px solid #ffffff33;border-radius:999px;padding:8px 16px;font-size:13px}
+.proof b{color:var(--gold)}
+/* 5 discipline columns */
+.disc5{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #ffffff26}
+.disc5 button{all:unset;cursor:pointer;padding:26px 20px 30px;border-left:1px solid #ffffff26;transition:background .25s;position:relative}
+.disc5 button:first-child{border-left:0}.disc5 button:hover{background:#ffffff0d}
+.disc5 .no{font-family:Consolas,monospace;font-size:12px;letter-spacing:.3em}
+.disc5 h3{margin:12px 0 8px;font-size:clamp(17px,1.8vw,22px);line-height:1.15}
+.disc5 p{margin:0;font-size:13px;line-height:1.5;color:#aeb6bf}
+.disc5 .bar{height:5px;margin-top:18px;border-radius:3px}
+@media(max-width:900px){.disc5{grid-template-columns:1fr 1fr}.disc5 button{border-top:1px solid #ffffff26}}
+@media(max-width:520px){.disc5{grid-template-columns:1fr}}
+section{padding:72px 0}.sec-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.sec-head h2{font-size:clamp(32px,5vw,56px);margin:0;letter-spacing:-.02em}.sec-head .kicker{color:var(--copper)}
+.sub{max-width:760px;color:var(--mut);line-height:1.65;font-size:17px}
+/* explorer */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 8px}
+.chip{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:9px 18px;cursor:pointer;font-size:14px;font-weight:600}
+.chip.on{background:var(--ink);color:var(--paper)}
+.search{flex:1;min-width:200px;padding:11px 18px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;background:#fff8}
+.count{font-family:Consolas,monospace;color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+@media(max-width:960px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:#fffdf7;border:1px solid var(--line);border-radius:18px;padding:22px;cursor:pointer;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;gap:10px;text-align:left;font:inherit;color:inherit;width:100%}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px #1014181f}
+.card .top{display:flex;justify-content:space-between;align-items:center}
+.skill{font-family:Consolas,monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.level{font-size:11px;border-radius:999px;padding:4px 10px;border:1px solid var(--line);color:var(--mut)}
+.level.learn{border-style:dashed;color:var(--copper);border-color:var(--copper)}
+.card h3{margin:0;font-size:21px;line-height:1.2}.card p{margin:0;color:var(--mut);line-height:1.55;font-size:14.5px;flex:1}
+.card .open{font-weight:700;font-size:14px}.card .strip{height:6px;border-radius:3px}
+/* discipline bands */
+.band{border-top:2px solid var(--ink);padding:34px 0;display:grid;grid-template-columns:280px 1fr;gap:30px}
+@media(max-width:800px){.band{grid-template-columns:1fr}}
+.band h3{font-size:30px;margin:6px 0}.band .skills{line-height:2}
+.band .skills button{border:1px solid var(--line);background:#fff8;border-radius:999px;padding:6px 14px;margin:0 6px 8px 0;cursor:pointer;font-size:14px}
+.band .skills button:hover{background:var(--ink);color:var(--paper)}
+.band p{color:var(--mut);line-height:1.65;max-width:680px}
+/* modal */
+dialog{border:0;border-radius:22px;padding:0;max-width:920px;width:calc(100% - 28px);background:var(--paper);color:var(--ink);max-height:92vh}
+dialog::backdrop{background:#101418cc}
+.m-head{padding:30px 34px 0}.m-body{padding:10px 34px 34px}
+.m-close{float:right;border:0;background:var(--ink);color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}@media(max-width:700px){.m-grid{grid-template-columns:1fr}}
+.m-grid div{background:#fffdf7;border:1px solid var(--line);border-radius:14px;padding:16px}
+.m-grid h4{margin:0 0 8px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--copper)}
+.m-grid p{margin:0;line-height:1.6;color:#333b44;font-size:15px}
+.demo{background:var(--ink);color:var(--paper);border-radius:16px;padding:22px;margin-top:6px}
+.demo h4{margin:0 0 14px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.demo .note{font-size:12.5px;color:#aeb6bf;margin-top:12px}
+.demo button,.demo select,.demo input[type=text]{font:inherit}
+.btn{background:var(--copper);color:#fff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;font-weight:700}
+.btn.ghost{background:transparent;border:1.5px solid #ffffff55;color:var(--paper)}
+select,.demo input[type=text]{background:#ffffff14;color:var(--paper);border:1px solid #ffffff44;border-radius:10px;padding:9px 12px}
+select option{color:#111}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:#ffffff10;border-radius:12px;padding:14px}.kpi b{font-size:28px;display:block}.kpi span{font-size:12px;color:#aeb6bf;text-transform:uppercase;letter-spacing:.12em}
+.bars{display:grid;gap:8px;margin-top:10px}.bar-row{display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center;font-size:13px}
+.track{height:14px;background:#ffffff18;border-radius:7px;overflow:hidden}.fill{height:100%;border-radius:7px;transition:width .5s}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border:1px solid #ffffff2a;padding:7px 9px;text-align:left}th{background:#ffffff14}
+pre{background:#00000055;border-radius:12px;padding:16px;overflow:auto;font-size:13.5px;line-height:1.6;color:#cfe8d8}
+code{font-family:Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--copper)}
+.ba{position:relative;height:230px;border-radius:14px;overflow:hidden;background:#2a2f36}
+.ba .layer{position:absolute;inset:0;padding:26px}
+.ba .before{background:#3a3f47;color:#cfd6dd}.ba .after{background:linear-gradient(120deg,#14202e,#1d3a4a);color:#fff;clip-path:inset(0 0 0 50%)}
+.ba h5{margin:0 0 10px;font-size:24px}.ba ul{margin:0;padding-left:18px;line-height:1.7;font-size:14px}
+.poster{height:210px;border-radius:14px;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.poster b{font-size:34px;line-height:1.02}
+.tl{height:64px;background:#ffffff12;border-radius:12px;position:relative;overflow:hidden;margin:12px 0}
+.tl i{position:absolute;top:8px;bottom:8px;border-radius:8px;opacity:.85}
+.playhead{position:absolute;top:0;bottom:0;width:3px;background:var(--gold)}
+.about{background:var(--ink);color:var(--paper)}.about .sub{color:#c3cad1}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px}@media(max-width:800px){.about-grid{grid-template-columns:1fr}}
+.cred{border:1px solid #ffffff2c;border-radius:16px;padding:22px;line-height:1.9}
+footer{padding:44px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style></head><body>
-<nav class="rail" aria-label="Scenes"><span class="mark" aria-hidden="true">♚</span>
-<a href="#open">00 Incident</a><a href="#questions">01 Questions</a><a href="#sim">02 Simulator</a><a href="#work">03 Dossiers</a><a href="#disc">04 Disciplines</a><a href="#about">05 Handover</a>
-<span class="clock" id="railClock">09:00:00</span></nav>
-<main>
-<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+<header><div class="wrap"><nav>
+<a class="brand" href="#top">HADY <span>YOUSEF</span></a>
+<a href="#disciplines">Disciplines</a><a href="#work">Work — 17 Skills</a><a href="#about">About</a>
+<a class="cta" href="https://www.linkedin.com/in/hadye9" target="_blank" rel="noopener">LinkedIn ↗</a>
+</nav></div></header>
 
-<header class="open" id="open"><section style="padding-top:20px;padding-bottom:20px;width:100%">
-<div class="open-grid"><div>
-<span class="kicker">Hady Yousef · The Decision Room · Alexandria → Remote Worldwide</span>
-<div class="time">09<span>:</span>00</div>
-<h1>The report was correct.<br><em>Nobody acted.</em></h1>
-<p class="lead">I'm Hady Yousef — Data Analyst, Presentation &amp; Visual Designer, Trainer. I fix the gap between a correct number and a taken decision. <span class="arabic">ابدأ من القرار، وبعدها ارجع للأرقام.</span></p>
-<div class="incident" style="margin-top:34px">
-<h3>● Live incident — you are the manager</h3>
-<p>Backlog is rising, SLA is slipping, and the dashboard everyone praised last week changed nothing. Take one decision and watch what it does:</p>
-<div class="meters">
-<div class="meter"><span>Open backlog</span><b id="mBack" class="bad">437</b></div>
-<div class="meter"><span>SLA met</span><b id="mSla" class="bad">81%</b></div>
-<div class="meter"><span>Decision owner</span><b id="mOwn">—</b></div>
+<div class="hero" id="top"><div class="wrap">
+<div class="kicker">Multi-disciplinary professional · Alexandria, Egypt · Remote worldwide</div>
+<h1>One professional.<br><span class="thin">Five disciplines.</span><br><em>Working proof.</em></h1>
+<p class="lead">I analyse data, build reporting systems, design presentations and visuals, and edit video — as one connected craft: turning messy inputs into decisions people act on. Every skill below comes with a demonstration you can touch, not a badge you have to trust.</p>
+<div class="proof"><span><b>1,000+</b> service requests tracked &amp; reported</span><span>Teams of <b>100–150</b> scheduled since 2022</span><span><b>17</b> skills · <b>5</b> disciplines</span><span>English &amp; Arabic</span></div>
 </div>
-<div class="choices" role="group" aria-label="Take a decision">
-<button class="choice" data-d="staff" aria-pressed="false">Add capacity to the bottleneck team <small>MOVE 01</small></button>
-<button class="choice" data-d="prio" aria-pressed="false">Re-prioritise by deadline, not arrival <small>MOVE 02</small></button>
-<button class="choice" data-d="own" aria-pressed="false">Name an owner and a review hour <small>MOVE 03</small></button>
+<div class="wrap"><div class="disc5" id="disc5"></div></div>
 </div>
-<p class="verdict" id="verdict">No decision taken yet. That is exactly how correct reports die. Choose a move.</p>
-</div></div>
-<div class="king-wrap" aria-hidden="true">
-<svg class="ring" viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"/></defs>
-<text><textPath href="#circ">Decision first · Numbers second · Hady Yousef · Excel · Power BI · Design ·</textPath></text></svg>
-<div class="king">♚</div>
-<p class="mono" style="color:var(--mut);font-size:11px;letter-spacing:.3em">THE KING DOES NOT MOVE WITHOUT A PLAN</p>
-</div></div>
-<div class="ledger">
-<div><b>1,000+</b><span>Requests tracked into SLA reports</span></div>
-<div><b>100–150</b><span>People scheduled &amp; coordinated</span></div>
-<div><b>2022→</b><span>Analysis · reporting · training</span></div>
-<div><b>AR / EN</b><span>Remote, worldwide</span></div>
-</div>
-<p style="margin-top:34px"><a class="btn" href="#sim">Run the simulator</a> <a class="btn ghost" href="#work">Open the dossiers</a></p>
-</section></header>
 
-<section id="questions" class="reveal"><span class="scene-no">01</span>
-<span class="kicker">Scene 01 · The interrogation</span>
-<h2>Five questions<br>before <em>any chart.</em></h2>
-<p class="lead">Most dashboards fail before the first number is drawn — nobody agreed what decision the number must change. Open each question; this is the method behind every dossier below.</p>
-<div style="margin-top:44px" id="qs"></div></section>
+<section id="disciplines"><div class="wrap">
+<div class="sec-head"><span class="kicker">01 — The map</span><h2>Five disciplines, one standard</h2></div>
+<p class="sub">Data work fails when nobody can read it. Design fails when it carries no evidence. I work on both sides of that line — click any skill to open its working demonstration.</p>
+<div id="bands"></div>
+</div></section>
 
-<section id="sim" class="reveal"><span class="scene-no">02</span>
-<span class="kicker">Scene 02 · The simulator</span>
-<h2>Staff it. Starve it.<br><em>See the backlog.</em></h2>
-<p class="lead">A working operations model, not a picture of one. Move the controls: twenty working days of backlog are forecast live, and the staffing needed to hold your SLA is calculated — the same thinking I build in Excel and Power BI.</p>
-<div class="sim"><div class="sim-grid">
-<div>
-<div class="ctrl"><label>Team size <output id="oTeam">120 people</output></label>
-<input type="range" id="rTeam" min="60" max="180" value="120" step="5" aria-label="Team size"></div>
-<div class="ctrl"><label>New requests / day <output id="oDemand">100 / day</output></label>
-<input type="range" id="rDemand" min="40" max="160" value="100" step="5" aria-label="Daily demand"></div>
-<div class="ctrl"><label>Requests closed / person / day <output id="oRate">0.8</output></label>
-<input type="range" id="rRate" min="4" max="16" value="8" step="1" aria-label="Closure rate"></div>
-<div class="filters">
-<label>Team filter<select id="fTeam"><option value="all">All teams</option></select></label>
-<label>Status<select id="fStatus"><option value="all">All statuses</option><option>Resolved</option><option>In progress</option><option>Overdue</option></select></label>
-<label>Priority<select id="fPri"><option value="all">All priorities</option><option>High</option><option>Normal</option><option>Low</option></select></label>
-</div>
-<p class="note" id="labNote">Dataset: fictional demonstration, generated locally in your browser. No tracking, no external calls.</p>
-</div>
-<div>
-<div class="forecast" id="forecast" role="img" aria-label="Forecast backlog over twenty working days"></div>
-<div class="sim-out">
-<div><span>Backlog · day 20</span><b id="sBack">—</b></div>
-<div><span>Daily capacity</span><b id="sCap">—</b></div>
-<div><span>Team needed to hold</span><b id="sNeed">—</b></div>
-</div>
-<p class="verdict" id="simVerdict">—</p>
-<div class="meters" style="margin-top:20px">
-<div class="meter"><span>Filtered requests</span><b id="kTotal">—</b></div>
-<div class="meter"><span>SLA met</span><b id="kSla">—</b></div>
-<div class="meter"><span>Avg. resolution</span><b id="kAvg">—</b></div>
-</div>
-</div></div></div></section>
+<section id="work" style="background:var(--paper2)"><div class="wrap">
+<div class="sec-head"><span class="kicker">02 — The proof</span><h2>17 skills. 17 demonstrations.</h2></div>
+<p class="sub">Filter by discipline or search a skill. Each project opens with the problem, my approach, the tools, the output — and a live mini-demo. Demonstration data is fictional and labelled; SQL and Python are honestly marked as learning projects.</p>
+<div class="tools" id="chips"></div>
+<div class="tools"><input class="search" id="q" type="search" placeholder="Search a skill or project… e.g. Excel, dashboard, video" aria-label="Search projects"><span class="count" id="count"></span></div>
+<div class="grid" id="grid"></div>
+</div></section>
 
-<section id="work" class="reveal"><span class="scene-no">03</span>
-<span class="kicker">Scene 03 · The dossiers</span>
-<h2>Nine case files.<br><em>Open one.</em></h2>
-<p class="lead">Capability demonstrations built on my real workflow. Fictional data is labelled; no client, testimonial or result is invented. Each file: the problem, the method, the tools, the value.</p>
-<div class="tools" role="group" aria-label="Filter dossiers">
-<button class="chip" data-filter="all" aria-pressed="true">All files</button>
-<button class="chip" data-filter="data" aria-pressed="false">Data &amp; BI</button>
-<button class="chip" data-filter="ops" aria-pressed="false">Operations</button>
-<button class="chip" data-filter="creative" aria-pressed="false">Creative</button>
-<button class="chip" data-filter="learning" aria-pressed="false">Learning lab</button>
-</div>
-<div class="index" id="index"></div></section>
-
-<section id="disc" class="reveal"><span class="scene-no">04</span>
-<span class="kicker">Scene 04 · Three disciplines, one operator</span>
-<h2>Analysis with a designer's eye.<br><em>Design with an analyst's discipline.</em></h2>
-<div class="discs">
-<article class="disc"><div class="letter">A</div><h3>Data &amp; Business Intelligence</h3>
-<p>KPI design, Excel reporting systems and Power BI dashboards structured so a manager reads the answer in seconds — and trusts it enough to act.</p>
-<span class="tag">Data Analysis</span><span class="tag">Advanced Excel</span><span class="tag">Power BI</span><span class="tag">Business Reporting</span><span class="tag">Data Visualisation</span>
-<span class="tag learn">SQL — learning</span><span class="tag learn">Python — learning</span><span class="tag learn">DAX / Power Query — learning</span><span class="tag learn">Tableau — learning</span></article>
-<article class="disc"><div class="letter">B</div><h3>Operations &amp; Process</h3>
-<p>Scheduling 100–150 people, workload control, backlog and SLA management — the unglamorous systems that stop small delays becoming service failures.</p>
-<span class="tag">Resource Allocation</span><span class="tag">Operational Reporting</span><span class="tag">Process Optimisation</span><span class="tag">Performance Monitoring</span><span class="tag">Corporate Training</span></article>
-<article class="disc"><div class="letter">C</div><h3>Creative &amp; Communication</h3>
-<p>Six years of visual design: presentations, identity, social, print, documents and video. Not decoration — hierarchy and clarity in service of the decision.</p>
-<span class="tag">Presentation Design</span><span class="tag">Graphic Design</span><span class="tag">Visual Identity</span><span class="tag">Video Editing</span><span class="tag">Word / PDF Systems</span><span class="tag">AI-Assisted Workflows</span></article>
-</div>
-<p class="note" style="margin-top:16px">Dashed tags are skills currently being developed — shown honestly, never claimed as expertise.</p></section>
-
-<section id="about" class="reveal"><span class="scene-no">05</span>
-<span class="kicker">Scene 05 · The handover</span>
-<div class="about-grid"><div>
-<h2>Hady<br><em>Yousef</em></h2>
-<p class="lead">Data Analyst, Presentation &amp; Visual Designer and Trainer in Alexandria, Egypt — remote worldwide, Arabic and English. Since 2022: administration and professional data analysis, scheduling teams of 100–150 and turning 1,000+ service requests into SLA reports and dashboards in Excel and Power BI. Then I train people to run the system without me.</p>
-<p style="margin-top:28px"><a class="btn" href="https://www.linkedin.com/in/hadye9">Message me on LinkedIn ↗</a></p></div>
-<div>
-<div class="cred"><h3>Education — Benha University</h3><p>LL.B. 2022 (Good) · Postgraduate Diploma in Private Law 2024 · Postgraduate Diploma in Arbitration 2025 · LL.M. 2025 (Very Good).</p></div>
-<div class="cred"><h3>Certifications</h3><p>DataCamp — Associate Data Analyst, October 2026 · Data Analyst, November 2026.</p></div>
-<div class="cred"><h3>Currently learning</h3><p>SQL · Python for Data Analysis · DAX &amp; Power Query · Tableau · Statistics — in progress, not yet claimed.</p></div>
-<div class="cred"><h3>Services</h3><p>Dashboards &amp; reporting systems · executive presentations · visual design &amp; identity · video editing · corporate training · social media design.</p></div>
+<section class="about" id="about"><div class="wrap">
+<div class="sec-head"><span class="kicker">03 — The person</span><h2>Analyst by evidence,<br>designer by craft.</h2></div>
+<div class="about-grid">
+<div><p class="sub">Since 2022 I have run administration and data analysis for operations of 100–150 people: scheduling, equipment records, SLA and backlog reporting, and the dashboards and presentations managers actually use. In parallel I design — visual identity, social content, executive decks and video — so the analysis and its presentation are built by the same hand.</p>
+<p class="sub">My method is decision-first: before any dashboard, define the decision, its owner, its deadline, the number that changes it, and the action each outcome triggers. Then build backwards to the data.</p>
+<p><a class="btn" href="https://www.linkedin.com/in/hadye9" target="_blank" rel="noopener">Connect on LinkedIn</a></p></div>
+<div class="cred"><b>Credentials — verified</b><br>
+LL.B., Benha University (2022)<br>
+Postgraduate Diploma, Private Law (2024)<br>
+Postgraduate Diploma, Arbitration (2025)<br>
+LL.M., Benha University (2025)<br>
+DataCamp — Associate Data Analyst (2026)<br>
+DataCamp — Data Analyst (2026)<br>
+<span style="color:#aeb6bf">Currently learning: SQL depth, Python, DAX &amp; Power Query, Tableau, statistics.</span></div>
 </div></div></section>
 
-<footer>
-<span class="kicker">Next incident — yours</span>
-<h2>Bring me the<br><em style="color:var(--amber)">messy sheet.</em></h2>
-<p class="lead">The unread report. The deck that buries its own decision. We start with five questions — and we do not draw a single chart until the decision has an owner.</p>
-<p style="margin-top:30px"><a class="btn" href="https://www.linkedin.com/in/hadye9">Connect on LinkedIn ↗</a> <a class="btn ghost" href="#open">Back to 09:00</a></p>
-<div class="foot"><span>♚ Hady Yousef — The Decision Room</span><span>Remote from Egypt · Arabic &amp; English</span>
-<span><a href="https://www.linkedin.com/in/hadye9">linkedin.com/in/hadye9</a></span><span>© Hady Yousef</span></div>
-</footer>
-</main>
+<footer><div class="wrap">© Hady Yousef — Data · Operations · Presentation · Design · Video. Demonstration datasets on this page are fictional and labelled as such. <a href="https://www.linkedin.com/in/hadye9">linkedin.com/in/hadye9</a></div></footer>
+
+<dialog id="dlg" aria-labelledby="mTitle"><div class="m-head">
+<button class="m-close" id="mClose" aria-label="Close">✕</button>
+<div class="kicker" id="mKick" style="color:var(--copper)"></div>
+<h2 id="mTitle" style="font-size:clamp(26px,4vw,40px);margin:10px 0 4px"></h2>
+<div class="mono" id="mMeta" style="color:var(--mut);font-size:13px"></div></div>
+<div class="m-body"><div class="m-grid" id="mGrid"></div>
+<div class="demo"><h4 id="demoTitle">Live demonstration</h4><div id="demo"></div>
+<div class="note">Demonstration with fictional data, built for this portfolio. It shows method and output quality — it is not a client project and claims no client results.</div></div>
+</div></dialog>
 <script>
-const $=id=>document.getElementById(id);
-/* ticker + clock */
-const tick="Incoming request <b>●</b> SLA at risk <b>●</b> Backlog ageing <b>●</b> Decision owner named <b>●</b> Review at 09:00 <b>●</b> ";
-$('ticker').innerHTML=`<span>${tick.repeat(4)}</span><span>${tick.repeat(4)}</span>`;
-setInterval(()=>{const d=new Date();$('railClock').textContent=d.toTimeString().slice(0,8)},1000);
-/* incident decisions */
-const MOVES={
- staff:{back:318,sla:"86%",own:"Team lead",v:"Capacity at the bottleneck: backlog falls 437 → 318 and SLA recovers to 86%. But capacity without priority still wastes effort on low-value work. Try move 02."},
- prio:{back:352,sla:"91%",own:"Team lead",v:"Deadline-first triage: fewer closures, better outcomes — SLA jumps to 91% because the right requests close first. Volume is vanity; sequence is strategy."},
- own:{back:437,sla:"81%",own:"Named ✓",v:"Nothing moved — yet. But now the number has an owner and a review hour, so tomorrow's 09:00 starts with accountability instead of archaeology. This is move zero for every system I build."}};
-document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed','false'));
- b.setAttribute('aria-pressed','true');const m=MOVES[b.dataset.d];
- $('mBack').textContent=m.back;$('mBack').className=m.back<437?"good":"bad";
- $('mSla').textContent=m.sla;$('mSla').className=parseInt(m.sla)>85?"good":"bad";
- $('mOwn').textContent=m.own;$('verdict').textContent=m.v;});
-/* five questions */
-const QS=[
-["What decision will be taken?","If no decision changes when the number moves, the chart is decoration. <b>We name the decision first</b> — hire, escalate, re-prioritise, stop — then design backwards from it."],
-["Who owns it?","A metric without a named owner is a rumour. Every KPI I build carries <b>one accountable name</b>, not a department."],
-["By when?","A perfect report after the deadline is a history lesson. Timing decides <b>refresh rhythm, alert thresholds and format</b> — live, daily or weekly."],
-["Which number could change it?","One decisive number beats forty interesting ones. We find the <b>threshold that flips the decision</b> and put it where eyes land first."],
-["What if it moves?","Below target: what action? Above: what action? <b>Both branches are agreed before launch</b>, so the dashboard triggers work instead of meetings about work."]];
-$('qs').innerHTML=QS.map((q,i)=>`<div class="q"><button aria-expanded="false"><span class="n">Q${i+1} / 5</span><span class="t">${q[0]}</span><span class="plus">+</span></button><div class="a"><p>${q[1]}</p></div></div>`).join('');
-document.querySelectorAll('.q').forEach(q=>{const btn=q.querySelector('button'),a=q.querySelector('.a');
- btn.onclick=()=>{const open=q.classList.toggle('open');btn.setAttribute('aria-expanded',open);a.style.maxHeight=open?a.scrollHeight+'px':'0'}});
-/* dossiers */
+const DISC=[
+{id:"data",no:"01",name:"Data & Business Intelligence",color:"#17877b",blurb:"Analysis, dashboards and KPI systems that answer a decision — not decorate a meeting."},
+{id:"tools",no:"02",name:"Data Tools & Automation",color:"#2b5ea7",blurb:"Databases, queries, scripts and macros that remove repetitive manual reporting."},
+{id:"pres",no:"03",name:"Presentation & Communication",color:"#b87333",blurb:"Executive decks and data stories a busy manager understands in one read."},
+{id:"design",no:"04",name:"Creative & Visual Design",color:"#7a3b69",blurb:"Identity, campaigns and editorial design with a calm, premium system."},
+{id:"video",no:"05",name:"Video & Motion",color:"#c24b38",blurb:"Documentary-style and short-form editing: pacing, sound and story first."}];
 const P=[
-["data","Executive BI Dashboard","Power BI · Decision-first","#0e2a26","87%","SLA, visible at last","Correct numbers, unread reports — managers kept asking for the same figures in meetings.","Five questions before the first chart; KPI cards with owners; honest scales; drill-down filters; exception list instead of averages.","Power BI · Excel modelling","A dashboard answering “what changed, who owns it, what now?” in under a minute."],
-["data","Advanced Excel Reporting System","Excel · Live formulas","#1d2b16","1,000+","requests, one system","1,000+ service requests across scattered sheets; overdue items surfaced too late.","One structured workbook: validated entry, live status formulas, ageing buckets, conditional alerts, print-ready views.","Excel tables · formulas · validation · conditional formatting","Backlog and SLA risk visible at a glance, daily, without manual recounting."],
-["ops","Operational Performance Analytics","Operations · Weekly rhythm","#2b1c10","09:00","the review hour","Performance discussed from memory because no single view joined volume, SLA and backlog.","A weekly operating picture: KPIs with owners, trend vs target, exceptions first.","Excel · Power BI · structured review","Meetings start from exceptions and decisions, not from re-reading numbers."],
-["ops","Resource Allocation & Scheduling","100–150 people · Coverage","#14213a","150","people, one truth","Coordinating 100–150 people with shifting demand and no single source of truth.","Central schedule, capacity view, coverage-gap flags, weekly review cadence.","Excel · Access records · reporting","Coverage gaps spotted before they become service failures."],
-["learning","SQL Analytical Investigation","Learning lab · SQL","#101c2e","JOIN","tables → answer","Demonstration study: answering an operations question from raw tables, no spreadsheet.","Joins, grouping and window-style thinking on a fictional requests dataset, checked against the Excel version.","SQL (in progress) · fictional demo data","Direction of travel, shown honestly — a learning demonstration, not claimed expertise."],
-["learning","Python Data Analysis Workflow","Learning lab · Python","#241a0e","def","clean(): repeatable","Demonstration study: cleaning a messy monthly export reproducibly instead of by hand.","Scripted cleaning steps, documented assumptions, output shaped for Excel/Power BI.","Python (in progress) · fictional demo data","Repeatable preparation — presented as a learning demonstration."],
-["creative","Executive Presentation Design","Decks · One message","#2e1620","74→16","slides, same facts","Dense, text-heavy decks burying the decision under detail.","One message per slide, numbers as headlines, visual hierarchy, appendix for depth — nothing factual removed.","PowerPoint · visual design system","The same facts, understood in one read — by design, not luck."],
-["creative","Visual Identity & Graphic Design","Identity · Editorial system","#0f2a24","6 yrs","of visual craft","Professional material that looked assembled rather than designed.","A restrained editorial system: measured grids, centred typography, print-checked output, consistent colour discipline.","Adobe Creative Suite · print & social","Design that makes analysis look as credible as it is."],
-["creative","Professional Video Production","Motion · Narrative","#1a1a26","▶","watched to the end","Important stories reduced to slideshows nobody finishes.","Narrative structure, pacing, titles, sound design, ruthless selection — best material only, every frame fixed.","Video editing · motion graphics · sound","Edited stories people actually watch to the end."]];
-const spark=seed=>{let s=seed,p='';for(let i=0;i<9;i++){s=(s*37+11)%97;p+=`${i*52},${96-(s%80)} `}return p};
-$('index').innerHTML=P.map((p,i)=>`<article class="row" data-cat="${p[0]}">
-<button aria-expanded="false"><span class="no">FILE ${String(i+1).padStart(2,'0')}</span><span class="name">${p[1]}</span>
-<span class="kind">${p[2]}</span><span class="yr">${p[0]==='learning'?'DEMO':'CASE'}</span><span class="arr">→</span></button>
-<div class="dossier"><div class="dossier-in">
-<div class="art" style="background:${p[3]}"><span class="dossier-meta">${p[2]}</span>
-<div><div class="big">${p[4]}</div><div style="color:var(--bone2);margin-top:6px">${p[5]}</div></div>
-<svg viewBox="0 0 420 110" aria-hidden="true"><polyline points="${spark(i+7)}" fill="none" stroke="#e8a33d" stroke-width="3"/></svg></div>
-<dl><dt>The problem</dt><dd>${p[6]}</dd><dt>The method</dt><dd>${p[7]}</dd><dt>Tools</dt><dd>${p[8]}</dd><dt>Business value</dt><dd>${p[9]}</dd></dl>
-</div></div></article>`).join('');
-document.querySelectorAll('.row').forEach(r=>{const btn=r.querySelector('button'),d=r.querySelector('.dossier');
- btn.onclick=()=>{const open=r.classList.toggle('open');btn.setAttribute('aria-expanded',open);d.style.maxHeight=open?d.scrollHeight+'px':'0'}});
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
- document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
- c.setAttribute('aria-pressed','true');const f=c.dataset.filter;
- document.querySelectorAll('.row').forEach(el=>el.classList.toggle('hidden',f!=='all'&&el.dataset.cat!==f));});
-/* simulator + fictional dataset */
-function simulate(){
- const team=+$('rTeam').value,demand=+$('rDemand').value,rate=+$('rRate').value/10;
- $('oTeam').textContent=team+' people';$('oDemand').textContent=demand+' / day';$('oRate').textContent=rate.toFixed(1);
- const cap=Math.round(team*rate);let back=437;const days=[];
- for(let d=0;d<20;d++){back=Math.max(0,back+demand-cap);days.push(back)}
- const mx=Math.max(...days,1);
- $('forecast').innerHTML=days.map((v,i)=>`<i class="${v>300?'hot':''}" style="height:${Math.max(2,100*v/mx)}%" title="Day ${i+1}: ${v}"></i>`).join('');
- $('sBack').textContent=days[19].toLocaleString();$('sCap').textContent=cap+' / day';
- $('sNeed').textContent=Math.ceil(demand/rate)+' people';
- $('simVerdict').textContent=cap>=demand
-  ?`Capacity ${cap}/day covers demand ${demand}/day — backlog drains to ${days[19]} by day 20. Now the question is quality: are the right requests closing first?`
-  :`Shortfall of ${demand-cap} requests every day. Backlog reaches ${days[19]} by day 20 — add ${Math.ceil(demand/rate)-team} people, raise closure quality, or cut demand at the source. The chart will not fix this; a decision will.`;}
-['rTeam','rDemand','rRate'].forEach(id=>$(id).addEventListener('input',simulate));simulate();
-const teams=["Support","Operations","Logistics","Quality"];let seed=42;
-const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};const rows=[];
-for(let m=1;m<=6;m++)for(const t of teams){const n=38+Math.floor(rnd()*46);
- for(let i=0;i<n;i++){const r=rnd(),pr=rnd();const status=r<.72?"Resolved":r<.9?"In progress":"Overdue";
-  rows.push({team:t,status,pri:pr<.25?"High":pr<.8?"Normal":"Low",days:+(0.6+rnd()*5.4).toFixed(1),sla:status==="Resolved"&&rnd()<.88});}}
-teams.forEach(t=>{const o=document.createElement('option');o.textContent=t;$('fTeam').appendChild(o)});
-function lab(){const t=$('fTeam').value,s=$('fStatus').value,pr=$('fPri').value;
- const d=rows.filter(r=>(t==="all"||r.team===t)&&(s==="all"||r.status===s)&&(pr==="all"||r.pri===pr));
- const res=d.filter(r=>r.status==="Resolved");
- $('kTotal').textContent=d.length.toLocaleString();
- $('kSla').textContent=res.length?Math.round(100*res.filter(r=>r.sla).length/res.length)+'%':'–';
- $('kAvg').textContent=res.length?(res.reduce((a,r)=>a+r.days,0)/res.length).toFixed(1)+'d':'–';}
-['fTeam','fStatus','fPri'].forEach(id=>$(id).addEventListener('change',lab));lab();
-/* reveal + rail state */
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.06});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+{skill:"Data Analysis",disc:"data",level:"Proven",demo:"analysis",title:"From 1,414 messy requests to three decisions",desc:"Cleaning, deduplication and trend analysis on an operations request log, ending in recommendations — not just charts.",problem:"A raw request log with duplicates, mixed date formats and free-text statuses could not answer: where is work stuck?",approach:"Profile the data, standardise statuses, remove exact duplicates, then analyse volume, ageing and team load before recommending.",tools:"Excel · Power BI · data cleaning",output:"A cleaned dataset, ageing analysis and three prioritised actions with owners.",shows:"Analytical method: question → cleaning → evidence → recommendation."},
+{skill:"Microsoft Excel",disc:"data",level:"Proven",demo:"excel",title:"Scheduling & reporting workbook for 100–150 people",desc:"A structured workbook with live formulas, validation and a one-page summary — try editing the numbers.",problem:"Manual rosters and copy-paste reports broke every month and hid errors until review day.",approach:"Structured tables, data validation, SUMIFS/COUNTIFS logic and a summary sheet that updates itself.",tools:"Excel tables · SUMIFS · validation · conditional formatting",output:"A self-updating roster and reporting workbook used for teams of 100–150.",shows:"Workbook architecture that survives real monthly use."},
+{skill:"Microsoft Power BI",disc:"data",level:"Proven",demo:"dashboard",title:"Executive operations dashboard",desc:"SLA, backlog and ageing in one view, with filters a manager can drive live.",problem:"Managers received static screenshots and could not interrogate a number in the room.",approach:"Model the data once, define KPI measures, then design one page around the five decision questions.",tools:"Power BI · measures · drill-through design",output:"An interactive executive dashboard: filter by team and status below.",shows:"BI design: modelling, measures and decision-led layout."},
+{skill:"Data Visualization",disc:"data",level:"Proven",demo:"viz",title:"The right chart for the question",desc:"Same data, four chart choices — see how the message changes with the form.",problem:"Pie charts for trends and bar charts for parts-of-whole were burying the story.",approach:"Match form to question: trend → line, comparison → bar, composition → stacked, distribution → histogram.",tools:"Chart selection · annotation · hierarchy",output:"A chart-choice system applied across reports and decks.",shows:"Visual reasoning, not chart decoration."},
+{skill:"KPI Reporting",disc:"data",level:"Proven",demo:"kpi",title:"KPI definitions people can audit",desc:"Every KPI with a formula, a target and a traffic light — move the actuals and watch status change.",problem:"Teams argued about whose SLA number was right because nobody shared a definition.",approach:"Write each KPI as: definition, formula, target, owner, review rhythm. Then automate the calculation.",tools:"KPI dictionary · targets · RAG logic",output:"A KPI pack where every number can be traced to its formula.",shows:"Governance behind the numbers."},
+{skill:"Dashboards",disc:"data",level:"Proven",demo:"dashboard2",title:"One-page dashboard, zero hunting",desc:"Designing the page itself: hierarchy, spacing and the five-second test.",problem:"Dashboards with 20 equal boxes forced managers to hunt for the one number that mattered.",approach:"One headline KPI, supporting evidence below, exceptions highlighted, everything else removed.",tools:"Layout hierarchy · exception highlighting",output:"A one-page operational dashboard readable in five seconds.",shows:"Dashboard UX as a discipline of its own."},
+{skill:"Reporting",disc:"data",level:"Proven",demo:"report",title:"The monthly report that writes its first draft",desc:"A structured report template: headline, evidence, exceptions, actions — generated from the data.",problem:"Monthly reporting meant rebuilding the same document by hand and re-typing numbers.",approach:"Fixed structure, linked figures, exception tables that populate themselves, actions carried forward.",tools:"Report templates · linked tables · narrative structure",output:"A repeatable monthly report produced in a fraction of the time.",shows:"Reporting as a system, not a monthly scramble."},
+{skill:"SQL",disc:"tools",level:"Learning project",demo:"sql",title:"Answering business questions with SQL",desc:"JOINs, aggregation and filtering on a small operations database — run the queries.",problem:"Which team carries the oldest backlog? Spreadsheet filtering could not answer it reliably.",approach:"Model requests, teams and statuses as tables; write JOIN + GROUP BY queries per question.",tools:"SQL · JOIN · GROUP BY · HAVING",output:"A query set answering backlog, SLA and ageing questions.",shows:"Database thinking — currently deepening this skill."},
+{skill:"Python",disc:"tools",level:"Learning project",demo:"python",title:"Python cleaning & analysis workflow",desc:"A pandas workflow that cleans a raw export and summarises it — step through it.",problem:"Repeated manual cleaning of the same export, with the same errors returning monthly.",approach:"Script the cleaning once: parse dates, normalise text, drop duplicates, summarise by team.",tools:"Python · pandas · matplotlib",output:"A repeatable cleaning-and-summary script with charts.",shows:"Automation mindset — currently deepening this skill."},
+{skill:"Microsoft Access",disc:"tools",level:"Proven",demo:"access",title:"Equipment records database",desc:"Tables, relationships, forms and reports for device records — explore the schema.",problem:"Equipment records lived in scattered sheets; nobody trusted counts or locations.",approach:"Relational design: devices, holders, locations, movements — with forms for entry and reports for audit.",tools:"Access · relationships · forms · queries · reports",output:"A working records database with audit-ready reports.",shows:"Real database design in daily operational use."},
+{skill:"VBA",disc:"tools",level:"Proven",demo:"vba",title:"One-click report generation",desc:"A macro that assembles the monthly pack — run the simulation.",problem:"Assembling the monthly pack meant an hour of copying sheets and fixing formats.",approach:"Automate the assembly: refresh, format, export, log — with error checks before anything is sent.",tools:"VBA · workbook automation · error handling",output:"Report assembly reduced to one checked click.",shows:"Practical automation inside the tools teams already have."},
+{skill:"Presentation Design",disc:"pres",level:"Proven",demo:"ba",title:"Slide transformation: 74 words → 16",desc:"Before/after: the same content, rebuilt around one message. Drag the slider.",problem:"Dense slides were read aloud; the decision got lost in the paragraph.",approach:"One message per slide, headline as the conclusion, evidence as a visual, detail moved to appendix.",tools:"Story structure · hierarchy · typography",output:"Executive slides understood in one read.",shows:"Communication design, not slide decoration."},
+{skill:"Microsoft PowerPoint",disc:"pres",level:"Proven",demo:"slides",title:"Executive deck system",desc:"A master-based deck: cover, evidence, decision and appendix templates. Flip through.",problem:"Every deck started from a blank file, so quality and branding drifted.",approach:"Build masters and layouts once — cover, KPI, chart, comparison, decision — then write into them.",tools:"PowerPoint masters · layouts · charts",output:"A reusable executive deck system in Arabic RTL and English.",shows:"Production-grade PowerPoint craft."},
+{skill:"Canva",disc:"design",level:"Proven",demo:"canva",title:"Social campaign kit",desc:"A branded set of social visuals with one system across formats — switch the format.",problem:"One-off posts looked unrelated; the brand never accumulated recognition.",approach:"Define palette, type and layout rules once, then produce a kit across post, story and banner.",tools:"Canva · brand kit · templates",output:"A consistent campaign kit ready for weekly production.",shows:"Fast, systematic social design."},
+{skill:"Adobe Creative Suite",disc:"design",level:"Proven",demo:"adobe",title:"Creative production across Adobe tools",desc:"Photo treatment, layout and motion assets — each piece labelled with its application.",problem:"Campaign assets needed retouching, print layout and motion versions from one source.",approach:"Photoshop for image treatment, Illustrator for vector identity, InDesign-style layout discipline, After Effects principles for motion.",tools:"Photoshop · Illustrator · layout & motion",output:"Print- and screen-ready creative assets from one identity.",shows:"Professional creative toolchain, honestly labelled per piece."},
+{skill:"Graphic Design",disc:"design",level:"Proven",demo:"graphic",title:"Identity & editorial design",desc:"A calm luxury identity system: palette, type and layout rules. Recolour it live.",problem:"Materials looked cheap and inconsistent, undermining otherwise strong work.",approach:"Editorial grid, restrained palette, strong typography, generous negative space — applied everywhere.",tools:"Identity systems · editorial layout · typography",output:"A recognisable identity across documents, covers and campaigns.",shows:"Six years of design judgement as a system."},
+{skill:"Video Editing",disc:"video",level:"Proven",demo:"video",title:"Documentary & short-form editing",desc:"Pacing, chapters and sound design on a timeline — scrub the edit.",problem:"Raw footage dumps bored viewers in the first ten seconds.",approach:"Structure first: hook, chapters, before/after order, music and effects only where they serve the story.",tools:"Editing · pacing · sound design · titles",output:"Documentary-style films and short social cuts that hold attention.",shows:"Story-led editing, not effects-led."}];
+const $=s=>document.querySelector(s),disc=id=>DISC.find(d=>d.id===id);
+$("#disc5").innerHTML=DISC.map(d=>`<button data-disc="${d.id}" aria-label="Explore ${d.name}"><div class="no" style="color:${d.color}">${d.no}</div><h3>${d.name}</h3><p>${d.blurb}</p><div class="bar" style="background:${d.color}"></div></button>`).join("");
+$("#bands").innerHTML=DISC.map(d=>`<div class="band reveal"><div><div class="kicker" style="color:${d.color}">${d.no}</div><h3>${d.name}</h3></div><div><p>${d.blurb}</p><div class="skills">${P.filter(p=>p.disc===d.id).map(p=>`<button data-skill="${p.skill}">${p.skill}${p.level==="Learning project"?" · learning":""}</button>`).join("")}</div></div></div>`).join("");
+let filter="all";
+$("#chips").innerHTML=[{id:"all",name:"All 17 skills"},...DISC].map(d=>`<button class="chip${d.id==="all"?" on":""}" data-chip="${d.id}">${d.name}</button>`).join("");
+function render(){const q=$("#q").value.toLowerCase();const list=P.filter(p=>(filter==="all"||p.disc===filter)&&(p.skill+" "+p.title+" "+p.desc).toLowerCase().includes(q));
+$("#count").textContent=list.length+" of 17 demonstrations";
+$("#grid").innerHTML=list.map(p=>{const d=disc(p.disc);return `<button class="card" data-skill="${p.skill}"><div class="strip" style="background:${d.color}"></div><div class="top"><span class="skill" style="color:${d.color}">${p.skill}</span><span class="level${p.level==="Learning project"?" learn":""}">${p.level}</span></div><h3>${p.title}</h3><p>${p.desc}</p><span class="open">Open demonstration →</span></button>`}).join("")||"<p>No match — try another search.</p>";}
+render();
+document.addEventListener("click",e=>{
+const chip=e.target.closest("[data-chip]");if(chip){filter=chip.dataset.chip;document.querySelectorAll("[data-chip]").forEach(c=>c.classList.toggle("on",c===chip));render();return}
+const db=e.target.closest("[data-disc]");if(db){filter=db.dataset.disc;document.querySelectorAll("[data-chip]").forEach(c=>c.classList.toggle("on",c.dataset.chip===filter));render();$("#work").scrollIntoView({behavior:"smooth"});return}
+const sk=e.target.closest("[data-skill]");if(sk)openProject(sk.dataset.skill);});
+$("#q").addEventListener("input",render);
+const dlg=$("#dlg");$("#mClose").onclick=()=>dlg.close();dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+function openProject(skill){const p=P.find(x=>x.skill===skill),d=disc(p.disc);
+$("#mKick").textContent=d.no+" — "+d.name;$("#mTitle").textContent=p.title;
+$("#mMeta").textContent=p.skill+" · "+p.level+" · "+p.tools;
+$("#mGrid").innerHTML=[["The problem",p.problem],["My approach",p.approach],["The output",p.output],["What it demonstrates",p.shows]].map(x=>`<div><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join("");
+$("#demoTitle").textContent="Live demonstration — "+p.skill;
+DEMOS[p.demo]($("#demo"));dlg.showModal();dlg.scrollTop=0;}
+const TEAMS=[["Alpha",412,91,96],["Bravo",358,87,121],["Charlie",301,84,88],["Delta",343,90,82]];
+function bars(rows,color){const max=Math.max(...rows.map(r=>r[1]));return `<div class="bars">${rows.map(r=>`<div class="bar-row"><span>${r[0]}</span><div class="track"><div class="fill" style="width:${r[1]/max*100}%;background:${color}"></div></div><b>${r[2]??r[1]}</b></div>`).join("")}</div>`}
+const DEMOS={
+dashboard(el){el.innerHTML=`<label>Team <select id="dTeam"><option value="all">All teams</option>${TEAMS.map(t=>`<option>${t[0]}</option>`).join("")}</select></label><div class="kpis" id="dK"></div><div id="dB"></div>`;
+const upd=()=>{const v=el.querySelector("#dTeam").value,rows=v==="all"?TEAMS:TEAMS.filter(t=>t[0]===v);
+const tot=rows.reduce((a,t)=>a+t[1],0),sla=Math.round(rows.reduce((a,t)=>a+t[1]*t[2],0)/tot),back=rows.reduce((a,t)=>a+t[3],0);
+el.querySelector("#dK").innerHTML=[["Requests",tot],["SLA %",sla+"%"],["Backlog",back],["Avg days",(3.9-sla/40).toFixed(1)]].map(k=>`<div class="kpi"><b>${k[1]}</b><span>${k[0]}</span></div>`).join("");
+el.querySelector("#dB").innerHTML="<b>Requests by team</b>"+bars(rows.map(t=>[t[0],t[1]]),"#2ea89c")};
+el.querySelector("#dTeam").onchange=upd;upd()},
+dashboard2(el){el.innerHTML=`<div class="kpis"><div class="kpi"><b style="color:#e8a33d">387</b><span>Backlog — act now</span></div><div class="kpi"><b>89%</b><span>SLA</span></div><div class="kpi"><b>3.3d</b><span>Avg resolution</span></div><div class="kpi"><b>12</b><span>Overdue &gt; 7d</span></div></div><b>Exception first: oldest backlog by team</b>${bars(TEAMS.map(t=>[t[0],t[3]]),"#e8a33d")}<p class="note">The five-second test: headline number, status, exceptions. Everything else earns its place or leaves.</p>`},
+analysis(el){el.innerHTML=`<b>Cleaning log</b><table><tr><th>Step</th><th>Rows</th><th>Removed</th></tr><tr><td>Raw export</td><td>1,612</td><td>—</td></tr><tr><td>Exact duplicates</td><td>1,548</td><td>64</td></tr><tr><td>Status standardised</td><td>1,501</td><td>47 invalid</td></tr><tr><td>Dates parsed</td><td>1,414</td><td>87 undated</td></tr></table><p style="margin-top:14px"><b>Finding:</b> Bravo carries 31% of backlog with 25% of volume — a capacity problem, not effort. <b>Recommendation:</b> move two schedulers for four weeks; review ageing weekly.</p>`},
+excel(el){el.innerHTML=`<p style="margin-top:0">Edit headcount or requests — totals recalculate like the workbook:</p><table><tr><th>Team</th><th>People</th><th>Requests</th><th>Per person</th></tr>${TEAMS.map((t,i)=>`<tr><td>${t[0]}</td><td><input type="text" size="4" value="${28+i*4}" data-p="${i}"></td><td><input type="text" size="5" value="${t[1]}" data-r="${i}"></td><td data-out="${i}"></td></tr>`).join("")}<tr><th>Total</th><th id="xP"></th><th id="xR"></th><th id="xA"></th></tr></table>`;
+const upd=()=>{let P=0,R=0;TEAMS.forEach((t,i)=>{const p=+el.querySelector(`[data-p="${i}"]`).value||0,r=+el.querySelector(`[data-r="${i}"]`).value||0;P+=p;R+=r;el.querySelector(`[data-out="${i}"]`).textContent=p?(r/p).toFixed(1):"—"});
+el.querySelector("#xP").textContent=P;el.querySelector("#xR").textContent=R;el.querySelector("#xA").textContent=P?(R/P).toFixed(1)+" / person":""};
+el.querySelectorAll("input").forEach(i=>i.oninput=upd);upd()},
+viz(el){el.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap">${["Trend","Comparison","Composition","Distribution"].map((x,i)=>`<button class="btn ${i?"ghost":""}" data-v="${x}">${x}</button>`).join("")}</div><div id="vOut" style="margin-top:16px"></div>`;
+const data={Trend:["Jan",72,78,81,79,85,89],Comparison:null,Composition:null,Distribution:null};
+const draw=k=>{const o=el.querySelector("#vOut");
+if(k==="Trend")o.innerHTML="<b>SLA % by month — line shows direction</b>"+bars([["Jan",72],["Feb",78],["Mar",81],["Apr",79],["May",85],["Jun",89]],"#2ea89c");
+if(k==="Comparison")o.innerHTML="<b>Backlog by team — bars compare fairly</b>"+bars(TEAMS.map(t=>[t[0],t[3]]),"#2b5ea7");
+if(k==="Composition")o.innerHTML=`<b>Request mix — one stacked bar, parts of a whole</b><div style="display:flex;height:34px;border-radius:10px;overflow:hidden;margin-top:10px"><div style="width:46%;background:#17877b;padding:8px">Scheduling 46%</div><div style="width:31%;background:#b87333;padding:8px">Records 31%</div><div style="width:23%;background:#7a3b69;padding:8px">Reports 23%</div></div>`;
+if(k==="Distribution")o.innerHTML="<b>Resolution days — histogram shows the long tail</b>"+bars([["0–1d",420],["2–3d",510],["4–5d",286],["6–7d",121],["8d+",77]],"#c24b38")};
+el.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{el.querySelectorAll("[data-v]").forEach(x=>x.classList.add("ghost"));b.classList.remove("ghost");draw(b.dataset.v)});draw("Trend")},
+kpi(el){el.innerHTML=`<label>SLA actual: <b id="kV">89%</b> (target 90%)</label><input type="range" min="70" max="100" value="89" id="kR"><div class="kpis"><div class="kpi"><b id="kS"></b><span>Status</span></div><div class="kpi"><b>90%</b><span>Target</span></div><div class="kpi"><b>Weekly</b><span>Review</span></div><div class="kpi"><b>Ops lead</b><span>Owner</span></div></div><p class="note">Definition: requests closed within agreed days ÷ all closed requests. Formula, target, owner, rhythm — every KPI, every time.</p>`;
+const r=el.querySelector("#kR"),upd=()=>{const v=+r.value;el.querySelector("#kV").textContent=v+"%";const s=el.querySelector("#kS");s.textContent=v>=90?"● On target":v>=85?"● Watch":"● Act now";s.style.color=v>=90?"#2ea89c":v>=85?"#e8a33d":"#e06a4f"};
+r.oninput=upd;upd()},
+report(el){el.innerHTML=`<button class="btn" id="rGen">Generate this month's report</button><div id="rOut" style="margin-top:16px"></div>`;
+el.querySelector("#rGen").onclick=()=>{el.querySelector("#rOut").innerHTML=`<div style="background:#fffdf7;color:#101418;border-radius:14px;padding:22px"><div class="kicker" style="color:#b87333">Monthly operations report</div><h3 style="margin:8px 0">Backlog fell to 387; SLA held at 89%</h3><p style="line-height:1.65">Volume rose 6% while ageing improved in three of four teams. Bravo remains the constraint and carries the oldest queue.</p><b>Exceptions</b><ul style="line-height:1.8"><li>12 requests overdue beyond 7 days — owners named.</li><li>Records backlog up 9% — audit scheduled.</li></ul><b>Actions carried forward</b><ul style="line-height:1.8"><li>Temporary scheduler move to Bravo (4 weeks).</li><li>Weekly ageing review until backlog &lt; 300.</li></ul></div>`}},
+sql(el){el.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-q="1">Oldest backlog by team</button><button class="btn ghost" data-q="2">SLA by team</button><button class="btn ghost" data-q="3">Overdue list</button></div><pre id="sCode"></pre><div id="sOut"></div>`;
+const Q={1:[`SELECT t.team, COUNT(*) AS backlog,\n       MAX(CURRENT_DATE - r.opened_on) AS oldest_days\nFROM requests r JOIN teams t ON t.id = r.team_id\nWHERE r.status = 'open'\nGROUP BY t.team ORDER BY oldest_days DESC;`,[["Bravo",121,19],["Alpha",96,14],["Charlie",88,11],["Delta",82,9]]],
+2:[`SELECT t.team,\n  ROUND(100.0*AVG(r.closed_in_sla),1) AS sla_pct\nFROM requests r JOIN teams t ON t.id = r.team_id\nWHERE r.status = 'closed'\nGROUP BY t.team;`,[["Alpha","91.0%"],["Delta","90.0%"],["Bravo","87.0%"],["Charlie","84.0%"]]],
+3:[`SELECT r.id, t.team, r.opened_on\nFROM requests r JOIN teams t ON t.id = r.team_id\nWHERE r.status='open'\n  AND CURRENT_DATE - r.opened_on > 7\nORDER BY r.opened_on;`,[["#1042","Bravo","19 days"],["#1077","Bravo","16 days"],["#1091","Alpha","14 days"]]]};
+const run=k=>{el.querySelector("#sCode").textContent=Q[k][0];el.querySelector("#sOut").innerHTML=`<table>${Q[k][1].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`};
+el.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>run(b.dataset.q));run(1)},
+python(el){el.innerHTML=`<pre>import pandas as pd
+df = pd.read_csv("requests_raw.csv")
+df["opened_on"] = pd.to_datetime(df["opened_on"], errors="coerce")
+df = df.drop_duplicates().dropna(subset=["opened_on"])
+df["status"] = df["status"].str.strip().str.lower()
+summary = df.groupby("team").agg(
+    requests=("id","count"),
+    backlog=("status", lambda s:(s=="open").sum()))</pre><button class="btn" id="pRun">Run workflow</button><div id="pOut" style="margin-top:14px"></div>`;
+el.querySelector("#pRun").onclick=()=>{el.querySelector("#pOut").innerHTML=`<table><tr><th>team</th><th>requests</th><th>backlog</th></tr>${TEAMS.map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td><td>${t[3]}</td></tr>`).join("")}</table><p class="note">1,612 raw rows → 1,414 clean rows. Same script, every month, no manual drift.</p>`}},
+access(el){el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">${[["Devices","id · serial · type · status"],["Holders","id · name · team"],["Locations","id · site · room"],["Movements","device_id · from · to · date"]].map(t=>`<div class="kpi"><b style="font-size:18px">${t[0]}</b><span style="text-transform:none;letter-spacing:0">${t[1]}</span></div>`).join("")}</div><p style="line-height:1.7">Relationships enforce one truth: a device has one current holder and location; every move is logged. Entry happens through forms with validation; audit reports come from queries — nobody edits tables directly.</p>`},
+vba(el){el.innerHTML=`<pre>Sub BuildMonthlyPack()
+    RefreshAllTables
+    If CheckTotals() = False Then MsgBox "Totals mismatch": Exit Sub
+    ExportSummaryPDF
+    LogRun Now, Environ("Username")
+End Sub</pre><button class="btn" id="vRun">▶ Run macro (simulation)</button><div id="vOut" style="margin-top:14px"></div>`;
+el.querySelector("#vRun").onclick=()=>{const steps=["Refreshing tables…","Checking totals… ✓ matched","Formatting summary…","Exporting PDF…","Logging run… ✓ done in 4s"];const o=el.querySelector("#vOut");o.innerHTML="";steps.forEach((s,i)=>setTimeout(()=>o.innerHTML+=`<div>▸ ${s}</div>`,i*420))}},
+ba(el){el.innerHTML=`<div class="ba"><div class="layer before"><h5>Operations Update</h5><ul><li>Volume increased this month across teams</li><li>Some requests took longer than usual</li><li>We are monitoring the situation closely</li><li>Next steps to be discussed</li></ul></div><div class="layer after" id="baAfter"><h5>Backlog is a Bravo capacity problem.</h5><ul><li>121 of 387 backlog sits in one team</li><li>Decision: move 2 schedulers for 4 weeks</li><li>Review ageing every Monday</li></ul></div></div><input type="range" min="0" max="100" value="50" id="baR" aria-label="Before after slider"><p class="note">Drag: left = before (74 words, no decision), right = after (16-word message, decision first).</p>`;
+el.querySelector("#baR").oninput=e=>el.querySelector("#baAfter").style.clipPath=`inset(0 0 0 ${e.target.value}%)`},
+slides(el){const S=[["COVER","Turning complex data into clear decisions","Hady Yousef — executive briefing"],["EVIDENCE","Backlog 387 · SLA 89%","Three of four teams improving; Bravo constrained."],["DECISION","Move two schedulers to Bravo","Four weeks, weekly ageing review, owner named."],["APPENDIX","Method & definitions","KPI formulas, data sources, audit trail."]];
+el.innerHTML=`<div id="sl" style="height:230px;border-radius:14px;background:linear-gradient(120deg,#14202e,#1d3a4a);padding:28px"></div><div style="display:flex;gap:10px;margin-top:14px;align-items:center"><button class="btn ghost" id="slP">← Prev</button><span id="slN" class="mono"></span><button class="btn" id="slNx">Next →</button></div>`;
+let i=0;const draw=()=>{el.querySelector("#sl").innerHTML=`<div class="kicker">${S[i][0]}</div><h3 style="font-size:30px;margin:14px 0 8px;line-height:1.15">${S[i][1]}</h3><p style="color:#c3cad1">${S[i][2]}</p>`;el.querySelector("#slN").textContent=(i+1)+" / "+S.length};
+el.querySelector("#slNx").onclick=()=>{i=(i+1)%S.length;draw()};el.querySelector("#slP").onclick=()=>{i=(i+S.length-1)%S.length;draw()};draw()},
+canva(el){el.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap">${["Post 1:1","Story 9:16","Banner 16:9"].map((x,i)=>`<button class="btn ${i?"ghost":""}" data-f="${i}">${x}</button>`).join("")}</div><div id="cOut" style="margin-top:16px;display:flex;justify-content:center"></div>`;
+const F=[[300,300],[190,338],[460,259]];const draw=i=>{el.querySelector("#cOut").innerHTML=`<div class="poster" style="width:${F[i][0]}px;height:${F[i][1]}px;max-width:100%;background:linear-gradient(150deg,#14202e,#7a3b69)"><div class="kicker">HADY YOUSEF</div><b>Data, made<br>decisive.</b><span style="margin-top:8px;color:#e8dcc2">Dashboards · Design · Video</span></div>`};
+el.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>draw(+b.dataset.f));draw(0)},
+adobe(el){el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">${[["Photoshop","Photo treatment & compositing","linear-gradient(140deg,#123a5c,#2b5ea7)"],["Illustrator","Vector identity & icons","linear-gradient(140deg,#5c2e12,#b87333)"],["Layout","Editorial documents & covers","linear-gradient(140deg,#2e1230,#7a3b69)"],["Motion","Titles & animated assets","linear-gradient(140deg,#3a1410,#c24b38)"]].map(x=>`<div class="poster" style="height:170px;background:${x[2]}"><div class="kicker">${x[0]}</div><b style="font-size:21px">${x[1]}</b></div>`).join("")}</div><p class="note">Each asset labelled with the application that produced it — no vague “Adobe” claims.</p>`},
+graphic(el){el.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap">${[["Navy / Copper","#14202e","#b87333"],["Ivory / Charcoal","#f4efe4","#101418"],["Teal / Gold","#0e3a36","#c9a86a"]].map((x,i)=>`<button class="btn ${i?"ghost":""}" data-g="${i}">${x[0]}</button>`).join("")}</div><div id="gOut" style="margin-top:16px"></div>`;
+const G=[["#14202e","#b87333","#f4efe4"],["#f4efe4","#101418","#101418"],["#0e3a36","#c9a86a","#f4efe4"]];
+const draw=i=>{const[bg,ac,fg]=G[i];el.querySelector("#gOut").innerHTML=`<div style="background:${bg};color:${fg};border-radius:14px;padding:30px;border:1px solid #ffffff33"><div class="kicker" style="color:${ac}">Identity system</div><div style="font-size:42px;font-weight:900;line-height:1.02;margin:10px 0">HADY YOUSEF</div><div style="height:4px;background:${ac};width:120px;margin:14px 0"></div><p style="margin:0;opacity:.85">Editorial grid · restrained palette · typography carries the brand.</p></div>`};
+el.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>draw(+b.dataset.g));draw(0)},
+video(el){el.innerHTML=`<div class="tl" id="tl">${[["Hook",0,12,"#c24b38"],["Chapter 1",12,30,"#b87333"],["Before → After",42,30,"#17877b"],["Decision",72,16,"#2b5ea7"],["Close",88,12,"#7a3b69"]].map(s=>`<i style="left:${s[1]}%;width:${s[2]}%;background:${s[3]}" title="${s[0]}"></i>`).join("")}<div class="playhead" id="ph" style="left:0"></div></div><input type="range" min="0" max="100" value="0" id="vR" aria-label="Scrub timeline"><p id="vCap" style="font-size:17px"></p><p class="note">Scrub the edit: hook in 3 seconds, chapters with purpose, sound only where the story needs it.</p>`;
+const caps=[[12,"0:00 — Hook: the problem in one shot."],[42,"Chapter 1 — context, best footage only."],[72,"Before → during → after, in building order."],[88,"The decision the film exists to support."],[101,"Close — name, mark, silence."]];
+el.querySelector("#vR").oninput=e=>{const v=+e.target.value;el.querySelector("#ph").style.left=v+"%";el.querySelector("#vCap").textContent=caps.find(c=>v<c[0])[1]};
+el.querySelector("#vCap").textContent=caps[0][1]}
+};
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(x=>io.observe(x));
 </script></body></html>
