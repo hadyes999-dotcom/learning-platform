@@ -1725,4 +1725,239 @@ img,video{max-width:100%}
  .presentation-downloads i{width:32px;height:32px}
 }
 </style>
+
+<style id="scroll-scenes-v10">
+/*
+  Scroll choreography, tuned per section.
+  --sp: 0 -> 1 while a section crosses the viewport.
+  --sc: -1 -> 1, centred when the section is centred.
+  Only visual layers/cards move; body copy and controls stay readable/stable.
+*/
+[data-scroll-scene]{--sp:.5;--sc:0;--sa:0}
+[data-scroll-scene].scene-active .scene-move{will-change:transform,translate,rotate,scale}
+.scene-move{transition:translate .18s linear,rotate .18s linear,scale .18s linear}
+
+/* HERO — the circled project planes part and tilt as Hady scrolls down. */
+body .hero .plane{translate:0 0!important}
+body .hero .p1{translate:calc(var(--sc)*-58px) calc(var(--sc)*34px)!important;rotate:calc(var(--sc)*-4deg)}
+body .hero .p2{translate:calc(var(--sc)*62px) calc(var(--sc)*28px)!important;rotate:calc(var(--sc)*4deg)}
+body .hero .p3{translate:calc(var(--sc)*-48px) calc(var(--sc)*-30px)!important;rotate:calc(var(--sc)*3deg)}
+body .hero .p4{translate:calc(var(--sc)*52px) calc(var(--sc)*-26px)!important;rotate:calc(var(--sc)*-3deg)}
+body .hero .p5{translate:calc(var(--sc)*30px) calc(var(--sc)*-42px)!important;rotate:calc(var(--sc)*5deg)}
+body .hero .portrait-wrap{translate:0 calc(var(--sc)*-14px)}
+body .hero .hero-dash{translate:0 calc(var(--sc)*20px);scale:calc(1 + var(--sa)*.018)}
+body .hero .proof span:nth-child(1){translate:calc(var(--sc)*-10px) calc(var(--sc)*8px)}
+body .hero .proof span:nth-child(2){translate:0 calc(var(--sc)*-10px)}
+body .hero .proof span:nth-child(3){translate:calc(var(--sc)*10px) calc(var(--sc)*8px)}
+
+/* WORKS — map tiles drift in sequence; project artwork parallaxes inside each distinct card. */
+#works .project-map a{translate:0 calc(var(--sc)*var(--lift,10px));rotate:calc(var(--sc)*var(--tilt,1deg))}
+#works .project-map a:nth-child(1){--lift:-16px;--tilt:-1.4deg}
+#works .project-map a:nth-child(2){--lift:12px;--tilt:1.1deg}
+#works .project-map a:nth-child(3){--lift:-10px;--tilt:-.8deg}
+#works .project-map a:nth-child(4){--lift:16px;--tilt:1.5deg}
+#works .index button{translate:0 calc(var(--sc)*var(--lift,8px))}
+#works .index button:nth-child(odd){--lift:-9px}
+#works .index button:nth-child(even){--lift:9px}
+#works .card{translate:0 calc(var(--sc)*var(--lift,10px));rotate:calc(var(--sc)*var(--tilt,.7deg))}
+#works .card:nth-child(1){--lift:-14px;--tilt:-.8deg}
+#works .card:nth-child(2){--lift:12px;--tilt:.7deg}
+#works .card:nth-child(3){--lift:-10px;--tilt:-.6deg}
+#works .card:nth-child(4){--lift:15px;--tilt:.9deg}
+#works .card:nth-child(5){--lift:-13px;--tilt:-.7deg}
+#works .card:nth-child(6){--lift:11px;--tilt:.6deg}
+#works .card img{transform:translate3d(calc(var(--sc)*var(--pan,16px)),0,0) scale(1.09)!important}
+#works .card:nth-child(odd) img{--pan:-18px}
+#works .card:nth-child(even) img{--pan:18px}
+
+/* ABOUT — proof tiles breathe in opposite directions, like a balance sheet settling. */
+#about .about-proof>div{translate:0 calc(var(--sc)*var(--lift,10px));rotate:calc(var(--sc)*var(--tilt,1deg))}
+#about .about-proof>div:nth-child(1){--lift:-15px;--tilt:-1.2deg}
+#about .about-proof>div:nth-child(2){--lift:11px;--tilt:.9deg}
+#about .about-proof>div:nth-child(3){--lift:-11px;--tilt:-.8deg}
+#about .about-proof>div:nth-child(4){--lift:15px;--tilt:1.2deg}
+#about .about-proof b{display:inline-block;scale:calc(1 + var(--sa)*.045)}
+
+/* DATA — KPI cards step like a chart; bars and evidence images move at different depths. */
+#data .kpi{translate:0 calc(var(--sc)*var(--lift,12px));rotate:calc(var(--sc)*var(--tilt,1deg))}
+#data .kpi:nth-child(1){--lift:-18px;--tilt:-1.3deg}
+#data .kpi:nth-child(2){--lift:-6px;--tilt:-.5deg}
+#data .kpi:nth-child(3){--lift:7px;--tilt:.6deg}
+#data .kpi:nth-child(4){--lift:18px;--tilt:1.3deg}
+#data .bar-fill{transform-origin:left center;scale:calc(.9 + var(--sp)*.1) 1}
+#data .gallery figure{translate:0 calc(var(--sc)*var(--lift,14px));rotate:calc(var(--sc)*var(--tilt,1deg))}
+#data .gallery figure:nth-child(odd){--lift:-16px;--tilt:-1deg}
+#data .gallery figure:nth-child(even){--lift:16px;--tilt:1deg}
+#data .gallery figure img{transform:translate3d(calc(var(--sc)*-14px),0,0) scale(1.07)!important}
+#data .gallery figure:nth-child(even) img{transform:translate3d(calc(var(--sc)*14px),0,0) scale(1.07)!important}
+#data .model-preview{translate:0 calc(var(--sc)*12px)}
+
+/* CODE — pipeline image slides in from its side; query stages cascade. */
+#code .split>img{translate:calc(var(--sc)*-24px) calc(var(--sc)*10px);rotate:calc(var(--sc)*-1.4deg);scale:calc(1 + var(--sa)*.02)}
+#code .sql-flow>*{translate:0 calc(var(--sc)*var(--lift,10px));rotate:calc(var(--sc)*var(--tilt,.7deg))}
+#code .sql-flow>*:nth-child(1){--lift:-16px;--tilt:-1deg}
+#code .sql-flow>*:nth-child(2){--lift:-8px;--tilt:-.5deg}
+#code .sql-flow>*:nth-child(3){--lift:0px;--tilt:0deg}
+#code .sql-flow>*:nth-child(4){--lift:8px;--tilt:.5deg}
+#code .sql-flow>*:nth-child(5){--lift:16px;--tilt:1deg}
+#code .sql-full{translate:calc(var(--sc)*10px) 0}
+
+/* IDENTITY SHIFT — the two worlds crossfade in space, not with a hard cut. */
+#identity-shift>img{transform:translate3d(calc(var(--sc)*-34px),0,0) scale(1.09)!important}
+#identity-shift .shift-copy{translate:calc(var(--sc)*18px) calc(var(--sc)*-12px)}
+#identity-shift .shift-pill{translate:calc(var(--sc)*-12px) 0}
+#identity-shift .shift-pill.coral{translate:calc(var(--sc)*12px) 0}
+
+/* SLIDES — the three real decks fan open, then settle into the theatre. */
+#slides .stack-back{transform:translate3d(calc(var(--sc)*34px),calc(var(--sc)*-22px),0) rotate(calc(5deg + var(--sc)*4deg))!important}
+#slides .stack-mid{transform:translate3d(calc(var(--sc)*-30px),calc(var(--sc)*8px),0) rotate(calc(-4deg + var(--sc)*-3deg))!important}
+#slides .stack-front{transform:translate3d(calc(var(--sc)*12px),calc(var(--sc)*24px),0) rotate(calc(1.5deg + var(--sc)*1.6deg)) scale(calc(1 + var(--sa)*.018))!important}
+#slides .stack-orbit{rotate:calc(var(--sc)*7deg);scale:calc(1 + var(--sa)*.035)}
+#slides .presentation-proof>div{translate:0 calc(var(--sc)*var(--lift,10px))}
+#slides .presentation-proof>div:nth-child(1){--lift:-13px}
+#slides .presentation-proof>div:nth-child(2){--lift:0px}
+#slides .presentation-proof>div:nth-child(3){--lift:13px}
+#slides .presentation-principles span{translate:0 calc(var(--sc)*var(--lift,7px));rotate:calc(var(--sc)*var(--tilt,.7deg))}
+#slides .presentation-principles span:nth-child(odd){--lift:-8px;--tilt:-.8deg}
+#slides .presentation-principles span:nth-child(even){--lift:8px;--tilt:.8deg}
+#slides .deck-tab{translate:calc(var(--sc)*var(--shift,10px)) 0}
+#slides .deck-tab:nth-child(1){--shift:-14px}
+#slides .deck-tab:nth-child(2){--shift:0px}
+#slides .deck-tab:nth-child(3){--shift:14px}
+#slides .deck-stage{translate:0 calc(var(--sc)*14px);rotate:calc(var(--sc)*.45deg)}
+#slides .presentation-downloads a{translate:0 calc(var(--sc)*var(--lift,10px));rotate:calc(var(--sc)*var(--tilt,.7deg))}
+#slides .presentation-downloads a:nth-child(1){--lift:-12px;--tilt:-.8deg}
+#slides .presentation-downloads a:nth-child(2){--lift:0px;--tilt:0deg}
+#slides .presentation-downloads a:nth-child(3){--lift:12px;--tilt:.8deg}
+
+/* DESIGN — coral stage art parallaxes; identity pieces and posters fan by type. */
+#design .coral-art img{transform:translate3d(calc(var(--sc)*24px),calc(var(--sc)*-12px),0) scale(1.07)!important}
+#design .coral-metric{translate:calc(var(--sc)*-16px) calc(var(--sc)*12px);rotate:calc(var(--sc)*-1.2deg)}
+#design .coral-bars i{transform-origin:bottom;scale:1 calc(.82 + var(--sp)*.18)}
+#design .meridian-id>*{translate:0 calc(var(--sc)*var(--lift,10px));rotate:calc(var(--sc)*var(--tilt,.7deg))}
+#design .meridian-id>*:nth-child(odd){--lift:-12px;--tilt:-.8deg}
+#design .meridian-id>*:nth-child(even){--lift:12px;--tilt:.8deg}
+#design .creative-grid figure{translate:0 calc(var(--sc)*var(--lift,14px));rotate:calc(var(--sc)*var(--tilt,1deg))}
+#design .creative-grid figure:nth-child(3n+1){--lift:-17px;--tilt:-1.2deg}
+#design .creative-grid figure:nth-child(3n+2){--lift:5px;--tilt:.45deg}
+#design .creative-grid figure:nth-child(3n){--lift:17px;--tilt:1.2deg}
+#design .creative-grid figure img{transform:translate3d(0,calc(var(--sc)*-10px),0) scale(1.06)!important}
+#design .poster-row figure{translate:0 calc(var(--sc)*var(--lift,14px));rotate:calc(var(--sc)*var(--tilt,1.4deg))}
+#design .poster-row figure:nth-child(1){--lift:-18px;--tilt:-2deg}
+#design .poster-row figure:nth-child(2){--lift:8px;--tilt:.7deg}
+#design .poster-row figure:nth-child(3){--lift:-14px;--tilt:2deg}
+#design .poster-row figure img{transform:scale(calc(1.03 + var(--sa)*.035))!important}
+
+/* VIDEO — film and reel counter-move like two cuts crossing. */
+#video .video-grid figure{translate:calc(var(--sc)*var(--shift,16px)) calc(var(--sc)*var(--lift,10px));rotate:calc(var(--sc)*var(--tilt,1deg))}
+#video .video-grid figure:nth-child(1){--shift:-20px;--lift:-10px;--tilt:-.8deg}
+#video .video-grid figure:nth-child(2){--shift:20px;--lift:14px;--tilt:1.1deg}
+#video .video-shell video,#video .video-shell img{scale:calc(1 + var(--sa)*.025)}
+#video .dls .btn{translate:0 calc(var(--sc)*var(--lift,7px))}
+#video .dls .btn:nth-child(odd){--lift:-8px}
+#video .dls .btn:nth-child(even){--lift:8px}
+
+/* SKILLS — four proof columns rise as a wave; rows nudge in sequence. */
+#skills .skill{translate:0 calc(var(--sc)*var(--lift,12px));rotate:calc(var(--sc)*var(--tilt,.8deg))}
+#skills .skill:nth-child(1){--lift:-17px;--tilt:-1deg}
+#skills .skill:nth-child(2){--lift:-6px;--tilt:-.4deg}
+#skills .skill:nth-child(3){--lift:7px;--tilt:.5deg}
+#skills .skill:nth-child(4){--lift:17px;--tilt:1deg}
+#skills .skill li{translate:calc(var(--sc)*var(--shift,5px)) 0}
+#skills .skill li:nth-child(odd){--shift:-6px}
+#skills .skill li:nth-child(even){--shift:6px}
+
+/* SERVICES — each offer card has its own entrance depth; samples zoom gently. */
+#services .svc article{translate:0 calc(var(--sc)*var(--lift,14px));rotate:calc(var(--sc)*var(--tilt,.8deg))}
+#services .svc article:nth-child(3n+1){--lift:-17px;--tilt:-1deg}
+#services .svc article:nth-child(3n+2){--lift:6px;--tilt:.45deg}
+#services .svc article:nth-child(3n){--lift:17px;--tilt:1deg}
+#services .service-sample img{transform:translate3d(calc(var(--sc)*-10px),0,0) scale(1.07)!important}
+#services .svc article:nth-child(even) .service-sample img{transform:translate3d(calc(var(--sc)*10px),0,0) scale(1.07)!important}
+
+/* CONTACT — closing headline settles; actions cascade without moving the copy block. */
+#contact h2{translate:0 calc(var(--sc)*-12px);scale:calc(1 + var(--sa)*.018)}
+#contact .cta-stack a{translate:0 calc(var(--sc)*var(--lift,8px));rotate:calc(var(--sc)*var(--tilt,.6deg))}
+#contact .cta-stack a:nth-child(odd){--lift:-9px;--tilt:-.7deg}
+#contact .cta-stack a:nth-child(even){--lift:9px;--tilt:.7deg}
+
+/* Section numbers and headings get a restrained depth cue in every room. */
+[data-scroll-scene] .room-num{translate:calc(var(--sc)*-12px) calc(var(--sc)*-16px);rotate:calc(var(--sc)*-2deg)}
+[data-scroll-scene] h2{translate:0 calc(var(--sc)*-7px)}
+
+/* Smaller travel on phones: visible, but never enough to fight the finger or clip cards. */
+@media(max-width:820px){
+  body .hero .p1{translate:calc(var(--sc)*-34px) calc(var(--sc)*22px)!important}
+  body .hero .p2{translate:calc(var(--sc)*36px) calc(var(--sc)*18px)!important}
+  body .hero .p3{translate:calc(var(--sc)*-30px) calc(var(--sc)*-20px)!important}
+  body .hero .p4{translate:calc(var(--sc)*32px) calc(var(--sc)*-18px)!important}
+  #works .card,#data .kpi,#design .creative-grid figure,#services .svc article{translate:0 calc(var(--sc)*var(--lift,10px)*.72)}
+  #slides .stack-back{transform:translate3d(calc(var(--sc)*20px),calc(var(--sc)*-14px),0) rotate(calc(5deg + var(--sc)*3deg))!important}
+  #slides .stack-mid{transform:translate3d(calc(var(--sc)*-18px),calc(var(--sc)*6px),0) rotate(calc(-4deg + var(--sc)*-2deg))!important}
+  #slides .stack-front{transform:translate3d(calc(var(--sc)*8px),calc(var(--sc)*16px),0) rotate(calc(1.5deg + var(--sc)*1.2deg))!important}
+  #video .video-grid figure{translate:calc(var(--sc)*var(--shift,16px)*.55) calc(var(--sc)*var(--lift,10px)*.72)}
+}
+</style>
+<script id="scroll-scenes-v10-js">
+(function(){
+  var scenes=[].slice.call(document.querySelectorAll('header[id],section[id],footer[id]'));
+  if(!scenes.length)return;
+  scenes.forEach(function(scene){scene.setAttribute('data-scroll-scene',scene.id||'scene');});
+  var selector=[
+    '.hero .plane','.hero .portrait-wrap','.hero .hero-dash','.hero .proof span',
+    '#works .project-map a','#works .index button','#works .card',
+    '#about .about-proof>div',
+    '#data .kpi','#data .gallery figure','#data .model-preview',
+    '#code .split>img','#code .sql-flow>*','#code .sql-full',
+    '#identity-shift>img','#identity-shift .shift-copy','#identity-shift .shift-pill',
+    '#slides .stack-card','#slides .stack-orbit','#slides .presentation-proof>div',
+    '#slides .presentation-principles span','#slides .deck-tab','#slides .deck-stage',
+    '#slides .presentation-downloads a',
+    '#design .coral-art img','#design .coral-metric','#design .meridian-id>*',
+    '#design .creative-grid figure','#design .poster-row figure',
+    '#video .video-grid figure','#video .dls .btn',
+    '#skills .skill','#skills .skill li',
+    '#services .svc article',
+    '#contact h2','#contact .cta-stack a',
+    '[data-scroll-scene] .room-num','[data-scroll-scene] h2'
+  ].join(',');
+  var items=[].slice.call(document.querySelectorAll(selector));
+  items.forEach(function(item){item.classList.add('scene-move');});
+  var active=new Set(), ticking=false;
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+  function update(){
+    ticking=false;
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    active.forEach(function(item){
+      var r=item.getBoundingClientRect();
+      var centre=r.top+r.height/2;
+      /* Each card/visual gets its own crossing, so long sections keep moving
+         from top to bottom instead of saturating at the section entrance. */
+      var c=clamp((vh*.55-centre)/(vh*.82),-1,1);
+      var p=(c+1)/2;
+      item.style.setProperty('--sp',p.toFixed(4));
+      item.style.setProperty('--sc',c.toFixed(4));
+      item.style.setProperty('--sa',Math.abs(c).toFixed(4));
+    });
+  }
+  function request(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){active.add(entry.target);entry.target.classList.add('scene-active');}
+        else{active.delete(entry.target);entry.target.classList.remove('scene-active');}
+      });
+      request();
+    },{rootMargin:'22% 0px 22% 0px',threshold:0});
+    items.forEach(function(item){io.observe(item);});
+  }else{
+    items.forEach(function(item){active.add(item);item.classList.add('scene-active');});
+  }
+  addEventListener('scroll',request,{passive:true});
+  addEventListener('resize',request,{passive:true});
+  addEventListener('orientationchange',request,{passive:true});
+  request();
+})();
+</script>
+
 </body></html>
