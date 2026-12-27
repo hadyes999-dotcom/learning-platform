@@ -632,6 +632,32 @@ dialog[open]{animation:dlgIn .5s cubic-bezier(.16,.84,.3,1)}
 .compare-grid h3,.proof-cards h3{margin-bottom:10px}.compare-grid p,.proof-cards p{line-height:1.55;opacity:.9}
 .type-rail{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.type-rail span{padding:10px 15px;border:1px solid rgba(217,179,108,.55);border-radius:999px;font-weight:800;font-size:13px}
 @media(max-width:820px){.mnav{grid-template-columns:repeat(7,minmax(0,1fr))!important;font-size:10px!important}}
+</style><style>
+.project-map a{position:relative;overflow:hidden;background:linear-gradient(150deg,rgba(217,179,108,.14),rgba(255,255,255,.03) 55%);transition:transform .35s,border-color .35s}
+.project-map a:hover{transform:translateY(-4px);border-color:rgba(217,179,108,.8)}
+.project-map a.map-video{background:linear-gradient(150deg,rgba(255,91,69,.28),rgba(58,34,24,.55));border-color:rgba(255,128,101,.65)}
+.project-map a.map-video b{color:#FFB59F}
+.video-grid{grid-template-columns:1fr 1fr!important}
+.video-grid figure:last-child{max-width:none}
+.video-grid figure.v-land video{aspect-ratio:16/9!important;max-height:none}
+.video-grid figure.v-reel{max-width:420px;justify-self:center;width:100%}
+.video-grid figure.v-reel video{aspect-ratio:9/16!important;max-height:76vh}
+@media(max-width:700px){.video-grid{grid-template-columns:1fr!important}.video-grid figure.v-reel{width:min(88vw,380px)}}
+</style><style>
+/* Final stair composition */
+.video-grid{align-items:start!important;gap:34px 30px!important}
+.video-grid figure{transition:transform .5s ease,box-shadow .5s ease}
+.video-grid figure:nth-child(2){margin-top:96px!important}
+.video-grid figure:nth-child(3){margin-top:-36px!important}
+.video-grid figure:nth-child(4){margin-top:60px!important}
+.video-grid figure:hover{transform:translateY(-6px)}
+.video-grid figcaption{font-size:12.5px!important;opacity:.92}
+@media(max-width:700px){
+ .video-grid{gap:26px!important}
+ .video-grid figure:nth-child(n){margin-top:0!important}
+ .video-grid figure.v-land{width:96%;margin-right:auto!important}
+ .video-grid figure.v-reel{width:min(80vw,360px);margin-left:auto!important;margin-right:0!important}
+}
 </style></head><body>
 <div id="cursor"></div><div id="bar"></div>
 <nav><a href="#top">HADY YOUSEF</a><div><a href="#works">CORE WORK</a><a href="#data">DATA &amp; BI</a><a href="#code">CODE</a><a href="#slides">PRESENTATIONS</a><a href="#design">DESIGN</a><a href="#video">VIDEO</a><a href="#services">SERVICES</a></div><a href="#contact">CONTACT</a></nav><div class="mnav"><a href="#works">WORK</a><a href="#data">DATA</a><a href="#slides">SLIDES</a><a href="#design">DESIGN</a><a href="#video">VIDEO</a><a href="#services">SERVICES</a><a href="#contact">CONTACT</a></div>
@@ -660,7 +686,8 @@ dialog[open]{animation:dlgIn .5s cubic-bezier(.16,.84,.3,1)}
 <nav class="project-map reveal" aria-label="Portfolio structure">
 <a href="#works"><b>OPERATIONS CASE STUDY</b><span>Projects 1–4 · one connected 3,570-request story</span></a>
 <a href="#works"><b>INDEPENDENT ANALYTICS</b><span>Project 5 Retail · Project 6 HR Workforce</span></a>
-<a href="#design"><b>BRAND IDENTITY</b><span>Section 5 · Meridian identity, print, outdoor, social and web</span></a>
+<a href="#design"><b>BRAND IDENTITY</b><span>Section 5 · Meridian + Noqta «نقطة» identity, print, outdoor, social and web</span></a>
+<a class="map-video" href="#video"><b>▶ VIDEO &amp; MOTION</b><span>Section 6 · 4 films — 2 landscape, 2 reels, incl. Noqta coffee ad</span></a>
 
 </nav><div class="index" id="pindex"></div><div class="pager"><button id="prevP" aria-label="Previous project">Previous</button><button id="nextP" aria-label="Next project">Next</button><span id="pCount" aria-live="polite">Project 1 of 6</span></div><div class="dragwrap" id="dragwrap"><div class="drag" id="drag"></div></div><p class="scope">Operations: 3,570 requests · SLA 91.3% overall, Q3 81.3%. Retail (independent): 2,400 orders · $332,856 revenue · Q4 margin 17.5%.</p></section>
 
@@ -960,10 +987,13 @@ document.getElementById('deckNext').addEventListener('click',function(){i=i<coun
 <section id="video" data-identity="creative"><div class="room-num reveal">6</div>
 <p class="kicker reveal">CREATIVE STUDIO — VIDEO &amp; MOTION</p>
 <h2 class="reveal">Video Editing &amp;<br>Motion Graphics</h2>
-<p class="lede reveal">Kinetic typography with a job to do: hook, problem, product, proof, call to action. Motion, transitions and music built around the message.</p>
+<p class="lede reveal">Four films, two formats: cinematic real motion and kinetic typography — hook, problem, product, proof, call to action. Motion, transitions and music built around the message.</p>
 <div class="video-grid reveal">
-<figure style="margin:0"><div class="video-shell"><video controls playsinline preload="none" aria-label="Meridian SaaS product film, 16:9, 30 seconds" poster="assets/meridian-film-poster.png" data-video-src="downloads/meridian-product-film.mp4"></video><button class="video-play" type="button" data-play-video>▶ PLAY FILM</button></div><div class="video-status" aria-live="polite"></div><figcaption style="margin-top:12px;font-weight:800;letter-spacing:.08em;font-size:13px">FILM 1 — SAAS PRODUCT FILM · KINETIC TYPOGRAPHY / PROMO MOTION · 16:9 · 30 SECONDS · PURPOSE: HOOK → PROBLEM → PROOF → SIGN-UP</figcaption></figure>
-<figure style="margin:0"><div class="video-shell"><video controls playsinline preload="none" aria-label="Meridian vertical social reel, 9:16, 20 seconds" poster="assets/meridian-reel-poster.png" data-video-src="downloads/meridian-vertical-reel.mp4"></video><button class="video-play" type="button" data-play-video>▶ PLAY REEL</button></div><div class="video-status" aria-live="polite"></div><figcaption style="margin-top:12px;font-weight:800;letter-spacing:.08em;font-size:13px">REEL 2 — VERTICAL SOCIAL CUT · KINETIC TYPOGRAPHY / PROMO MOTION · 9:16 · 20 SECONDS · PURPOSE: STOP THE SCROLL, LAND ONE MESSAGE</figcaption></figure>
+<figure class="v-land" style="margin:0"><div class="video-shell"><video controls playsinline preload="none" aria-label="Meridian SaaS product film, 16:9, 30 seconds" poster="assets/meridian-film-poster.png" data-video-src="downloads/meridian-product-film.mp4"></video><button class="video-play" type="button" data-play-video>▶ PLAY FILM</button></div><div class="video-status" aria-live="polite"></div><figcaption style="margin-top:12px;font-weight:800;letter-spacing:.08em;font-size:13px">FILM 1 — SAAS PRODUCT FILM · KINETIC TYPOGRAPHY / PROMO MOTION · 16:9 · 30 SECONDS · PURPOSE: HOOK → PROBLEM → PROOF → SIGN-UP</figcaption></figure>
+<figure class="v-reel" style="margin:0"><div class="video-shell"><video controls playsinline preload="none" aria-label="Meridian vertical social reel, 9:16, 20 seconds" poster="assets/meridian-reel-poster.png" data-video-src="downloads/meridian-vertical-reel.mp4"></video><button class="video-play" type="button" data-play-video>▶ PLAY REEL</button></div><div class="video-status" aria-live="polite"></div><figcaption style="margin-top:12px;font-weight:800;letter-spacing:.08em;font-size:13px">REEL 3 — VERTICAL SOCIAL CUT · KINETIC TYPOGRAPHY / PROMO MOTION · 9:16 · 20 SECONDS · PURPOSE: STOP THE SCROLL, LAND ONE MESSAGE</figcaption></figure>
+<figure class="v-land" style="margin:0"><div class="video-shell"><video controls playsinline preload="none" aria-label="Operations command center cinematic film, 16:9, 8 seconds" poster="assets/command-poster.jpg" data-video-src="downloads/command-center-film.mp4"></video><button class="video-play" type="button" data-play-video>▶ PLAY FILM</button></div><div class="video-status" aria-live="polite"></div><figcaption style="margin-top:12px;font-weight:800;letter-spacing:.08em;font-size:13px">FILM 2 — OPERATIONS COMMAND CENTER · CINEMATIC REAL MOTION · 16:9 · 8 SECONDS · PURPOSE: DATA AT DECISION SCALE</figcaption></figure>
+<figure class="v-reel" style="margin:0"><div class="video-shell"><video controls playsinline preload="none" aria-label="Noqta coffee advertisement reel, 9:16, 18 seconds" poster="assets/noqta-poster.jpg" data-video-src="downloads/noqta-coffee-ad.mp4"></video><button class="video-play" type="button" data-play-video>▶ PLAY AD</button></div><div class="video-status" aria-live="polite"></div><figcaption style="margin-top:12px;font-weight:800;letter-spacing:.08em;font-size:13px">REEL 4 — NOQTA «نقطة» COFFEE AD · CINEMATIC REAL MOTION · 9:16 · 18 SECONDS · PURPOSE: CALM PREMIUM BRAND FILM</figcaption></figure>
+
 </div>
 </section>
 <script>(function(){
