@@ -1,0 +1,8 @@
+-- Power BI-ready package (companion dashboard is NOT native Power BI)
+Total Revenue = SUM(Sales[Revenue])
+Total Units = SUM(Sales[Units])
+Gross Margin % = DIVIDE(SUM(Sales[GrossProfit]),[Total Revenue])
+Revenue LY = CALCULATE([Total Revenue],SAMEPERIODLASTYEAR('Date'[Date]))
+Revenue Growth % = DIVIDE([Total Revenue]-[Revenue LY],[Revenue LY])
+-- Relationships: Sales[Month] -> Date[Month] (many-to-one, single direction)
+-- Sales[Product] -> Product[Product]; Sales[Region] -> Region[Region]
