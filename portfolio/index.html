@@ -224,6 +224,30 @@ dialog img{aspect-ratio:16/10}
  .poster-row{grid-template-columns:minmax(0,1fr);max-width:440px;margin-left:auto;margin-right:auto}
  .card{width:86vw}
 }
+
+/* CINEMATIC MULTI-IDENTITY — 2026-12-27 */
+:root{--id-bg:#080D16;--id-accent:#D9B36C;--id-accent2:#2589C5;--id-ink:#EDE9E0}
+body{background:var(--id-bg);transition:background-color 1.1s ease}
+nav{transition:background-color 1.1s ease,border-color 1.1s ease}
+nav a[aria-current="true"]{color:var(--id-accent);border-bottom:2px solid var(--id-accent)}
+.hero{background:radial-gradient(1100px 620px at 78% 18%,rgba(37,137,197,.28),transparent 60%),radial-gradient(800px 520px at 12% 85%,rgba(217,179,108,.20),transparent 60%),#080D16;color:#EDE9E0}
+.hero .tagline{font-size:clamp(30px,5.4vw,64px);letter-spacing:.01em}
+#works,#skills{background:linear-gradient(180deg,#101D2B,#0B1622);color:#EDE9E0}
+#data,#code{background:linear-gradient(180deg,#081421,#10283D);color:#EDE9E0}
+#data .kpi b,#code .tag{color:#A9DDF5}
+#design{background:radial-gradient(900px 560px at 85% 8%,rgba(255,91,69,.34),transparent 62%),linear-gradient(180deg,#100B0A,#1D0F0C);color:#E9D9CF}
+#design h2{color:#FF8065}
+#slides{background:radial-gradient(900px 560px at 12% 6%,rgba(185,120,74,.30),transparent 62%),linear-gradient(180deg,#19120E,#241811);color:#E9D9CF}
+#slides h2{color:#D9B36C}
+#video{background:radial-gradient(900px 560px at 82% 10%,rgba(73,185,214,.26),transparent 62%),linear-gradient(180deg,#10151A,#16202A);color:#EDE9E0}
+#video h2{color:#C8D0D8}
+#services{background:linear-gradient(135deg,#101D2B,#19120E 55%,#100B0A);color:#EDE9E0}
+footer#contact{background:radial-gradient(900px 560px at 50% 0%,rgba(217,179,108,.24),transparent 62%),#080D16;color:#EDE9E0}
+section,footer#contact{transition:background-color 1.1s ease}
+.room-num{color:transparent;-webkit-text-stroke:1px var(--id-accent);opacity:.55}
+.btn,.enter{transition:transform .35s ease,background-color .6s ease,color .6s ease,border-color .6s ease}
+.btn:hover,.enter:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){body,nav,section,.btn,.enter{transition:none}}
 </style></head><body>
 <div id="cursor"></div><div id="bar"></div>
 <nav><a href="#top">HADY YOUSEF</a><div><a href="#works">CORE WORK</a><a href="#data">DATA &amp; BI</a><a href="#code">CODE</a><a href="#slides">PRESENTATIONS</a><a href="#design">DESIGN</a><a href="#video">VIDEO</a><a href="#services">SERVICES</a></div><a href="#contact">CONTACT</a></nav><div class="mnav"><a href="#works">WORK</a><a href="#data">DATA</a><a href="#design">DESIGN</a><a href="#video">VIDEO</a><a href="#services">SERVICES</a><a href="#contact">CONTACT</a></div>
@@ -237,9 +261,9 @@ dialog img{aspect-ratio:16/10}
 <div class="identity"><div class="portrait-wrap"><img class="portrait" src="assets/hady-yousef-portrait.jpg" alt="Hady Yousef"></div></div>
 <div class="kicker">EXECUTIVE PRESENTATIONS · KPI REPORTING</div>
 <h1 class="name-line"><span class="out">Hady</span> <em>Yousef</em></h1>
-<div class="tagline">Decisions, made visible.</div>
-<p><b>I turn operations data into dashboards, KPI reports and board-ready presentations</b> — so managers can see what needs action, who owns it, and by when.</p>
-<a class="enter" href="#works">SEE CORE WORK</a> <a class="enter" style="background:none;color:var(--amber);border:2px solid var(--amber)" href="#services">START A PROJECT</a> <a class="enter" style="background:none;color:var(--paper);border:2px solid rgba(242,236,223,.5)" download="Hady-Yousef-CV.pdf" href="downloads/Hady-Yousef-CV.pdf">DOWNLOAD CV</a>
+<div class="tagline">TURNING DATA<br>INTO DECISIONS.</div>
+<p><b>I transform complex operational data into clear dashboards, actionable KPI reports, and executive-ready presentations</b> that help decision-makers see what matters.</p>
+<a class="enter" href="#works">EXPLORE MY WORK</a> <a class="enter" style="background:none;color:var(--amber);border:2px solid var(--amber)" href="#services">LET'S BUILD SOMETHING</a> <a class="enter" style="background:none;color:var(--paper);border:2px solid rgba(242,236,223,.5)" download="Hady-Yousef-CV.pdf" href="downloads/Hady-Yousef-CV.pdf">DOWNLOAD CV</a>
 <div class="proof"><span>Professional experience since 2022</span><span>1,000+ service requests tracked into SLA reporting</span><span>Workforce schedules for teams of 100–150</span></div>
 </div><div class="scrollhint">SCROLL</div></header>
 
@@ -378,8 +402,8 @@ FROM d ORDER BY sla_pct;
 <article><h3>Brand &amp; campaign design</h3><p><b>Problem:</b> a product people cannot remember.</p><p><b>You get:</b> identity system, guidelines, campaign and social assets.</p><p><b>Proof:</b> Section 05 — Meridian.</p></article> <article><h3>Video &amp; motion graphics</h3><p><b>Problem:</b> a launch nobody watches to the end.</p><p><b>You get:</b> product film, vertical reel, captions and storyboard.</p><p><b>Proof:</b> Section 06 — Meridian film &amp; reel.</p></article> <article><h3>How it starts</h3><p><b>1.</b> Send the file and the decision it must support.</p><p><b>2.</b> You get scope, deliverables and deadline in writing.</p><p><b>3.</b> Delivery includes source files + handover note.</p></article>
 <article><h3>Credentials</h3><p>Benha University: LL.B., postgraduate diplomas, LL.M. DataCamp: Associate Data Analyst &amp; Data Analyst (2026). Data/operations experience since 2022.</p></article>
 </div></section>
-<footer id="contact"><h2>Bring the problem.<br>Leave with the work.</h2>
-<p style="font-size:20px;margin:18px auto 30px;max-width:640px">Data, dashboards and executive presentations — start with the decision you need to make.</p>
+<footer id="contact"><h2>HAVE A PROJECT<br>IN MIND?</h2>
+<p style="font-size:20px;margin:18px auto 30px;max-width:640px">Let's turn your next idea into something exceptional.</p>
 <div class="cta-stack"><a href="mailto:hadyelsanabary@gmail.com?subject=Project%20enquiry%20for%20Hady%20Yousef">EMAIL: hadyelsanabary@gmail.com</a><a href="https://www.linkedin.com/in/hadye9" target="_blank" rel="noopener">MESSAGE ON LINKEDIN</a><a download="Hady-Yousef-CV.pdf" href="downloads/Hady-Yousef-CV.pdf">DOWNLOAD CV (PDF)</a></div><p style="margin-top:34px;font-size:13px;opacity:.65">Transparency: demonstration projects use fictional data; SQL &amp; Python are learning projects; Power BI / Access items are ready-to-import packages, not native files.</p></footer>
 
 <dialog id="dlg"><button class="close" id="dlgClose" aria-label="Close">×</button><img loading="lazy" id="dlgImg" alt=""><div class="meta">
@@ -436,4 +460,13 @@ return `<div class="bar-row"><button type="button" data-team="${tm}" title="Dril
 insight.textContent=n?`Insight: SLA ${kSla.textContent}% on ${n.toLocaleString()} requests, ${kBack.textContent} still open, $${Math.round(pen).toLocaleString()} penalty exposure. Recommendation: ${+kSla.textContent<90?'attack the Field Services vendor-delivery cell first':'protect P1 Critical items and clear the over-30-day backlog'}.`:'No requests match — widen the filters.';}
 document.getElementById('trend').innerHTML=[['Jan',95.7],['Feb',94.8],['Mar',94.4],['Apr',95.3],['May',95.5],['Jun',96.5],['Jul',81.5],['Aug',79.1],['Sep',83.3],['Oct',94.6],['Nov',91.3],['Dec',96.1]].map(m=>`<div class="bar-row"><span>${m[0]}</span><div class="bar-track"><div class="bar-fill" style="width:${m[1]}%"></div></div><b>${m[1]}%</b></div>`).join('');
 bars.addEventListener('click',e=>{const b=e.target.closest('[data-team]');if(!b)return;fTeam.value=fTeam.value===b.dataset.team?'All':b.dataset.team;lab()});document.querySelectorAll('a[href="downloads/Hady-Yousef-CV.pdf"]').forEach(a=>a.href=document.querySelector('a[download="Hady-Yousef-CV.pdf"]').href);fTeam.onchange=lab;fStatus.onchange=lab;lab();if(location.hash){const t=document.querySelector(location.hash);if(t)setTimeout(()=>{document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,t.offsetTop)},900)}
-</script></body></html>
+</script>
+<script>
+(function(){var ids={top:['#080D16','#D9B36C','#2589C5'],works:['#101D2B','#D9B36C','#2589C5'],data:['#081421','#2589C5','#A9DDF5'],code:['#081421','#49B9D6','#A9DDF5'],slides:['#19120E','#B9784A','#D9B36C'],design:['#100B0A','#FF5B45','#FF8065'],video:['#10151A','#49B9D6','#C8D0D8'],skills:['#101D2B','#D9B36C','#2589C5'],services:['#14121A','#D9B36C','#FF8065'],contact:['#080D16','#D9B36C','#2589C5']};
+var root=document.documentElement;
+function apply(id){var v=ids[id];if(!v)return;root.style.setProperty('--id-bg',v[0]);root.style.setProperty('--id-accent',v[1]);root.style.setProperty('--id-accent2',v[2]);
+document.querySelectorAll('nav a').forEach(function(a){a.removeAttribute('aria-current');if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','true')});}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)apply(e.target.id)})},{rootMargin:'-42% 0px -50% 0px'});
+Object.keys(ids).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});apply('top');})();
+</script>
+</body></html>
