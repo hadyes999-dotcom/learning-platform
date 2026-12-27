@@ -300,18 +300,67 @@ section,footer#contact{transition:background-color 1.1s ease}
 .showcase-fig img{object-fit:contain}
 figure{box-shadow:0 24px 60px rgba(0,0,0,.35)}
 @media(max-width:700px){.poster-row{max-width:400px}.gallery{grid-template-columns:minmax(0,1fr)!important}section{padding-bottom:96px}}
+
+/* DUAL CINEMATIC IDENTITY — connector upgrade 2026-12-27 */
+:root{--data-bg:#080D16;--data-gold:#D9B36C;--data-ivory:#EDE9E0;--data-blue:#2589C5;--data-steel:#263849;--creative-bg:#100B0A;--coral:#FF5B45;--vermilion:#F05A40;--soft-coral:#FF8065;--warm-sand:#F3C6AE;--creative-ivory:#E9D9CF}
+html{scroll-padding-top:88px}section,footer{scroll-margin-top:76px}
+nav{backdrop-filter:blur(16px);border-bottom:1px solid color-mix(in srgb,var(--id-accent) 42%,transparent)}
+nav a,.mnav a{transition:color .6s ease,border-color .6s ease}
+.btn,.tag,.kicker,.coral-pill,.ba-label{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.15}
+.btn{min-height:46px}.tag{min-height:30px}
+section{isolation:isolate}section:before{content:"";position:absolute;inset:0 0 auto;height:150px;pointer-events:none;z-index:0;background:linear-gradient(180deg,color-mix(in srgb,var(--id-bg) 72%,transparent),transparent);opacity:.72}
+section>*{position:relative;z-index:1}
+#design:before{z-index:0}
+.about-band{background:radial-gradient(820px 460px at 88% 0,rgba(37,137,197,.24),transparent 62%),linear-gradient(180deg,#101D2B,#080D16);color:var(--data-ivory);padding-top:86px;padding-bottom:86px}
+.about-band h2{color:var(--data-ivory)}.about-band .kicker{color:var(--data-gold)}
+.about-proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:42px}
+.about-proof div{border:1px solid rgba(217,179,108,.34);background:rgba(38,56,73,.42);border-radius:20px;padding:24px;min-width:0}
+.about-proof b{display:block;font-size:clamp(30px,4vw,52px);line-height:1;color:var(--data-gold);margin-bottom:10px}.about-proof span{color:rgba(237,233,224,.78);line-height:1.45}
+.identity-shift{padding:0;min-height:min(920px,100svh);display:grid;align-items:center;overflow:hidden;background:var(--creative-bg);color:var(--creative-ivory)}
+.identity-shift:before{display:none}.identity-shift>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.shift-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,22,.88) 0,rgba(8,13,22,.58) 38%,rgba(16,11,10,.08) 72%),linear-gradient(0deg,rgba(16,11,10,.72),transparent 42%)}
+.shift-copy{position:relative;z-index:2;width:min(680px,88vw);margin-left:4vw;padding:110px 0}
+.shift-copy h2{font-size:clamp(58px,9vw,132px);line-height:.92;letter-spacing:-.045em;margin:26px 0;color:var(--data-ivory)}
+.shift-copy h2 em{font-style:normal;color:var(--coral)}.shift-copy>p:not(.shift-pill){font-size:clamp(17px,1.7vw,22px);line-height:1.65;color:rgba(233,217,207,.88);max-width:590px}
+.shift-pill{display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(169,221,245,.48);background:rgba(8,13,22,.68);border-radius:999px;padding:6px 18px 6px 6px;font-weight:850;letter-spacing:.06em;backdrop-filter:blur(10px)}
+.shift-pill b{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 14px;border-radius:999px;background:var(--data-blue);color:#fff}
+.shift-pill.coral{border-color:rgba(255,128,101,.58);margin-top:28px}.shift-pill.coral b{background:var(--coral);color:#1B0805}
+#slides{background:radial-gradient(900px 560px at 92% 4%,rgba(255,91,69,.28),transparent 60%),radial-gradient(760px 520px at 8% 8%,rgba(185,120,74,.34),transparent 62%),linear-gradient(180deg,#19120E,#100B0A);color:var(--creative-ivory)}
+#slides h2{background:linear-gradient(90deg,#D9B36C,#FF8065);-webkit-background-clip:text;background-clip:text;color:transparent}
+#slides .btn{border-color:#FF8065;color:#FFB59F}#slides .btn:hover{background:#FF5B45;color:#1B0805}
+.gallery img,.creative-grid img,.poster-row img,.showcase-fig img{object-fit:contain!important;background:#0A0F18}
+.gallery figure,.creative-grid figure,.poster-row figure,.showcase-fig{box-shadow:0 24px 70px rgba(0,0,0,.34)}
+.gallery figcaption,.creative-grid figcaption,.poster-row figcaption,.showcase-fig figcaption{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px}
+.ba{background:#111;box-shadow:0 30px 90px rgba(0,0,0,.42)}.ba img{object-fit:contain!important;background:#111}.ba-label{min-height:34px;padding:0 16px}
+.svc article{border:1px solid rgba(237,233,224,.16);background:rgba(255,255,255,.045);padding:28px;min-width:0}
+.svc article:nth-child(1){border-radius:8px 42px 8px 42px;border-top:4px solid #2589C5}.svc article:nth-child(2){border-radius:42px 8px 42px 8px;border-top:4px solid #D9B36C}.svc article:nth-child(3){border-radius:28px;border-top:4px solid #B9784A}.svc article:nth-child(4){border-radius:8px 8px 42px 42px;border-top:4px solid #FF5B45}.svc article:nth-child(5){border-radius:42px 42px 8px 8px;border-top:4px solid #49B9D6}.svc article:nth-child(6){border-radius:50% 28px 50% 28px/28px 50% 28px 50%;border-top:4px solid #FF8065}.svc article:nth-child(7){border-radius:20px;border-top:4px solid #C8D0D8}
+:focus-visible{outline:3px solid var(--id-accent);outline-offset:4px}
+@media(max-width:820px){
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .mnav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:rgba(5,7,11,.96);backdrop-filter:blur(16px);border-top:1px solid color-mix(in srgb,var(--id-accent) 45%,transparent)}
+ .mnav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 2px;font-size:clamp(9px,2.7vw,11px);letter-spacing:.02em;text-align:center}
+ section{padding-bottom:104px}.about-proof{grid-template-columns:1fr 1fr}.identity-shift{min-height:92svh}.identity-shift>img{object-position:62% center}.shift-copy{margin:0;padding:96px 5vw 118px;width:auto}.shift-shade{background:linear-gradient(90deg,rgba(8,13,22,.90),rgba(8,13,22,.48) 62%,rgba(16,11,10,.18)),linear-gradient(0deg,rgba(16,11,10,.78),transparent 48%)}
+ #design .poster-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:none;gap:14px}
+ #design .poster-row figure{padding:10px}#design .poster-row figure:last-child{grid-column:1/-1;width:min(52%,220px);justify-self:center}
+ #design .poster-row figcaption{font-size:10px;min-height:42px;padding:8px 4px}
+ .creative-grid{grid-template-columns:minmax(0,1fr)!important}.gallery{grid-template-columns:minmax(0,1fr)!important}
+ .showcase-fig{padding:10px}.svc article{border-radius:24px!important}
+}
+@media(max-width:430px){.about-proof{grid-template-columns:1fr 1fr;gap:10px}.about-proof div{padding:18px}.shift-copy h2{font-size:clamp(52px,16vw,72px)}.shift-pill{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.identity-shift>img,.btn,.enter{transition:none}}
+
 </style></head><body>
 <div id="cursor"></div><div id="bar"></div>
 <nav><a href="#top">HADY YOUSEF</a><div><a href="#works">CORE WORK</a><a href="#data">DATA &amp; BI</a><a href="#code">CODE</a><a href="#slides">PRESENTATIONS</a><a href="#design">DESIGN</a><a href="#video">VIDEO</a><a href="#services">SERVICES</a></div><a href="#contact">CONTACT</a></nav><div class="mnav"><a href="#works">WORK</a><a href="#data">DATA</a><a href="#design">DESIGN</a><a href="#video">VIDEO</a><a href="#services">SERVICES</a><a href="#contact">CONTACT</a></div>
 
-<header class="hero" id="top">
+<header class="hero" id="top" data-identity="data">
 <div class="corridor" id="corridor">
 <img loading="lazy" class="plane p1" src="assets/cover-01-operations.png" alt="Operations and SLA command center"><img loading="lazy" class="plane p2" src="assets/cover-02-intelligence.png" alt="Executive intelligence suite">
 <img loading="lazy" class="plane p3" src="assets/cover-04-presentations.png" alt="Executive presentation system"><img loading="lazy" class="plane p4" src="assets/cover-03-pipeline.png" alt="Analytics pipeline project">
 <img loading="lazy" class="plane p5" src="assets/slide-after.png" alt="Executive slide"></div>
 <div class="hero-core">
 <div class="identity"><div class="portrait-wrap"><img class="portrait" src="assets/hady-yousef-portrait.jpg" alt="Hady Yousef"></div></div>
-<div class="kicker">EXECUTIVE PRESENTATIONS · KPI REPORTING</div>
+<div class="kicker">DATA ANALYTICS · BUSINESS INTELLIGENCE · OPERATIONS · EXECUTIVE REPORTING · GRAPHIC DESIGN · PRESENTATION DESIGN · VIDEO EDITING</div>
 <h1 class="name-line"><span class="out">Hady</span> <em>Yousef</em></h1>
 <div class="tagline">TURNING DATA<br>INTO DECISIONS.</div>
 <p><b>I transform complex operational data into clear dashboards, actionable KPI reports, and executive-ready presentations</b> that help decision-makers see what matters.</p>
@@ -321,12 +370,13 @@ figure{box-shadow:0 24px 60px rgba(0,0,0,.35)}
 
 <div class="marquee"><div id="mq"></div></div>
 
-<section id="works"><div class="room-num reveal">01</div>
+<section id="works" data-identity="data"><div class="room-num reveal">1</div>
 <h2 class="reveal">Five core<br>projects.</h2>
-<p class="lede reveal">01–04 form one coherent 3,570-request operations story; 05 Retail Revenue &amp; Margin is a fully independent second dataset (2,400 orders) proving the same method in sales/finance. Open any case study: problem, approach, tools, skills proven, downloadable deliverables.</p>
+<p class="lede reveal">1–4 form one coherent 3,570-request operations story; 5 Retail Revenue &amp; Margin is a fully independent second dataset (2,400 orders) proving the same method in sales/finance. Open any case study: problem, approach, tools, skills proven, downloadable deliverables.</p>
 <div class="index" id="pindex"></div><div class="pager"><button id="prevP" aria-label="Previous project">Previous</button><button id="nextP" aria-label="Next project">Next</button><span id="pCount" aria-live="polite">Project 1 of 5</span></div><div class="dragwrap" id="dragwrap"><div class="drag" id="drag"></div></div><p class="scope">Operations: 3,570 requests · SLA 91.3% overall, Q3 81.3%. Retail (independent): 2,400 orders · $332,856 revenue · Q4 margin 17.5%.</p></section>
 
-<section class="teal" id="data"><div class="room-num reveal">02</div>
+<section id="about" data-identity="data" class="about-band"><p class="kicker reveal">ABOUT · EXECUTIVE PRECISION</p><h2 class="reveal">Operations experience,<br>presented with intent.</h2><p class="lede reveal">Since 2022, Hady Yousef has turned service operations into SLA reports, KPI dashboards and executive presentations — tracking 1,000+ service requests, building workforce schedules for teams of 100–150, and training people to use the numbers.</p><div class="about-proof reveal"><div><b>2022</b><span>Professional experience since</span></div><div><b>1,000+</b><span>Service requests tracked</span></div><div><b>100–150</b><span>People in workforce schedules</span></div><div><b>Trainer</b><span>People trained to act on reports</span></div></div></section>
+<section class="teal" id="data" data-identity="data"><div class="room-num reveal">2</div>
 <h2 class="reveal">Data &amp; Business<br>Intelligence</h2>
 <p class="lede reveal">Dashboards that start from the decision. Live lab on the flagship dataset: 3,570 requests across 5 departments — filter by department and priority, every KPI recalculates from the real aggregates. Click a department bar to drill down.</p>
 <div class="lab reveal"><label>Department <select id="fTeam"><option>All</option><option>Customer Operations</option><option>Field Services</option><option>Logistics</option><option>Quality Assurance</option><option>Technical Support</option></select></label>
@@ -340,7 +390,7 @@ figure{box-shadow:0 24px 60px rgba(0,0,0,.35)}
 <figure><img loading="lazy" src="assets/shot-powerbi-overview.png" alt="Power BI-ready executive overview by region"><figcaption>2 · REGIONAL SLA OVERVIEW</figcaption></figure>
 <figure><img loading="lazy" src="assets/chart-sla-trend.png" alt="Monthly SLA trend chart"><figcaption>SLA TREND — Q3 DROP</figcaption></figure><figure><img loading="lazy" src="assets/chart-retail-margin.png" alt="Retail revenue and gross margin by month"><figcaption>5 · RETAIL REVENUE &amp; MARGIN (INDEPENDENT)</figcaption></figure></div><p class="lede reveal" style="margin-top:22px;font-size:16px">Method: 12 months, 3,570 requests, cost per ticket $1,013, median resolution 23.8h. The Q3 drop (−14.5 pts) traces to Field Services × vendor delivery at 22.2% Q3 SLA — not headcount.</p></section>
 
-<section class="violet" id="code"><div class="room-num reveal">03</div>
+<section class="violet" id="code" data-identity="data"><div class="room-num reveal">3</div>
 <h2 class="reveal">Programming &amp;<br>Databases</h2>
 <p class="lede reveal">CTEs, JOINs, window functions and a pandas pipeline — executed on the downloadable 3,570-request database (dirty raw 3,598 rows → clean view 3,570). Why did SLA drop 14.5 points in Q3? Re-run it yourself.</p>
 <div class="split reveal"><img loading="lazy" src="assets/shot-pipeline-output.png" alt="Python pipeline executed output">
@@ -392,7 +442,8 @@ FROM d ORDER BY sla_pct;
 <a class="btn" download="03-python-analysis.py" href="downloads/03-python-analysis.py">Python</a>
 <a class="btn" download="03-analysis-notebook.ipynb" href="downloads/03-analysis-notebook.ipynb">Notebook</a><a class="btn" download="03-analytics-pipeline.db" href="downloads/03-analytics-pipeline.db">Database</a><a class="btn" download="03b-sla-automation.bas" href="downloads/03b-sla-automation.bas">VBA module</a><a class="btn" download="03c-access-ready-schema.sql" href="downloads/03c-access-ready-schema.sql">Access-ready schema</a></div></div></div></section>
 
-<section class="light" id="slides"><div class="room-num reveal">04</div>
+<section id="identity-shift" data-identity="creative" class="identity-shift" aria-label="Transition from data identity to creative identity"><img loading="lazy" src="assets/dual-identity-transition.jpg" alt="Midnight blue analytical geometry transforming into coral sculptural creative forms"><div class="shift-shade"></div><div class="shift-copy reveal"><p class="shift-pill"><b>IDENTITY 1</b> Data &amp; Business Intelligence</p><h2>One brand.<br><em>Two worlds.</em></h2><p>Precision first. Then expression — presentations, brand design and motion carry the same decisions into rooms where they must be felt, remembered and acted on.</p><p class="shift-pill coral"><b>IDENTITY 2</b> Creative &amp; Visual Design</p></div></section>
+<section class="light" id="slides" data-identity="creative"><div class="room-num reveal">4</div>
 <h2 class="reveal">Presentation<br>Design</h2>
 <p class="lede reveal">Executive storytelling: one message per slide, hierarchy you can read from the back of the room. Slide the divider: dense slide in, executive slide out — storytelling first, decoration last.</p>
 <div class="ba reveal"><span class="ba-label" style="left:14px">BEFORE</span><span class="ba-label" style="right:14px;z-index:2">AFTER</span><img loading="lazy" src="assets/slide-before.png" alt="Before: dense Q3 SLA slide"><img loading="lazy" class="after" id="baAfter" src="assets/slide-after.png" alt="After: executive Q3 SLA slide">
@@ -404,7 +455,7 @@ FROM d ORDER BY sla_pct;
 
 
 
-<section id="design"><div class="room-num reveal">05</div>
+<section id="design" data-identity="creative"><div class="room-num reveal">5</div>
 <div class="coral-stage reveal">
 <img class="coral-art" loading="lazy" src="assets/coral-sculpture.jpg" alt="Coral sliced sculptural profile in cinematic studio light">
 <div class="coral-copy">
@@ -431,7 +482,7 @@ FROM d ORDER BY sla_pct;
 <figure><a href="assets/meridian-poster-3.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/meridian-poster-3.png" alt="Meridian poster: Decide earlier"></a><figcaption>POSTER 3 — DECIDE EARLIER</figcaption></figure>
 </div><figure class="reveal showcase-fig"><img loading="lazy" src="assets/launch-poster.png" alt="Launch poster: Hady Yousef, five core projects, Creative Studio"><figcaption>LAUNCH POSTER — FIVE CORE PROJECTS</figcaption></figure><figure class="reveal showcase-fig"><img loading="lazy" src="assets/projects-showcase.png" alt="Showcase of five projects plus design and video wing"><figcaption>FIVE PROJECTS — DESIGN &amp; VIDEO WING</figcaption></figure><figure class="reveal showcase-fig"><img loading="lazy" src="assets/five-project-worlds.png" alt="Five project worlds, each with its own shape and colour"><figcaption>FIVE PROJECT WORLDS — EACH ITS OWN SHAPE &amp; COLOUR</figcaption></figure></section>
 
-<section id="video"><div class="room-num reveal">06</div>
+<section id="video" data-identity="creative"><div class="room-num reveal">6</div>
 <p class="kicker reveal">CREATIVE STUDIO — VIDEO &amp; MOTION</p>
 <h2 class="reveal">Video Editing &amp;<br>Motion Graphics</h2>
 <p class="lede reveal">Kinetic typography with a job to do: hook, problem, product, proof, call to action. Motion, transitions and music built around the message.</p>
@@ -442,7 +493,7 @@ FROM d ORDER BY sla_pct;
 <div class="dls reveal" style="margin-top:28px"><a class="btn" download="meridian-product-film.mp4" href="downloads/meridian-product-film.mp4">DOWNLOAD FILM (MP4)</a> <a class="btn" download="meridian-vertical-reel.mp4" href="downloads/meridian-vertical-reel.mp4">DOWNLOAD REEL (MP4)</a> <a class="btn" download="meridian-storyboard.md" href="downloads/meridian-storyboard.md">STORYBOARD</a></div>
 </section>
 
-<section id="skills"><div class="room-num reveal">07</div>
+<section id="skills" data-identity="data"><div class="room-num reveal">7</div>
 <h2 class="reveal">Core skills.<br>Mapped to proof.</h2><p class="lede reveal">Data &amp; BI and executive presentations lead, code proves the analysis, and the Creative Studio wing proves design and motion. Every skill below maps to work you can open.</p>
 <div class="skills reveal">
 <div class="skill"><h3>DATA &amp; BI</h3><ul><li>Data Analysis</li><li>Microsoft Excel</li><li>Microsoft Power BI</li><li>Data Visualization</li><li>KPI Reporting</li><li>Dashboards</li><li>Reporting</li></ul></div>
@@ -452,17 +503,17 @@ FROM d ORDER BY sla_pct;
 <p class="lede reveal" style="margin-top:36px">Proof map: Data Analysis, Excel, KPI Reporting, Dashboards, Reporting → Project 1 · Power BI, Data Visualization → Project 2 · SQL, Python → Project 3 · Presentation Design, PowerPoint → Project 4 · Access, VBA → Project 3 downloads (VBA module + Access-ready schema) · Graphic Design, Brand Identity → Section 5 Meridian identity &amp; campaign · Video Editing, Motion Graphics → Section 6 product film &amp; vertical reel.</p>
 <p class="lede reveal" style="margin-top:20px">Professional experience, in context: since 2022 I track 1,000+ service requests into SLA reports and dashboards — intake, owner, deadline, breach follow-up — and build workforce schedules for teams of 100–150. The five core projects above are demonstration builds on fictional data; that operating routine is the real experience behind them. Benha University law degrees and DataCamp data credentials.</p></section>
 
-<section id="services"><div class="room-num reveal">08</div><h2 class="reveal">Start with<br>the outcome.</h2>
+<section id="services" data-identity="studio"><div class="room-num reveal">8</div><p class="kicker reveal">THE PROFESSIONAL STUDIO</p><h2 class="reveal">Start with<br>the outcome.</h2>
 <p class="lede reveal">For hiring managers: download the CV. For clients: pick an outcome — you receive the deliverable, source files, and a short handover note. Start by email or LinkedIn with your file, deadline, and decision the work must support.</p>
 <div class="dls reveal" style="margin-top:28px"><a class="btn" href="mailto:hadyelsanabary@gmail.com?subject=Project%20enquiry%20for%20Hady%20Yousef">EMAIL: hadyelsanabary@gmail.com</a> <a class="btn" href="https://www.linkedin.com/in/hadye9" target="_blank" rel="noopener">MESSAGE ON LINKEDIN</a> <a class="btn" download="Hady-Yousef-CV.pdf" href="downloads/Hady-Yousef-CV.pdf">DOWNLOAD CV (PDF)</a> <a class="btn" download="Hady-Yousef-Executive-Brief.pdf" href="downloads/Hady-Yousef-Executive-Brief.pdf">BRIEF PDF</a> <a class="btn" download="Hady-Yousef-Executive-Brief.pptx" href="downloads/Hady-Yousef-Executive-Brief.pptx">BRIEF PPTX</a></div>
 <div class="svc reveal">
-<article><h3>Dashboard &amp; KPI reporting</h3><p><b>Problem:</b> messy sheets, no decision.</p><p><b>You get:</b> Excel/Power BI-ready dashboard, KPI definitions, report.</p><p><b>Proof:</b> Projects 01–02.</p></article>
+<article><h3>Dashboard &amp; KPI reporting</h3><p><b>Problem:</b> messy sheets, no decision.</p><p><b>You get:</b> Excel/Power BI-ready dashboard, KPI definitions, report.</p><p><b>Proof:</b> Projects 1–2.</p></article>
 <article><h3>Data cleanup &amp; automation</h3><p><b>Problem:</b> manual, error-prone reporting.</p><p><b>You get:</b> cleaned data, formulas/VBA logic, checks.</p><p><b>Proof:</b> Project 3.</p></article>
 <article><h3>Executive presentations</h3><p><b>Problem:</b> dense slides nobody reads.</p><p><b>You get:</b> editable PPTX, one message per slide.</p><p><b>Proof:</b> Project 4.</p></article>
 <article><h3>Brand &amp; campaign design</h3><p><b>Problem:</b> a product people cannot remember.</p><p><b>You get:</b> identity system, guidelines, campaign and social assets.</p><p><b>Proof:</b> Section 5 — Meridian.</p></article> <article><h3>Video &amp; motion graphics</h3><p><b>Problem:</b> a launch nobody watches to the end.</p><p><b>You get:</b> product film, vertical reel, captions and storyboard.</p><p><b>Proof:</b> Section 6 — Meridian film &amp; reel.</p></article> <article><h3>How it starts</h3><p><b>1.</b> Send the file and the decision it must support.</p><p><b>2.</b> You get scope, deliverables and deadline in writing.</p><p><b>3.</b> Delivery includes source files + handover note.</p></article>
 <article><h3>Credentials</h3><p>Benha University: LL.B., postgraduate diplomas, LL.M. DataCamp: Associate Data Analyst &amp; Data Analyst (2026). Data/operations experience since 2022.</p></article>
 </div></section>
-<footer id="contact"><h2>HAVE A PROJECT<br>IN MIND?</h2>
+<footer id="contact" data-identity="data"><h2>HAVE A PROJECT<br>IN MIND?</h2>
 <p style="font-size:20px;margin:18px auto 30px;max-width:640px">Let's turn your next idea into something exceptional.</p>
 <div class="cta-stack"><a href="mailto:hadyelsanabary@gmail.com?subject=Project%20enquiry%20for%20Hady%20Yousef">EMAIL: hadyelsanabary@gmail.com</a><a href="https://www.linkedin.com/in/hadye9" target="_blank" rel="noopener">MESSAGE ON LINKEDIN</a><a download="Hady-Yousef-CV.pdf" href="downloads/Hady-Yousef-CV.pdf">DOWNLOAD CV (PDF)</a></div><p style="margin-top:34px;font-size:13px;opacity:.65">Transparency: demonstration projects use fictional data; SQL &amp; Python are learning projects; Power BI / Access items are ready-to-import packages, not native files.</p></footer>
 
@@ -471,17 +522,17 @@ FROM d ORDER BY sla_pct;
 
 <script>
 const PROJECTS=[
-{n:'01',t:'Operations & SLA Command Center',w:'DATA & BI',img:'assets/cover-01-operations.png',d:'3,570 requests, 5 departments, 140 staff, 12 months — formula-driven Excel command center: KPI dashboard, SLA breach tracker, capacity matrix, print-ready executive summary. SLA 91.3%, backlog 149.',dl:[['Workbook (.xlsx)','01-operations-sla-command-center.xlsx','downloads/01-operations-sla-command-center.xlsx']]},
-{n:'02',t:'Executive Revenue & Operations Intelligence',w:'DATA & BI',img:'assets/cover-02-intelligence.png',d:'Power BI-ready star schema across 6 regions with production DAX: time intelligence, aging buckets, penalty exposure $70,822, cost per ticket $1,013.',dl:[['Star schema (.zip)','02-powerbi-star-schema.zip','downloads/02-powerbi-star-schema.zip'],['DAX measures','02-dax-measures.dax','downloads/02-dax-measures.dax'],['Executive one-pager (PDF)','02-executive-one-pager.pdf','downloads/02-executive-one-pager.pdf']]},
-{n:'03',t:'End-to-End Analytics Pipeline',w:'CODE',img:'assets/cover-03-pipeline.png',d:'Why did SLA fall 14.5 points in Q3 with stable headcount? SQL + pandas pipeline on a real SQLite database: dirty raw 3,598 rows → clean 3,570, root cause isolated.',dl:[['SQL','03-analytical-queries.sql','downloads/03-analytical-queries.sql'],['Python','03-python-analysis.py','downloads/03-python-analysis.py'],['Notebook','03-analysis-notebook.ipynb','downloads/03-analysis-notebook.ipynb'],['Database','03-analytics-pipeline.db','downloads/03-analytics-pipeline.db']]},
-{n:'04',t:'C-Suite Executive Presentation System',w:'SLIDES',img:'assets/cover-04-presentations.png',d:'Board-level turnaround system translating Projects 01–03 into a 90-day action plan: three editable 16:9 decks, one message per slide, action titles, real charts.',dl:[['Annual Review','04a-annual-operations-review.pptx','downloads/04a-annual-operations-review.pptx'],['Q3 Turnaround Plan','04b-q3-sla-turnaround-90-day-plan.pptx','downloads/04b-q3-sla-turnaround-90-day-plan.pptx'],['KPI One-Pager','04c-executive-kpi-one-pager.pptx','downloads/04c-executive-kpi-one-pager.pptx']]},{n:'05',t:'Retail Revenue & Margin Intelligence',w:'DATA & BI',img:'assets/cover-05-retail.png',d:'Independent second dataset: 2,400 retail orders, $332,856 revenue, 20.9% gross margin. Q4 revenue peaks while margin falls 22.9% → 17.5% on Electronics discounting (5.5% category margin).',dl:[['Orders dataset (CSV)','05-retail-orders.csv','downloads/05-retail-orders.csv'],['Python analysis','05-retail-analysis.py','downloads/05-retail-analysis.py'],['SQL queries','05-retail-queries.sql','downloads/05-retail-queries.sql']]}];
+{n:'1',t:'Operations & SLA Command Center',w:'DATA & BI',img:'assets/cover-01-operations.png',d:'3,570 requests, 5 departments, 140 staff, 12 months — formula-driven Excel command center: KPI dashboard, SLA breach tracker, capacity matrix, print-ready executive summary. SLA 91.3%, backlog 149.',dl:[['Workbook (.xlsx)','01-operations-sla-command-center.xlsx','downloads/01-operations-sla-command-center.xlsx']]},
+{n:'2',t:'Executive Revenue & Operations Intelligence',w:'DATA & BI',img:'assets/cover-02-intelligence.png',d:'Power BI-ready star schema across 6 regions with production DAX: time intelligence, aging buckets, penalty exposure $70,822, cost per ticket $1,013.',dl:[['Star schema (.zip)','02-powerbi-star-schema.zip','downloads/02-powerbi-star-schema.zip'],['DAX measures','02-dax-measures.dax','downloads/02-dax-measures.dax'],['Executive one-pager (PDF)','02-executive-one-pager.pdf','downloads/02-executive-one-pager.pdf']]},
+{n:'3',t:'End-to-End Analytics Pipeline',w:'CODE',img:'assets/cover-03-pipeline.png',d:'Why did SLA fall 14.5 points in Q3 with stable headcount? SQL + pandas pipeline on a real SQLite database: dirty raw 3,598 rows → clean 3,570, root cause isolated.',dl:[['SQL','03-analytical-queries.sql','downloads/03-analytical-queries.sql'],['Python','03-python-analysis.py','downloads/03-python-analysis.py'],['Notebook','03-analysis-notebook.ipynb','downloads/03-analysis-notebook.ipynb'],['Database','03-analytics-pipeline.db','downloads/03-analytics-pipeline.db']]},
+{n:'4',t:'C-Suite Executive Presentation System',w:'SLIDES',img:'assets/cover-04-presentations.png',d:'Board-level turnaround system translating Projects 1–3 into a 90-day action plan: three editable 16:9 decks, one message per slide, action titles, real charts.',dl:[['Annual Review','04a-annual-operations-review.pptx','downloads/04a-annual-operations-review.pptx'],['Q3 Turnaround Plan','04b-q3-sla-turnaround-90-day-plan.pptx','downloads/04b-q3-sla-turnaround-90-day-plan.pptx'],['KPI One-Pager','04c-executive-kpi-one-pager.pptx','downloads/04c-executive-kpi-one-pager.pptx']]},{n:'5',t:'Retail Revenue & Margin Intelligence',w:'DATA & BI',img:'assets/cover-05-retail.png',d:'Independent second dataset: 2,400 retail orders, $332,856 revenue, 20.9% gross margin. Q4 revenue peaks while margin falls 22.9% → 17.5% on Electronics discounting (5.5% category margin).',dl:[['Orders dataset (CSV)','05-retail-orders.csv','downloads/05-retail-orders.csv'],['Python analysis','05-retail-analysis.py','downloads/05-retail-analysis.py'],['SQL queries','05-retail-queries.sql','downloads/05-retail-queries.sql']]}];
 const CORE=[0,1,2,3,4];const drag=document.getElementById('drag');document.getElementById('pindex').innerHTML=CORE.map(i=>`<button data-open="${i}">${PROJECTS[i].n} ${PROJECTS[i].t}</button>`).join('');document.getElementById('pindex').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const card=drag.querySelector(`[data-card="${b.dataset.open}"]`);if(card)card.scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})});
 drag.innerHTML=CORE.map(i=>{const p=PROJECTS[i];return `<article class="card" data-card="${i}"><img draggable="false" loading="lazy" src="${p.img}" alt="${p.t}"><div class="meta"><span class="tag">${p.n} · ${p.w}</span><h3>${p.t}</h3><p>${p.d}</p><button class="btn" data-open="${i}">Open project</button></div></article>`}).join('');
 const CASE={0:['3,570 requests across 5 departments with SLA breaches buried in raw extracts — managers could not see who owned what.','Raw → validated clean data → formula KPI dashboard (SUMIFS/COUNTIFS/XLOOKUP), breach tracker, capacity matrix, executive summary sheet.','SLA 91.3% · backlog 149 · 136 open over 30 days · median resolution 23.8h','Breach list becomes a daily owner-and-date routine, not a month-end surprise.','Excel · Data Analysis, KPI Reporting, Dashboards, Reporting'],
 1:['Executives needed regional variance, penalty exposure and margin impact — not another raw export.','Star schema (fact + date/team/region/SLA policy), production DAX with YTD/MoM/YoY, rolling 30-day, aging buckets, RANKX.','Penalty $70,822 · cost/ticket $1,013 · West region lowest at 88.6% SLA','Penalty exposure priced before the quarter closes, region by region.','Power BI-ready model · DAX · Data Visualization'],
 2:['SLA dropped Q2 95.8% → Q3 81.3% despite stable headcount. Nobody could say why.','Dirty raw → clean view, CTE/JOIN/window-function SQL, pandas cleaning, outlier and root-cause segmentation.','Worst cell: Field Services × vendor delivery, 22.2% Q3 SLA','Fix the vendor-delivery cell first — hiring more staff would not have moved it.','SQL · Python · SQLite'],
 4:['Revenue was growing every quarter — nobody saw that Q4 growth was bought with discounting that destroyed margin.','Independent 2,400-order dataset: category/channel margin decomposition, quarterly trend, return-rate analysis in Python + SQL.','Revenue $332,856 · margin 20.9% · Q4 margin 17.5% vs Q3 22.9% · Electronics 5.5%','Cap Electronics Q4 discount depth; shift promotion spend to Beauty/Fashion (43.0%/33.5% margin).','Python · SQL · Data Visualization'],
-3:['The analysis existed; the board still needed a decision and a dated plan.','Three decks, strict system: action titles, one message per slide, evidence charts from Projects 01–03, 90-day plan with owners.','11 + 9 + 6 slides · Q3 −14.5 pts → recovery targets by month','A turnaround the committee can approve in one sitting.','PowerPoint · Presentation Design'],};
+3:['The analysis existed; the board still needed a decision and a dated plan.','Three decks, strict system: action titles, one message per slide, evidence charts from Projects 1–3, 90-day plan with owners.','11 + 9 + 6 slides · Q3 −14.5 pts → recovery targets by month','A turnaround the committee can approve in one sitting.','PowerPoint · Presentation Design'],};
 const dlg=document.getElementById('dlg');const $=id=>document.getElementById(id);const dlgImg=$('dlgImg'),dlgTag=$('dlgTag'),dlgTitle=$('dlgTitle'),dlgBody=$('dlgBody'),dlgDls=$('dlgDls'),dlgClose=$('dlgClose'),mq=$('mq'),barEl=$('bar'),corridor=$('corridor'),baRange=$('baRange'),baAfter=$('baAfter'),fTeam=$('fTeam'),fStatus=$('fStatus'),kReq=$('kReq'),kSla=$('kSla'),kAvg=$('kAvg'),kBack=$('kBack'),bars=$('bars'),insight=$('insight');
 drag.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const p=PROJECTS[+b.dataset.open];
 dlgImg.src=p.img;dlgImg.alt=p.t;dlgTag.textContent=p.n+' · '+p.w;dlgTitle.textContent=p.t;dlgBody.textContent=p.d;
@@ -522,7 +573,7 @@ document.getElementById('trend').innerHTML=[['Jan',95.7],['Feb',94.8],['Mar',94.
 bars.addEventListener('click',e=>{const b=e.target.closest('[data-team]');if(!b)return;fTeam.value=fTeam.value===b.dataset.team?'All':b.dataset.team;lab()});document.querySelectorAll('a[href="downloads/Hady-Yousef-CV.pdf"]').forEach(a=>a.href=document.querySelector('a[download="Hady-Yousef-CV.pdf"]').href);fTeam.onchange=lab;fStatus.onchange=lab;lab();if(location.hash){const t=document.querySelector(location.hash);if(t)setTimeout(()=>{document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,t.offsetTop)},900)}
 </script>
 <script>
-(function(){var ids={top:['#080D16','#D9B36C','#2589C5'],works:['#101D2B','#D9B36C','#2589C5'],data:['#081421','#2589C5','#A9DDF5'],code:['#081421','#49B9D6','#A9DDF5'],slides:['#19120E','#B9784A','#D9B36C'],design:['#100B0A','#FF5B45','#FF8065'],video:['#10151A','#49B9D6','#C8D0D8'],skills:['#101D2B','#D9B36C','#2589C5'],services:['#14121A','#D9B36C','#FF8065'],contact:['#080D16','#D9B36C','#2589C5']};
+(function(){var ids={top:['#080D16','#D9B36C','#2589C5'],works:['#101D2B','#D9B36C','#2589C5'],about:['#101D2B','#D9B36C','#2589C5'],data:['#081421','#2589C5','#A9DDF5'],code:['#081421','#49B9D6','#A9DDF5'],'identity-shift':['#100B0A','#FF5B45','#2589C5'],slides:['#19120E','#FF8065','#B9784A'],design:['#100B0A','#FF5B45','#FF8065'],video:['#10151A','#49B9D6','#C8D0D8'],skills:['#101D2B','#D9B36C','#2589C5'],services:['#14121A','#D9B36C','#FF8065'],contact:['#080D16','#D9B36C','#2589C5']};
 var root=document.documentElement;
 function apply(id){var v=ids[id];if(!v)return;root.style.setProperty('--id-bg',v[0]);root.style.setProperty('--id-accent',v[1]);root.style.setProperty('--id-accent2',v[2]);
 document.querySelectorAll('nav a').forEach(function(a){a.removeAttribute('aria-current');if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','true')});}
