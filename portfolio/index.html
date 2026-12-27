@@ -151,9 +151,9 @@ html{scroll-padding-bottom:96px}
  .gallery figcaption{position:static;max-width:100%;border-radius:0 0 18px 18px;padding:10px 14px;font-size:11px}
  .gallery img{aspect-ratio:auto;height:auto;object-fit:contain}
 }
-</style></head><body>
+.creative-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px}.creative-grid figure{margin:0}.creative-grid img,.poster-row img{width:100%;height:auto;display:block;border-radius:18px}.creative-grid figcaption,.poster-row figcaption{margin-top:12px;font-weight:800;letter-spacing:.08em;font-size:13px}.poster-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}.video-grid{display:grid;grid-template-columns:2fr 1fr;gap:22px;margin-top:44px;align-items:start}.video-grid video{width:100%;height:auto;display:block;border-radius:18px;background:#000}@media(max-width:700px){.creative-grid,.video-grid{grid-template-columns:1fr}.poster-row{grid-template-columns:1fr}}</style></head><body>
 <div id="cursor"></div><div id="bar"></div>
-<nav><a href="#top">HADY YOUSEF</a><div><a href="#works">CORE WORK</a><a href="#data">DATA &amp; BI</a><a href="#code">CODE</a><a href="#slides">PRESENTATIONS</a><a href="#services">SERVICES</a></div><a href="#contact">CONTACT</a></nav><div class="mnav"><a href="#works">WORK</a><a href="#data">DATA</a><a href="#slides">SLIDES</a><a href="#services">SERVICES</a><a href="#contact">CONTACT</a></div>
+<nav><a href="#top">HADY YOUSEF</a><div><a href="#works">CORE WORK</a><a href="#data">DATA &amp; BI</a><a href="#code">CODE</a><a href="#slides">PRESENTATIONS</a><a href="#design">DESIGN</a><a href="#video">VIDEO</a><a href="#services">SERVICES</a></div><a href="#contact">CONTACT</a></nav><div class="mnav"><a href="#works">WORK</a><a href="#data">DATA</a><a href="#slides">SLIDES</a><a href="#services">SERVICES</a><a href="#contact">CONTACT</a></div>
 
 <header class="hero" id="top">
 <div class="corridor" id="corridor">
@@ -254,17 +254,48 @@ FROM d ORDER BY sla_pct;
 <a class="btn" download="04c-executive-kpi-one-pager.pptx" href="downloads/04c-executive-kpi-one-pager.pptx">Executive KPI One-Pager</a></div></section>
 
 
-<section id="skills"><div class="room-num reveal">05</div>
+
+<section class="light" id="design"><div class="room-num reveal">05</div>
+<p class="kicker reveal">CREATIVE STUDIO — SECOND WING</p>
+<h2 class="reveal">Graphic &amp;<br>Brand Design</h2>
+<p class="lede reveal">Data leads. Design makes it unforgettable. Meridian is an original fictional B2B SaaS identity built end to end: mark, colour system, typography, product UI, outdoor and social — one visual language, zero templates.</p>
+<div class="creative-grid reveal">
+<figure><a href="assets/meridian-guideline.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/meridian-guideline.png" alt="Meridian brand guideline sheet with logo, colour palette and typography"></a><figcaption>BRAND PROJECT 01 — IDENTITY SYSTEM &amp; GUIDELINES</figcaption></figure>
+<figure><a href="assets/meridian-ui.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/meridian-ui.png" alt="Meridian product interface mockup with SLA dashboard"></a><figcaption>PRODUCT UI APPLICATION</figcaption></figure>
+<figure><a href="assets/meridian-billboard.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/meridian-billboard.png" alt="Meridian outdoor billboard mockup"></a><figcaption>OUTDOOR CAMPAIGN MOCKUP</figcaption></figure>
+<figure><a href="assets/meridian-social.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/meridian-social.png" alt="Meridian social media launch carousel, three panels"></a><figcaption>SOCIAL LAUNCH CAROUSEL</figcaption></figure>
+</div>
+<div class="dls reveal" style="margin-top:28px"><a class="btn" download="meridian-logo.svg" href="downloads/meridian-logo.svg">LOGO (SVG)</a> <a class="btn" download="meridian-brand-guidelines.md" href="downloads/meridian-brand-guidelines.md">BRAND GUIDELINES</a></div>
+<h3 class="reveal" style="margin-top:70px;font-size:clamp(28px,4vw,48px)">Campaign poster series</h3>
+<p class="lede reveal">Three posters, one argument: less noise, more signal. Bold type, disciplined contrast, nothing decorative without a job.</p>
+<div class="poster-row reveal">
+<figure><a href="assets/meridian-poster-1.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/meridian-poster-1.png" alt="Meridian poster: Work, in focus"></a><figcaption>POSTER 01 — WORK, IN FOCUS</figcaption></figure>
+<figure><a href="assets/meridian-poster-2.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/meridian-poster-2.png" alt="Meridian poster: Less noise, more signal"></a><figcaption>POSTER 02 — LESS NOISE. MORE SIGNAL.</figcaption></figure>
+<figure><a href="assets/meridian-poster-3.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/meridian-poster-3.png" alt="Meridian poster: Decide earlier"></a><figcaption>POSTER 03 — DECIDE EARLIER</figcaption></figure>
+</div></section>
+
+<section id="video"><div class="room-num reveal">06</div>
+<p class="kicker reveal">CREATIVE STUDIO — MOTION</p>
+<h2 class="reveal">Video Editing &amp;<br>Motion Graphics</h2>
+<p class="lede reveal">Kinetic typography with a job to do: hook, problem, product, proof, call to action. Edited and rendered with Python/Pillow frames and FFmpeg motion, transitions and a synthesized music bed.</p>
+<div class="video-grid reveal">
+<figure style="margin:0"><video controls preload="metadata" poster="assets/meridian-film-poster.png" src="downloads/meridian-product-film.mp4"></video><figcaption style="margin-top:12px;font-weight:800;letter-spacing:.08em;font-size:13px">VIDEO PROJECT 01 — SAAS PRODUCT FILM · 16:9 · 32 SECONDS</figcaption></figure>
+<figure style="margin:0"><video controls preload="metadata" poster="assets/meridian-reel-poster.png" src="downloads/meridian-vertical-reel.mp4"></video><figcaption style="margin-top:12px;font-weight:800;letter-spacing:.08em;font-size:13px">VIDEO PROJECT 02 — VERTICAL REEL · 9:16 · 22 SECONDS</figcaption></figure>
+</div>
+<div class="dls reveal" style="margin-top:28px"><a class="btn" download="meridian-product-film.mp4" href="downloads/meridian-product-film.mp4">DOWNLOAD FILM (MP4)</a> <a class="btn" download="meridian-vertical-reel.mp4" href="downloads/meridian-vertical-reel.mp4">DOWNLOAD REEL (MP4)</a> <a class="btn" download="meridian-storyboard.md" href="downloads/meridian-storyboard.md">STORYBOARD</a></div>
+</section>
+
+<section id="skills"><div class="room-num reveal">07</div>
 <h2 class="reveal">Core skills.<br>Mapped to proof.</h2><p class="lede reveal">Data &amp; BI and executive presentations lead, with code proving the analysis. Every skill below maps to a project you can open.</p>
 <div class="skills reveal">
 <div class="skill"><h3>DATA &amp; BI</h3><ul><li>Data Analysis</li><li>Microsoft Excel</li><li>Microsoft Power BI</li><li>Data Visualization</li><li>KPI Reporting</li><li>Dashboards</li><li>Reporting</li></ul></div>
 <div class="skill"><h3>CODE &amp; DATABASES</h3><ul><li class="learn">SQL</li><li class="learn">Python</li><li>Microsoft Access</li><li>VBA</li></ul></div>
-<div class="skill"><h3>PRESENTATION</h3><ul><li>Presentation Design</li><li>Microsoft PowerPoint</li></ul></div>
+<div class="skill"><h3>PRESENTATION</h3><ul><li>Presentation Design</li><li>Microsoft PowerPoint</li></ul></div><div class="skill"><h3>CREATIVE STUDIO</h3><ul><li>Graphic Design</li><li>Brand Identity</li><li>Video Editing</li><li>Motion Graphics</li></ul></div>
 </div>
 <p class="lede reveal" style="margin-top:36px">Proof map: Data Analysis, Excel, KPI Reporting, Dashboards, Reporting → Project 01 · Power BI, Data Visualization → Project 02 · SQL, Python → Project 03 · Presentation Design, PowerPoint → Project 04 · Access, VBA → Project 03 downloads (VBA module + Access-ready schema).</p>
 <p class="lede reveal" style="margin-top:20px">Professional experience, in context: since 2022 I track 1,000+ service requests into SLA reports and dashboards — intake, owner, deadline, breach follow-up — and build workforce schedules for teams of 100–150. The four projects above are demonstration builds on fictional data; that operating routine is the real experience behind them. Benha University law degrees and DataCamp data credentials.</p></section>
 
-<section id="services"><div class="room-num reveal">06</div><h2 class="reveal">Start with<br>the outcome.</h2>
+<section id="services"><div class="room-num reveal">08</div><h2 class="reveal">Start with<br>the outcome.</h2>
 <p class="lede reveal">For hiring managers: download the CV. For clients: pick an outcome — you receive the deliverable, source files, and a short handover note. Start by email or LinkedIn with your file, deadline, and decision the work must support.</p>
 <div class="dls reveal" style="margin-top:28px"><a class="btn" href="mailto:hadyelsanabary@gmail.com?subject=Project%20enquiry%20for%20Hady%20Yousef">EMAIL: hadyelsanabary@gmail.com</a> <a class="btn" href="https://www.linkedin.com/in/hadye9" target="_blank" rel="noopener">MESSAGE ON LINKEDIN</a> <a class="btn" download="Hady-Yousef-CV.pdf" href="downloads/Hady-Yousef-CV.pdf">DOWNLOAD CV (PDF)</a></div>
 <div class="svc reveal">
