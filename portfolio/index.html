@@ -586,4 +586,33 @@ document.querySelectorAll('nav a').forEach(function(a){a.removeAttribute('aria-c
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)apply(e.target.id)})},{rootMargin:'-42% 0px -50% 0px'});
 Object.keys(ids).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});apply('top');})();
 </script>
+<style>
+#design .creative-grid figure,#design .poster-row figure{padding:0!important;overflow:hidden}
+#design .creative-grid img,#design .poster-row img{width:100%;height:auto;display:block;border-radius:0;object-fit:cover!important;background:#100B0A;cursor:zoom-in}
+#design .creative-grid figcaption,#design .poster-row figcaption{margin:0;padding:16px 14px;background:rgba(255,255,255,.03)}
+.gallery img,.showcase-fig img{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:200;background:rgba(3,4,8,.96);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:14px;box-shadow:0 30px 90px rgba(0,0,0,.7)}
+#lbCap{color:#EDE9E0;font-weight:800;letter-spacing:.08em;font-size:13px;text-align:center;margin-top:16px;line-height:1.5}
+#lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(16,11,10,.85);color:#fff;font-size:26px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#lbClose{top:16px;right:16px}#lbPrev{left:14px;bottom:86px}#lbNext{right:14px;bottom:86px}
+@media(max-width:700px){#lb{padding:10px}#lb img{max-height:78vh}#lbPrev{left:8px}#lbNext{right:8px}}
+</style><div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button id="lbClose" aria-label="Close">×</button><button id="lbPrev" aria-label="Previous image">‹</button><img id="lbImg" alt=""><div id="lbCap"></div><button id="lbNext" aria-label="Next image">›</button></div>
+<script>
+(function(){var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap'),items=[],idx=0;
+function collect(el){var g=el.closest('.creative-grid,.poster-row,.gallery')||document;items=[].slice.call(g.querySelectorAll('figure img'));if(items.indexOf(el)<0)items=[el];idx=items.indexOf(el)}
+function show(){var el=items[idx];img.src=el.currentSrc||el.src;img.alt=el.alt||'';var f=el.closest('figure'),c=f?f.querySelector('figcaption'):null;cap.textContent=(c?c.textContent.trim():el.alt||'')+'  ·  '+(idx+1)+' / '+items.length;document.getElementById('lbPrev').style.display=items.length>1?'flex':'none';document.getElementById('lbNext').style.display=items.length>1?'flex':'none'}
+function open(el){collect(el);show();lb.classList.add('open');document.body.style.overflow='hidden'}
+function close(){lb.classList.remove('open');document.body.style.overflow='';img.removeAttribute('src')}
+document.addEventListener('click',function(e){var el=e.target.closest('.creative-grid img,.poster-row img,.gallery img,.showcase-fig img');if(!el)return;e.preventDefault();open(el)},true);
+document.getElementById('lbClose').onclick=close;
+document.getElementById('lbPrev').onclick=function(){idx=(idx-1+items.length)%items.length;show()};
+document.getElementById('lbNext').onclick=function(){idx=(idx+1)%items.length;show()};
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')document.getElementById('lbPrev').click();if(e.key==='ArrowRight')document.getElementById('lbNext').click()});
+var tx=null;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){if(tx===null||items.length<2)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){idx=(idx+(dx<0?1:-1)+items.length)%items.length;show()}tx=null},{passive:true});
+})();
+</script>
 </body></html>
