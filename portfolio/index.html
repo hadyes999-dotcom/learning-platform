@@ -126,9 +126,19 @@ section,header,footer{max-width:100%;overflow-x:clip}
  h2{font-size:clamp(38px,11vw,56px)}
 }
 .scope{display:inline-block;border:1px solid rgba(242,236,223,.35);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:800;letter-spacing:.08em;margin-top:16px}.pager{display:flex;gap:10px;align-items:center;margin-top:18px}.pager button{background:none;border:1.5px solid var(--amber);color:var(--amber);border-radius:999px;padding:11px 20px;font-weight:900;cursor:pointer}.pager button:hover{background:var(--amber);color:#14100a}.supporting{opacity:.78}.bar-row button{background:none;border:none;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:28px}.steps div{border-top:3px solid var(--amber);padding-top:14px;line-height:1.55}.ba-label{position:absolute;top:14px;background:rgba(5,7,11,.8);color:#fff;padding:8px 13px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:.1em}.cta-stack{display:flex;flex-direction:column;gap:14px;align-items:center;width:min(560px,100%);margin:0 auto}.cta-stack a{width:100%;box-sizing:border-box;text-align:center;overflow-wrap:anywhere}
+
+.identity{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:28px}
+.portrait-wrap{position:relative;width:clamp(138px,17vw,196px);aspect-ratio:4/5}
+.portrait-wrap:before{content:"";position:absolute;inset:-10px;border:2px solid var(--amber);border-radius:999px 999px 26px 26px;transform:rotate(-3deg)}
+.portrait-wrap:after{content:"DATA & BI";position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:var(--amber);color:#14100a;font-size:10px;font-weight:900;letter-spacing:.22em;padding:7px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.portrait{width:100%;height:100%;object-fit:cover;object-position:center 18%;border-radius:999px 999px 22px 22px;border:3px solid rgba(242,236,223,.9);box-shadow:0 34px 80px rgba(0,0,0,.7)}
+.name-line{font-family:Georgia,serif;font-size:clamp(54px,10.5vw,154px);line-height:.86;text-transform:uppercase;margin:18px 0 8px}
+.name-line .out{color:transparent;-webkit-text-stroke:2px var(--paper)} .name-line em{color:var(--amber);font-style:italic}
+.tagline{font-family:Georgia,serif;font-size:clamp(28px,4.6vw,62px);line-height:1;margin:4px 0 14px}
+@media(max-width:820px){.portrait-wrap{width:132px}.name-line{font-size:clamp(48px,15vw,68px)}.tagline{font-size:30px}.hero{padding-top:92px}}
 </style></head><body>
 <div id="cursor"></div><div id="bar"></div>
-<nav><a href="#top">HADY YOUSEF</a><div><a href="#works">CORE WORK</a><a href="#data">DATA &amp; BI</a><a href="#code">CODE</a><a href="#slides">PRESENTATIONS</a><a href="#services">SERVICES</a></div><a href="#contact">CONTACT</a></nav><div class="mnav"><a href="#works">WORK</a><a href="#data">DATA</a><a href="#slides">SLIDES</a><a href="#services">HIRE</a><a href="#contact">CONTACT</a></div>
+<nav><a href="#top">HADY YOUSEF</a><div><a href="#works">CORE WORK</a><a href="#data">DATA &amp; BI</a><a href="#code">CODE</a><a href="#slides">PRESENTATIONS</a><a href="#services">SERVICES</a></div><a href="#contact">CONTACT</a></nav><div class="mnav"><a href="#works">WORK</a><a href="#data">DATA</a><a href="#slides">SLIDES</a><a href="#services">SERVICES</a><a href="#contact">CONTACT</a></div>
 
 <header class="hero" id="top">
 <div class="corridor" id="corridor">
@@ -136,10 +146,12 @@ section,header,footer{max-width:100%;overflow-x:clip}
 <img loading="lazy" class="plane p3" src="assets/cover-04-presentations.png" alt="Executive presentation system"><img loading="lazy" class="plane p4" src="assets/cover-03-pipeline.png" alt="Analytics pipeline project">
 <img loading="lazy" class="plane p5" src="assets/before-after-slide.png" alt="Slide transformation"></div>
 <div class="hero-core">
-<div class="kicker">HADY YOUSEF · DATA &amp; BI · EXECUTIVE PRESENTATIONS</div>
-<h1><span class="out">Decisions,</span><br>made <em>visible.</em></h1>
+<div class="identity"><div class="portrait-wrap"><img class="portrait" src="assets/hady-yousef-portrait.jpg" alt="Hady Yousef"></div></div>
+<div class="kicker">EXECUTIVE PRESENTATIONS · KPI REPORTING</div>
+<h1 class="name-line"><span class="out">Hady</span> <em>Yousef</em></h1>
+<div class="tagline">Decisions, made visible.</div>
 <p><b>I turn operations data into dashboards, KPI reports and board-ready presentations</b> — so managers can see what needs action, who owns it, and by when.</p>
-<a class="enter" href="#works">SEE CORE WORK</a> <a class="enter" style="background:none;color:var(--amber);border:2px solid var(--amber)" href="#services">HIRE ME</a> <a class="enter" style="background:none;color:var(--paper);border:2px solid rgba(242,236,223,.5)" download="Hady-Yousef-CV.pdf" href="downloads/Hady-Yousef-CV.pdf">DOWNLOAD CV</a>
+<a class="enter" href="#works">SEE CORE WORK</a> <a class="enter" style="background:none;color:var(--amber);border:2px solid var(--amber)" href="#services">START A PROJECT</a> <a class="enter" style="background:none;color:var(--paper);border:2px solid rgba(242,236,223,.5)" download="Hady-Yousef-CV.pdf" href="downloads/Hady-Yousef-CV.pdf">DOWNLOAD CV</a>
 <div class="proof"><span>Professional experience since 2022</span><span>1,000+ service requests tracked into SLA reporting</span><span>Workforce schedules for teams of 100–150</span></div>
 </div><div class="scrollhint">SCROLL</div></header>
 
@@ -236,7 +248,7 @@ FROM d ORDER BY sla_pct;</pre>
 <p class="lede reveal" style="margin-top:36px">Proof map: Data Analysis, Excel, KPI Reporting, Dashboards, Reporting → Project 01 · Power BI, Data Visualization → Project 02 · SQL, Python → Project 03 · Presentation Design, PowerPoint → Project 04 · Access, VBA → supporting craft · Canva, Graphic Design → supporting Brand Universe (Design section).</p>
 <p class="lede reveal" style="margin-top:20px">Professional experience, in context: 1,000+ service requests turned into SLA reports and dashboards; teams of 100–150 scheduled since 2022; Benha University law degrees and DataCamp data credentials.</p></section>
 
-<section id="services"><div class="room-num reveal">07</div><h2 class="reveal">Hire the<br>outcome.</h2>
+<section id="services"><div class="room-num reveal">07</div><h2 class="reveal">Start with<br>the outcome.</h2>
 <p class="lede reveal">For hiring managers: download the CV. For clients: pick an outcome — you receive the deliverable, source files, and a short handover note. Start by email or LinkedIn with your file, deadline, and decision the work must support.</p>
 <div class="dls reveal" style="margin-top:28px"><a class="btn" href="mailto:hadyelsanabary@gmail.com?subject=Project%20enquiry%20for%20Hady%20Yousef">EMAIL: hadyelsanabary@gmail.com</a> <a class="btn" href="https://www.linkedin.com/in/hadye9" target="_blank" rel="noopener">MESSAGE ON LINKEDIN</a> <a class="btn" download="Hady-Yousef-CV.pdf" href="downloads/Hady-Yousef-CV.pdf">DOWNLOAD CV (PDF)</a></div>
 <div class="svc reveal">
