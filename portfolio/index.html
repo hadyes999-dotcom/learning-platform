@@ -145,12 +145,12 @@ section,header,footer{max-width:100%;overflow-x:clip}
 
 <div class="marquee"><div id="mq"></div></div>
 
-<section id="works"><div class="room-num reveal">04</div>
+<section id="works"><div class="room-num reveal">01</div>
 <h2 class="reveal">Four core<br>projects.</h2>
-<p class="lede reveal">01 Operations, 02 Executive Intelligence, 03 Data Lab, 05 Presentations. Open any case study: problem, approach, tools, skills proven, downloadable deliverables.</p>
+<p class="lede reveal">01 Operations, 02 Executive Intelligence, 03 Data Lab, 04 Presentations. Open any case study: problem, approach, tools, skills proven, downloadable deliverables.</p>
 <div class="index" id="pindex"></div><div class="pager"><button id="prevP" aria-label="Previous project">Previous</button><button id="nextP" aria-label="Next project">Next</button><span id="pCount" aria-live="polite">Project 1 of 4</span></div><div class="dragwrap" id="dragwrap"><div class="drag" id="drag"></div></div><p class="scope">Each project below is a separate demonstration dataset — scopes are labelled in every section.</p></section>
 
-<section class="teal" id="data"><div class="room-num reveal">01</div>
+<section class="teal" id="data"><div class="room-num reveal">02</div>
 <h2 class="reveal">Data &amp; Business<br>Intelligence</h2>
 <p class="lede reveal">Dashboards that start from the decision. Live lab: a separate 1,620-request demonstration dataset (Teams Alpha/Beta/Gamma) — filter it, every KPI recalculates. Click a team bar to drill down.</p>
 <div class="lab reveal"><label>Team <select id="fTeam"><option>All</option><option>Alpha</option><option>Beta</option><option>Gamma</option></select></label>
@@ -164,7 +164,7 @@ section,header,footer{max-width:100%;overflow-x:clip}
 <figure><img loading="lazy" src="assets/cover-02.jpg" alt="Executive intelligence suite"><figcaption>EXECUTIVE INTELLIGENCE</figcaption></figure>
 <figure><img loading="lazy" src="assets/kuwait-proof-2026-12-17-1.jpg" alt="Kuwait market analysis"><figcaption>MARKET ANALYSIS</figcaption></figure></div><p class="lede reveal" style="margin-top:22px;font-size:16px">Market analysis method: 71 areas across 6 Kuwait governorates compared on rent, size and yield — median 60 sqm rent KD 298/month, so areas are ranked on like-for-like units, not headline prices.</p></section>
 
-<section class="violet" id="code"><div class="room-num reveal">02</div>
+<section class="violet" id="code"><div class="room-num reveal">03</div>
 <h2 class="reveal">Programming &amp;<br>Databases</h2>
 <p class="lede reveal">CTEs, JOINs, window functions and a pandas pipeline — executed on the downloadable 240-request database (Finance/Operations/Quality/Support/Logistics). Full query and real output below; re-run them yourself.</p>
 <div class="split reveal"><img loading="lazy" src="assets/cover-03.jpg" alt="Data intelligence lab">
@@ -188,23 +188,23 @@ ORDER BY o.backlog DESC;</pre>
 <p style="margin-top:14px;line-height:1.6;opacity:.88"><b>Schema:</b> requests(id, team, owner, priority, status, created, due, closed, sla_met) joins owners(owner, team) on owner. <b>Automation, before/after:</b> manual copy-paste reporting becomes one VBA run that validates rows, refreshes the summary and flags exceptions.</p>
 <table><tr><th>Team</th><th>Backlog</th><th>Critical</th><th>SLA %</th><th>Rank</th></tr><tr><td>Finance</td><td>22</td><td>4</td><td>32.1</td><td>1</td></tr><tr><td>Operations</td><td>17</td><td>3</td><td>40.0</td><td>2</td></tr><tr><td>Quality</td><td>16</td><td>3</td><td>60.0</td><td>3</td></tr><tr><td>Support</td><td>16</td><td>5</td><td>41.4</td><td>3</td></tr><tr><td>Logistics</td><td>15</td><td>0</td><td>59.3</td><td>5</td></tr></table>
 <p style="margin-top:12px;opacity:.85">Executed output. Insight: Finance carries the largest backlog at the lowest SLA — reallocate before adding intake.</p>
-<div class="dls"><a class="btn" download="03-sql-analysis.sql" href="downloads/03-sql-analysis.sql">View full SQL</a>
-<a class="btn" download="03-python-analysis.py" href="downloads/03-python-analysis.py">Python</a>
-<a class="btn" download="04-vba-automation.bas" href="downloads/04-vba-automation.bas">VBA</a><a class="btn" download="03-data-intelligence-lab.db" href="downloads/03-data-intelligence-lab.db">Database</a><a class="btn" download="04-database-schema.sql" href="downloads/04-database-schema.sql">Schema</a><a class="btn" download="04-access-specification.md" href="downloads/04-access-specification.md">Access spec</a></div></div></div></section>
+<div class="dls"><a class="btn" download="sql-analysis.sql" href="downloads/03-sql-analysis.sql">View full SQL</a>
+<a class="btn" download="python-analysis.py" href="downloads/03-python-analysis.py">Python</a>
+<a class="btn" download="vba-automation.bas" href="downloads/04-vba-automation.bas">VBA</a><a class="btn" download="data-intelligence-lab.db" href="downloads/03-data-intelligence-lab.db">Database</a><a class="btn" download="database-schema.sql" href="downloads/04-database-schema.sql">Schema</a><a class="btn" download="access-specification.md" href="downloads/04-access-specification.md">Access spec</a></div></div></div></section>
 
-<section class="light" id="slides"><div class="room-num reveal">03</div>
+<section class="light" id="slides"><div class="room-num reveal">04</div>
 <h2 class="reveal">Presentation<br>Design</h2>
 <p class="lede reveal">Executive storytelling: one message per slide, hierarchy you can read from the back of the room. Slide the divider: dense slide in, executive slide out — storytelling first, decoration last.</p>
 <div class="ba reveal"><span class="ba-label" style="left:14px">BEFORE</span><span class="ba-label" style="right:14px;z-index:2">AFTER</span><img loading="lazy" src="assets/Executive_Deck_Year_in_Four_Numbers.jpg" alt="Before slide transformation"><img loading="lazy" class="after" id="baAfter" src="assets/cover-05.jpg" alt="After slide transformation">
 <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Before after slider"></div>
 <div class="gallery reveal"><figure><img loading="lazy" src="assets/Executive_Deck_Year_in_Four_Numbers.jpg" alt="Executive deck slide"><figcaption>EXECUTIVE SUMMARY — KPI SLIDE</figcaption></figure><figure><img loading="lazy" src="assets/cover-05.jpg" alt="Presentation cover"><figcaption>STRATEGY / ROADMAP SYSTEM</figcaption></figure><figure><img loading="lazy" src="assets/decision-first-V10.jpg" alt="Decision infographic slide"><figcaption>DECISION-FIRST INFOGRAPHIC</figcaption></figure></div>
-<div class="dls reveal"><a class="btn" download="05a-executive-performance-review.pptx" href="downloads/05a-executive-performance-review.pptx">Performance Review PPTX</a>
-<a class="btn" download="05b-strategic-proposal.pptx" href="downloads/05b-strategic-proposal.pptx">Strategic Proposal</a>
-<a class="btn" download="05c-operational-improvement.pptx" href="downloads/05c-operational-improvement.pptx">Improvement Plan</a></div></section>
+<div class="dls reveal"><a class="btn" download="executive-performance-review.pptx" href="downloads/05a-executive-performance-review.pptx">Performance Review PPTX</a>
+<a class="btn" download="strategic-proposal.pptx" href="downloads/05b-strategic-proposal.pptx">Strategic Proposal</a>
+<a class="btn" download="operational-improvement.pptx" href="downloads/05c-operational-improvement.pptx">Improvement Plan</a></div></section>
 
-<section class="red" id="design"><div class="room-num reveal">04</div>
+<section class="red" id="design"><div class="room-num reveal">05</div>
 <h2 class="reveal">Graphic &amp;<br>Visual Design</h2>
-<p class="lede reveal">Supporting craft: identity, posters and social campaign beside the core data work. Noor Atelier was built as an SVG/Canva-ready system; Adobe Creative Suite is part of my toolkit, not claimed for this project.</p>
+<p class="lede reveal">Supporting craft: identity, posters and social campaign beside the core data work. Noor Atelier was built as an SVG/Canva-ready system.</p>
 <div class="gallery reveal">
 <figure><img loading="lazy" src="assets/brand-poster-1.jpg" alt="Brand poster one"><figcaption>NOOR ATELIER — POSTER</figcaption></figure>
 <figure><img loading="lazy" src="assets/brand-social.jpg" alt="Brand social campaign"><figcaption>SOCIAL CAMPAIGN</figcaption></figure>
@@ -213,23 +213,24 @@ ORDER BY o.backlog DESC;</pre>
 <figure><img loading="lazy" src="assets/featured-dataforge-V4-1200x675.jpg" alt="DataForge artwork"><figcaption>DATAFORGE</figcaption></figure>
 <figure><img loading="lazy" src="assets/featured-connect-V5-1200x675.jpg" alt="Connect artwork with QR"><figcaption>CONNECT — SCAN</figcaption></figure></div></section>
 
-<section id="skills"><div class="room-num reveal">Core</div>
+<section id="skills"><div class="room-num reveal">06</div>
 <h2 class="reveal">Core first.<br>Supporting craft second.</h2><p class="lede reveal">Data &amp; BI and executive presentations lead. Code supports the analysis; design supports the message. Every skill below maps to a project you can open.</p>
 <div class="skills reveal">
 <div class="skill"><h3>DATA &amp; BI</h3><ul><li>Data Analysis</li><li>Microsoft Excel</li><li>Microsoft Power BI</li><li>Data Visualization</li><li>KPI Reporting</li><li>Dashboards</li><li>Reporting</li></ul></div>
 <div class="skill"><h3>CODE &amp; DATABASES</h3><ul><li class="learn">SQL</li><li class="learn">Python</li><li>Microsoft Access</li><li>VBA</li></ul></div>
 <div class="skill"><h3>PRESENTATION</h3><ul><li>Presentation Design</li><li>Microsoft PowerPoint</li></ul></div>
-<div class="skill supporting"><h3>DESIGN — SUPPORTING</h3><ul><li>Canva</li><li>Adobe Creative Suite (toolkit)</li><li>Graphic Design</li></ul></div></div>
-<p class="lede reveal" style="margin-top:36px">Proof map: Data Analysis, Excel, KPI Reporting, Dashboards, Reporting → 01 · Power BI, Data Visualization → 02 · SQL, Python → 03 · Access, VBA → 04 · Presentation Design, PowerPoint → 05 · Canva, Graphic Design → 06 (supporting).</p>
+<div class="skill supporting"><h3>DESIGN — SUPPORTING</h3><ul><li>Canva</li><li>Graphic Design</li></ul></div></div>
+<p class="lede reveal" style="margin-top:36px">Proof map: Data Analysis, Excel, KPI Reporting, Dashboards, Reporting → Project 01 · Power BI, Data Visualization → Project 02 · SQL, Python → Project 03 · Presentation Design, PowerPoint → Project 04 · Access, VBA → supporting Database &amp; Automation (Code section) · Canva, Graphic Design → supporting Brand Universe (Design section).</p>
 <p class="lede reveal" style="margin-top:20px">Professional experience, in context: 1,000+ service requests turned into SLA reports and dashboards; teams of 100–150 scheduled since 2022; Benha University law degrees and DataCamp data credentials.</p></section>
 
-<section id="services"><div class="room-num reveal">06</div><h2 class="reveal">Hire the<br>outcome.</h2>
+<section id="services"><div class="room-num reveal">07</div><h2 class="reveal">Hire the<br>outcome.</h2>
 <p class="lede reveal">For hiring managers: download the CV. For clients: pick an outcome — you receive the deliverable, source files, and a short handover note. Start by email or LinkedIn with your file, deadline, and decision the work must support.</p>
+<div class="dls reveal" style="margin-top:28px"><a class="btn" href="mailto:hadyelsanabary@gmail.com?subject=Project%20enquiry%20for%20Hady%20Yousef">EMAIL: hadyelsanabary@gmail.com</a> <a class="btn" href="https://www.linkedin.com/in/hadye9" target="_blank" rel="noopener">MESSAGE ON LINKEDIN</a> <a class="btn" download="Hady-Yousef-CV.pdf" href="downloads/Hady-Yousef-CV.pdf">DOWNLOAD CV (PDF)</a></div>
 <div class="svc reveal">
 <article><h3>Dashboard &amp; KPI reporting</h3><p><b>Problem:</b> messy sheets, no decision.</p><p><b>You get:</b> Excel/Power BI-ready dashboard, KPI definitions, report.</p><p><b>Proof:</b> Projects 01–02.</p></article>
-<article><h3>Data cleanup &amp; automation</h3><p><b>Problem:</b> manual, error-prone reporting.</p><p><b>You get:</b> cleaned data, formulas/VBA logic, checks.</p><p><b>Proof:</b> Projects 03–04.</p></article>
-<article><h3>Executive presentations</h3><p><b>Problem:</b> dense slides nobody reads.</p><p><b>You get:</b> editable PPTX, one message per slide.</p><p><b>Proof:</b> Project 05.</p></article>
-<article><h3>Brand &amp; social design</h3><p><b>Problem:</b> inconsistent visuals.</p><p><b>You get:</b> identity system, posters, social kit.</p><p><b>Proof:</b> Project 06.</p></article>
+<article><h3>Data cleanup &amp; automation</h3><p><b>Problem:</b> manual, error-prone reporting.</p><p><b>You get:</b> cleaned data, formulas/VBA logic, checks.</p><p><b>Proof:</b> Project 03 + supporting Database &amp; Automation.</p></article>
+<article><h3>Executive presentations</h3><p><b>Problem:</b> dense slides nobody reads.</p><p><b>You get:</b> editable PPTX, one message per slide.</p><p><b>Proof:</b> Project 04.</p></article>
+<article><h3>Brand &amp; social design</h3><p><b>Problem:</b> inconsistent visuals.</p><p><b>You get:</b> identity system, posters, social kit.</p><p><b>Proof:</b> supporting Brand Universe (Design section).</p></article>
 <article><h3>How it starts</h3><p><b>1.</b> Send the file and the decision it must support.</p><p><b>2.</b> You get scope, deliverables and deadline in writing.</p><p><b>3.</b> Delivery includes source files + handover note.</p></article>
 <article><h3>Credentials</h3><p>Benha University: LL.B., postgraduate diplomas, LL.M. DataCamp: Associate Data Analyst &amp; Data Analyst (2026). Data/operations experience since 2022.</p><p><a class="btn" download="Hady-Yousef-CV.pdf" href="downloads/Hady-Yousef-CV.pdf">CV (PDF)</a></p></article>
 </div></section>
@@ -242,28 +243,20 @@ ORDER BY o.backlog DESC;</pre>
 
 <script>
 const PROJECTS=[
-{n:'01',t:'Operations Command Center',w:'DATA & BI',img:'assets/cover-01.jpg',d:'Workforce scheduling for 120 people, 240 service requests, 80 equipment assets — dashboard formulas, validation and management reporting in one working Excel system.',dl:[['Workbook','01-operations-command-center.xlsx','downloads/01-operations-command-center.xlsx'],['Presentation','01-operations-presentation.pptx','downloads/01-operations-presentation.pptx'],['Report','01-operations-report.md','downloads/01-operations-report.md']]},
-{n:'02',t:'Executive Intelligence Suite',w:'DATA & BI',img:'assets/cover-02.jpg',d:'Executive dashboard workbook with lookup logic and charts, clean source data, and a Power BI model with DAX measures.',dl:[['Workbook','02-executive-intelligence-suite.xlsx','downloads/02-executive-intelligence-suite.xlsx'],['DAX measures','02-powerbi-dax-measures.dax','downloads/02-powerbi-dax-measures.dax'],['Source CSV','02-sales-source.csv','downloads/02-sales-source.csv']]},
-{n:'03',t:'Data Intelligence Lab',w:'CODE',img:'assets/cover-03.jpg',d:'Analytical SQL (CTEs, JOINs, window functions) executed on SQLite, plus a pandas pipeline: cleaning, validation, scorecards, trend and aging risk.',dl:[['SQL','03-sql-analysis.sql','downloads/03-sql-analysis.sql'],['Python','03-python-analysis.py','downloads/03-python-analysis.py'],['Database','03-data-intelligence-lab.db','downloads/03-data-intelligence-lab.db']]},
-{n:'04',t:'Database & Automation',w:'CODE',img:'assets/cover-04.jpg',d:'Relational schema, Access-ready forms/queries/reports specification, and practical VBA automation logic for report generation and data processing.',dl:[['Schema','04-database-schema.sql','downloads/04-database-schema.sql'],['VBA','04-vba-automation.bas','downloads/04-vba-automation.bas'],['Access spec','04-access-specification.md','downloads/04-access-specification.md']]},
-{n:'05',t:'Executive Presentation Experience',w:'SLIDES',img:'assets/cover-05.jpg',d:'Three complete editable decks — performance review, strategic proposal, operational improvement — each slide earning its place.',dl:[['Review','05a-executive-performance-review.pptx','downloads/05a-executive-performance-review.pptx'],['Proposal','05b-strategic-proposal.pptx','downloads/05b-strategic-proposal.pptx'],['Plan','05c-operational-improvement.pptx','downloads/05c-operational-improvement.pptx']]},
-{n:'06',t:'Brand Universe',w:'DESIGN',img:'assets/cover-06.jpg',d:'Noor Atelier built end to end: logo, palette, typography, posters, social campaign and guidelines.',dl:[['Logo SVG','06-brand-logo.svg','downloads/06-brand-logo.svg'],['Guidelines','06-brand-guidelines.md','downloads/06-brand-guidelines.md']]},
-{n:'07',t:'Motion & Film Studio',w:'FILM',img:'assets/cover-07.jpg',d:'Original promotional film with storyboard, main and vertical cuts, and thumbnail design — playable in the Film room below.',dl:[['Main film','07-promo-main.mp4','downloads/07-promo-main.mp4'],['Vertical','07-promo-vertical.mp4','downloads/07-promo-vertical.mp4'],['Storyboard','07-storyboard.md','downloads/07-storyboard.md']]},
-{n:'08',t:'The Integrated Business Case',w:'INTEGRATED CASE',img:'assets/cover-08.jpg',d:'One company transformation joining operations, Excel reporting, SQL, Python, Power BI modelling, presentation, identity and presentation.',dl:[['Case document','08-integrated-business-case.md','downloads/08-integrated-business-case.md']]}];
-const CORE=[0,1,2,4];const drag=document.getElementById('drag');document.getElementById('pindex').innerHTML=CORE.map(i=>`<button data-open="${i}">${PROJECTS[i].n} ${PROJECTS[i].t}</button>`).join('');document.getElementById('pindex').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const card=drag.querySelector(`[data-card="${b.dataset.open}"]`);if(card)card.scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})});
+{n:'01',t:'Operations Command Center',w:'DATA & BI',img:'assets/cover-01.jpg',d:'Workforce scheduling for 120 people, 240 service requests, 80 equipment assets — dashboard formulas, validation and management reporting in one working Excel system.',dl:[['Workbook','operations-command-center.xlsx','downloads/01-operations-command-center.xlsx'],['Presentation','operations-presentation.pptx','downloads/01-operations-presentation.pptx'],['Report','operations-report.md','downloads/01-operations-report.md']]},
+{n:'02',t:'Executive Intelligence Suite',w:'DATA & BI',img:'assets/cover-02.jpg',d:'Executive dashboard workbook with lookup logic and charts, clean source data, and a Power BI model with DAX measures.',dl:[['Workbook','executive-intelligence-suite.xlsx','downloads/02-executive-intelligence-suite.xlsx'],['DAX measures','powerbi-dax-measures.dax','downloads/02-powerbi-dax-measures.dax'],['Source CSV','sales-source.csv','downloads/02-sales-source.csv']]},
+{n:'03',t:'Data Intelligence Lab',w:'CODE',img:'assets/cover-03.jpg',d:'Analytical SQL (CTEs, JOINs, window functions) executed on SQLite, plus a pandas pipeline: cleaning, validation, scorecards, trend and aging risk.',dl:[['SQL','sql-analysis.sql','downloads/03-sql-analysis.sql'],['Python','python-analysis.py','downloads/03-python-analysis.py'],['Database','data-intelligence-lab.db','downloads/03-data-intelligence-lab.db']]},
+{n:'04',t:'Executive Presentation Experience',w:'SLIDES',img:'assets/cover-05.jpg',d:'Three complete editable decks — performance review, strategic proposal, operational improvement — each slide earning its place.',dl:[['Review','executive-performance-review.pptx','downloads/05a-executive-performance-review.pptx'],['Proposal','strategic-proposal.pptx','downloads/05b-strategic-proposal.pptx'],['Plan','operational-improvement.pptx','downloads/05c-operational-improvement.pptx']]}];
+const CORE=[0,1,2,3];const drag=document.getElementById('drag');document.getElementById('pindex').innerHTML=CORE.map(i=>`<button data-open="${i}">${PROJECTS[i].n} ${PROJECTS[i].t}</button>`).join('');document.getElementById('pindex').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const card=drag.querySelector(`[data-card="${b.dataset.open}"]`);if(card)card.scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})});
 drag.innerHTML=CORE.map(i=>{const p=PROJECTS[i];return `<article class="card" data-card="${i}"><img draggable="false" loading="lazy" src="${p.img}" alt="${p.t}"><div class="meta"><span class="tag">${p.n} · ${p.w}</span><h3>${p.t}</h3><p>${p.d}</p><button class="btn" data-open="${i}">Open project</button></div></article>`}).join('');
 const CASE={0:['Requests, schedules and equipment lived in separate sheets.','One workbook: structured tables, validation, dashboard formulas, management report.','Excel · PowerPoint','Data Analysis, Excel, KPI Reporting, Dashboards, Reporting'],
 1:['Executives saw numbers without definitions or drill-down.','Executive workbook + clean sources + Power BI model and DAX measures.','Excel · DAX','Power BI, Data Visualization, KPI Reporting'],
 2:['Raw requests needed cleaning before any insight.','SQLite schema, analytical SQL, pandas pipeline, insight report.','SQL · Python','SQL, Python, Data Analysis'],
-3:['Employee/equipment records needed relationships and automation.','Relational schema, forms/queries/reports specification + practical VBA module.','SQL schema · VBA','Access, VBA'],
-4:['Dense decks hid the decision.','Three editable decks, hierarchy and one message per slide, before/after.','PowerPoint','Presentation Design, PowerPoint'],
-5:['A new brand needed one coherent visual system.','Logo SVG, palette, typography, posters, social campaign, guidelines.','SVG · design system','Graphic Design, Canva'],
-6:['Promotion needed motion, not static cards.','Storyboard, original promo film, vertical cut, thumbnails — playable on this page.','Video editing · motion type','Video Editing'],
-7:['A company needed operations, reporting, identity and presentation together.','Integrated case joining the core disciplines into one engagement.','Core disciplines','Skills mapped to projects']};
+3:['Dense decks hid the decision.','Three editable decks, hierarchy and one message per slide, before/after.','PowerPoint','Presentation Design, PowerPoint'],};
 const dlg=document.getElementById('dlg');const $=id=>document.getElementById(id);const dlgImg=$('dlgImg'),dlgTag=$('dlgTag'),dlgTitle=$('dlgTitle'),dlgBody=$('dlgBody'),dlgDls=$('dlgDls'),dlgClose=$('dlgClose'),mq=$('mq'),barEl=$('bar'),corridor=$('corridor'),baRange=$('baRange'),baAfter=$('baAfter'),fTeam=$('fTeam'),fStatus=$('fStatus'),kReq=$('kReq'),kSla=$('kSla'),kAvg=$('kAvg'),kBack=$('kBack'),bars=$('bars'),insight=$('insight');
 drag.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const p=PROJECTS[+b.dataset.open];
 dlgImg.src=p.img;dlgImg.alt=p.t;dlgTag.textContent=p.n+' · '+p.w;dlgTitle.textContent=p.t;dlgBody.textContent=p.d;
-const cs=CASE[+b.dataset.open];document.getElementById('dlgCs').innerHTML=`<div><b>PROBLEM</b><p>${cs[0]}</p></div><div><b>APPROACH</b><p>${cs[1]}</p></div><div><b>TOOLS (ACTUALLY USED)</b><p>${cs[2]}</p></div><div><b>SKILLS PROVEN</b><p>${cs[3]}</p></div><div><b>DELIVERABLES</b><p>${p.dl.map(d=>d[1]).join('<br>')}</p></div>`;
+const cs=CASE[+b.dataset.open];document.getElementById('dlgCs').innerHTML=`<div><b>PROBLEM</b><p>${cs[0]}</p></div><div><b>APPROACH</b><p>${cs[1]}</p></div><div><b>TOOLS (ACTUALLY USED)</b><p>${cs[2]}</p></div><div><b>SKILLS PROVEN</b><p>${cs[3]}</p></div><div><b>DELIVERABLES</b><p>${p.dl.map(d=>d[0]).join('<br>')}</p></div>`;
 dlgDls.innerHTML=p.dl.map(d=>`<a class="btn" download="${d[1]}" href="${d[2]}">${d[0]}</a>`).join('');dlg.showModal();});
 dlgClose.onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 /* projects: native horizontal scroll + snap + pager buttons */
