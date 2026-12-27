@@ -187,14 +187,14 @@ html{scroll-padding-bottom:96px}
 <div class="defs"><div><b>SLA %</b> = closed requests met within target ÷ closed requests in filter.</div><div><b>Backlog</b> = requests still open in filter (149 total, 136 older than 30 days).</div><div><b>Penalty</b> = SLA penalty exposure in filter ($70,822 total).</div><div><b>Decision:</b> Q3 fell 95.8% → 81.3% — fix Field Services vendor delivery first.</div></div>
 <h3 style="margin-top:34px;font-family:Georgia,serif;font-size:30px">Monthly trend</h3><div class="bars" id="trend"></div></div>
 <div class="gallery reveal">
-<figure><img loading="lazy" src="assets/cover-01-operations.png" alt="Operations and SLA command center"><figcaption>01 · OPERATIONS &amp; SLA COMMAND CENTER</figcaption></figure>
-<figure><img loading="lazy" src="assets/cover-02-intelligence.png" alt="Executive intelligence suite"><figcaption>02 · EXECUTIVE INTELLIGENCE</figcaption></figure>
+<figure><img loading="lazy" src="assets/shot-excel-dashboard.png" alt="Excel KPI dashboard sheet"><figcaption>01 · EXCEL KPI DASHBOARD</figcaption></figure>
+<figure><img loading="lazy" src="assets/shot-powerbi-overview.png" alt="Power BI-ready executive overview by region"><figcaption>02 · REGIONAL SLA OVERVIEW</figcaption></figure>
 <figure><img loading="lazy" src="assets/chart-sla-trend.png" alt="Monthly SLA trend chart"><figcaption>SLA TREND — Q3 DROP</figcaption></figure></div><p class="lede reveal" style="margin-top:22px;font-size:16px">Method: 12 months, 3,570 requests, cost per ticket $1,022, median resolution 23.8h. The Q3 drop (−14.5 pts) traces to Field Services × vendor delivery at 22.2% Q3 SLA — not headcount.</p></section>
 
 <section class="violet" id="code"><div class="room-num reveal">03</div>
 <h2 class="reveal">Programming &amp;<br>Databases</h2>
 <p class="lede reveal">CTEs, JOINs, window functions and a pandas pipeline — executed on the downloadable 3,570-request database (dirty raw 3,598 rows → clean view 3,570). Why did SLA drop 14.5 points in Q3? Re-run it yourself.</p>
-<div class="split reveal"><img loading="lazy" src="assets/cover-03-pipeline.png" alt="End-to-end analytics pipeline">
+<div class="split reveal"><img loading="lazy" src="assets/shot-pipeline-output.png" alt="Python pipeline executed output">
 <div><h3 style="font-family:Georgia,serif;font-size:34px;margin-bottom:14px">Raw / clean / query / insight</h3>
 <p style="line-height:1.65;opacity:.88">Quarterly SLA with LAG(), department scorecard with RANK()/NTILE(), root-cause JOINs, aging cohorts and a data-quality audit in SQL; cleaning, outlier detection and root-cause segmentation in pandas. Download the database and check every number.</p>
 <pre>-- End-to-End Analytics Pipeline: why did SLA fall 14.5 pts in Q3?
@@ -237,7 +237,7 @@ SELECT department, requests, sla_pct,
 FROM d ORDER BY sla_pct;
 -- Full script (queries 4-6): download below.</pre>
 <p style="margin-top:14px;line-height:1.6;opacity:.88"><b>Schema:</b> raw_requests (dirty extract) → clean_requests view (deduplicated), joined to the SLA policy by priority. <b>Before/after:</b> 3,598 raw rows with duplicates and missing values become 3,570 clean, analysable requests.</p>
-<table><tr><th>Department</th><th>Requests</th><th>SLA %</th><th>SLA rank</th><th>Penalty $</th><th>Penalty half</th></tr><tr><td>Logistics</td><td>650</td><td>87.1</td><td>5</td><td>18,539</td><td>1</td></tr><tr><td>Field Services</td><td>876</td><td>87.3</td><td>4</td><td>30,857</td><td>1</td></tr><tr><td>Quality Assurance</td><td>515</td><td>93.5</td><td>3</td><td>4,764</td><td>2</td></tr><tr><td>Customer Operations</td><td>656</td><td>94.6</td><td>2</td><td>7,671</td><td>2</td></tr><tr><td>Technical Support</td><td>873</td><td>94.7</td><td>1</td><td>8,990</td><td>1</td></tr></table>
+<table><tr><th>Department</th><th>Requests</th><th>SLA %</th><th>SLA rank</th><th>Penalty $</th><th>Penalty half</th></tr><tr><td>Logistics</td><td>650</td><td>87.1</td><td>5</td><td>18,539</td><td>1</td></tr><tr><td>Field Services</td><td>876</td><td>87.3</td><td>4</td><td>30,857</td><td>1</td></tr><tr><td>Quality Assurance</td><td>515</td><td>93.5</td><td>3</td><td>4,764</td><td>2</td></tr><tr><td>Customer Operations</td><td>656</td><td>94.6</td><td>2</td><td>7,671</td><td>2</td></tr><tr><td>Technical Support</td><td>873</td><td>94.7</td><td>1</td><td>8,990</td><td>1</td></tr></table><p class="lede" style="font-size:14px;margin-top:10px">Department penalties are rounded to whole dollars; rounded rows sum to $70,821 vs $70,822 total (rounding).</p>
 <p style="margin-top:12px;opacity:.85">Executed output. Insight: the worst cell is Field Services × vendor delivery at 22.2% Q3 SLA — that is where the 90-day plan starts.</p>
 <div class="dls"><a class="btn" download="03-analytical-queries.sql" href="downloads/03-analytical-queries.sql">View full SQL</a>
 <a class="btn" download="03-python-analysis.py" href="downloads/03-python-analysis.py">Python</a>
@@ -248,14 +248,14 @@ FROM d ORDER BY sla_pct;
 <p class="lede reveal">Executive storytelling: one message per slide, hierarchy you can read from the back of the room. Slide the divider: dense slide in, executive slide out — storytelling first, decoration last.</p>
 <div class="ba reveal"><span class="ba-label" style="left:14px">BEFORE</span><span class="ba-label" style="right:14px;z-index:2">AFTER</span><img loading="lazy" src="assets/slide-before.png" alt="Before: dense Q3 SLA slide"><img loading="lazy" class="after" id="baAfter" src="assets/slide-after.png" alt="After: executive Q3 SLA slide">
 <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Before after slider"></div>
-<div class="gallery reveal"><figure><img loading="lazy" src="assets/slide-before.png" alt="Dense slide before redesign"><figcaption>BEFORE — DENSE SLIDE</figcaption></figure><figure><img loading="lazy" src="assets/slide-after.png" alt="Executive slide after redesign"><figcaption>AFTER — EXECUTIVE SLIDE</figcaption></figure><figure><img loading="lazy" src="assets/chart-sla-trend.png" alt="SLA trend chart slide"><figcaption>Q3 TURNAROUND — EVIDENCE SLIDE</figcaption></figure></div>
+<div class="gallery reveal"><figure><img loading="lazy" src="assets/slide-before.png" alt="Dense slide before redesign"><figcaption>BEFORE — DENSE SLIDE</figcaption></figure><figure><img loading="lazy" src="assets/slide-after.png" alt="Executive slide after redesign"><figcaption>AFTER — EXECUTIVE SLIDE</figcaption></figure><figure><img loading="lazy" src="assets/shot-deck-evidence.png" alt="Q3 turnaround 90-day plan slide"><figcaption>Q3 TURNAROUND — 90-DAY PLAN SLIDE</figcaption></figure></div>
 <div class="dls reveal"><a class="btn" download="04a-annual-operations-review.pptx" href="downloads/04a-annual-operations-review.pptx">Annual Operations Review PPTX</a>
 <a class="btn" download="04b-q3-sla-turnaround-90-day-plan.pptx" href="downloads/04b-q3-sla-turnaround-90-day-plan.pptx">Q3 Turnaround &amp; 90-Day Plan</a>
 <a class="btn" download="04c-executive-kpi-one-pager.pptx" href="downloads/04c-executive-kpi-one-pager.pptx">Executive KPI One-Pager</a></div></section>
 
 
 <section id="skills"><div class="room-num reveal">05</div>
-<h2 class="reveal">Core first.<br>Supporting craft second.</h2><p class="lede reveal">Data &amp; BI and executive presentations lead. Code supports the analysis. Every skill below maps to a project you can open.</p>
+<h2 class="reveal">Core skills.<br>Mapped to proof.</h2><p class="lede reveal">Data &amp; BI and executive presentations lead, with code proving the analysis. Every skill below maps to a project you can open.</p>
 <div class="skills reveal">
 <div class="skill"><h3>DATA &amp; BI</h3><ul><li>Data Analysis</li><li>Microsoft Excel</li><li>Microsoft Power BI</li><li>Data Visualization</li><li>KPI Reporting</li><li>Dashboards</li><li>Reporting</li></ul></div>
 <div class="skill"><h3>CODE &amp; DATABASES</h3><ul><li class="learn">SQL</li><li class="learn">Python</li><li>Microsoft Access</li><li>VBA</li></ul></div>
