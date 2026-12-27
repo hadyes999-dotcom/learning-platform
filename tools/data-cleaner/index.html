@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منظّف البيانات المدشملة | Dirty Data Cleaner</title>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:#101a30;color:#f5efe2}
+.wrap{max-width:1000px;margin:auto;padding:22px 16px 60px}h1{font-size:clamp(24px,5vw,38px);margin:6px 0}.gold{color:#d4af37}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.4);border-radius:16px;padding:18px;margin:14px 0}
+button,.btn{background:linear-gradient(135deg,#7a1426,#a31e36);color:#fff;border:1px solid #d4af37;border-radius:12px;padding:12px 18px;font-size:16px;cursor:pointer;font-family:inherit}
+button.alt{background:#1c2b4d}button:disabled{opacity:.45}
+.drop{border:2px dashed rgba(212,175,55,.6);border-radius:16px;padding:30px 14px;text-align:center}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:#16233f;border-radius:14px;padding:14px;text-align:center}.kpi b{font-size:26px;color:#d4af37;display:block}
+.bar-row{display:flex;align-items:center;gap:10px;margin:8px 0}.bar-row span{width:130px;font-size:14px}
+.bar{height:22px;background:linear-gradient(90deg,#7a1426,#d4af37);border-radius:6px;min-width:4px}
+input[type=search]{width:100%;padding:12px;border-radius:10px;border:1px solid #445;background:#0c1425;color:#fff;font-family:inherit}
+.tbl{overflow:auto;max-height:480px;border-radius:12px}table{border-collapse:collapse;width:100%;font-size:14px;background:#fff;color:#14213d}
+th{background:#14213d;color:#d4af37;padding:10px;position:sticky;top:0}td{padding:8px 10px;border-bottom:1px solid #e5e0d0;text-align:center}
+tr:nth-child(even) td{background:#f7f3ea}.miss{color:#b00;font-weight:700}.row{display:flex;gap:10px;flex-wrap:wrap}.small{opacity:.8;font-size:13px;line-height:1.8}
+a{color:#d4af37}</style></head><body><div class="wrap">
+<a href="../">← كل الأدوات</a>
+<h1>🧹 منظّف البيانات <span class="gold">المدشملة</span></h1>
+<p class="small">ارفع ملف إكسل أو CSV مهما كان بايظ: صفوف عنوان وفاضية، تكرارات، أسماء مكتوبة بكذا طريقة، تواريخ وأرقام ملخبطة. الأداة تنظف وترتب وتديك النتيجة جاهزة للتنزيل. <b>ملفك لا يغادر جهازك.</b></p>
+<div class="card drop" id="drop">
+<p style="font-size:18px">اسحب الملف هنا أو</p>
+<label class="btn">اختر ملف Excel / CSV<input type="file" id="file" accept=".xlsx,.xls,.csv" hidden></label>
+<p><button class="alt" id="demo">جرّب ببيانات مدشملة جاهزة</button></p>
+<p class="small" id="status"></p></div>
+<div id="out" hidden>
+<div class="card"><h2>قبل / بعد</h2><div class="kpis" id="stats"></div></div>
+<div class="card"><h2>مؤشرات سريعة</h2><div class="kpis" id="kpis"></div>
+<h3 id="chartTitle">التوزيع</h3><div id="chart"></div></div>
+<div class="card"><div class="row">
+<button id="dlXlsx">⬇ تنزيل النظيف Excel</button>
+<button id="dlCsv" class="alt">⬇ تنزيل CSV</button></div>
+<p class="small">النتيجة مرتبة ومتروّق عليها. الخلايا الناقصة مظللة بالأحمر لتراجعها.</p>
+<input type="search" id="q" placeholder="ابحث في البيانات النظيفة…">
+<div class="tbl" style="margin-top:12px"><table id="tbl"></table></div></div>
+</div>
+<p class="small">Dirty Data Cleaner &amp; Dashboard — Hady Yousef · Data · Design · Video</p>
+</div>
+<script>
+// ===== Core cleaning logic (also tested offline) =====
+const SYN={'sales':'المبيعات','المبيعات':'المبيعات','operations':'العمليات','العمليات':'العمليات','خدمة العملاء':'خدمة العملاء','المالية':'المالية','finance':'المالية','تم':'مكتمل','مكتمل':'مكتمل','done':'مكتمل','pending':'قيد التنفيذ','قيد التنفيذ':'قيد التنفيذ','متأخر':'متأخر','late':'متأخر','ملغي':'ملغي','cancelled':'ملغي','احمد':'أحمد','أحمد':'أحمد'};
+function normCat(v){if(v==null)return'';let s=String(v).trim().replace(/\s+/g,' ');return SYN[s.toLowerCase()]||SYN[s]||s;}
+function parseNum(v){if(v==null||v==='')return null;if(typeof v==='number')return v;let s=String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/,/g,'').replace(/[^\d.\-]/g,'');if(!s||s==='-'||s==='.')return null;let n=parseFloat(s);return isNaN(n)?null:n;}
+function parseDate(v){if(v==null||v==='')return null;if(v instanceof Date&&!isNaN(v))return v;
+ if(typeof v==='number'&&v>20000&&v<80000)return new Date(Math.round((v-25569)*864e5));
+ let s=String(v).trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+ let m=s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+ m=s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);if(m)return new Date(+m[3],+m[2]-1,+m[1]);
+ let d=new Date(s);return isNaN(d)?null:d;}
+function fmtDate(d){return d?d.toISOString().slice(0,10):'';}
+function cleanData(rows){
+ rows=rows.map(r=>(r||[]).map(c=>typeof c==='string'?c.trim():c));
+ let hi=rows.findIndex(r=>r.filter(c=>c!==''&&c!=null).length>=3&&r.some(c=>typeof c==='string'&&isNaN(parseFloat(c))));
+ if(hi<0)hi=0;
+ let headers=rows[hi].map((h,i)=>String(h||('عمود '+(i+1))).trim());
+ let body=rows.slice(hi+1).filter(r=>r.some(c=>c!==''&&c!=null)&&String(r[0]).trim()!=='الإجمالي');
+ let before=body.length,seen=new Set(),dup=0,missing=0,clean=[];
+ for(let r of body){
+   let key=r.map(c=>String(c??'').trim()).join('|');
+   if(seen.has(key)){dup++;continue;} seen.add(key);
+   let o=headers.map((h,i)=>{
+     let v=r[i];
+     if(v===''||v==null){missing++;return '';}
+     if(/تاريخ|date/i.test(h)){let d=parseDate(v);return d?fmtDate(d):String(v).trim();}
+     if(/قيمة|مبلغ|سعر|amount|value|price|total/i.test(h)){let n=parseNum(v);return n==null?'':n;}
+     return normCat(v);
+   });
+   clean.push(o);
+ }
+ let di=headers.findIndex(h=>/تاريخ|date/i.test(h));
+ if(di>=0)clean.sort((a,b)=>String(a[di]||'9999').localeCompare(String(b[di]||'9999')));
+ return{headers,clean,before,dup,missing,skipped:hi};
+}
+// ===== UI =====
+let RESULT=null;
+const $=id=>document.getElementById(id);
+function render(res){
+ RESULT=res;const{headers,clean,before,dup,missing,skipped}=res;
+ $('out').hidden=false;
+ $('stats').innerHTML=[[before,'صف قبل التنظيف'],[clean.length,'صف نظيف'],[dup,'تكرار محذوف'],[missing,'خلية ناقصة'],[skipped,'صف عنوان/فاضي اتخطى']]
+  .map(x=>`<div class="kpi"><b>${x[0]}</b>${x[1]}</div>`).join('');
+ let ni=headers.findIndex((h,i)=>clean.some(r=>typeof r[i]==='number'));
+ let total=ni>=0?clean.reduce((s,r)=>s+(typeof r[ni]==='number'?r[ni]:0),0):0;
+ let ci=headers.findIndex(h=>/قسم|حالة|فئة|category|department|status/i.test(h)); if(ci<0)ci=2;
+ let counts={};clean.forEach(r=>{let k=r[ci]||'غير محدد';counts[k]=(counts[k]||0)+1;});
+ $('kpis').innerHTML=[[clean.length,'إجمالي الصفوف'],[total.toLocaleString('ar-EG'),'إجمالي '+(headers[ni]||'القيم')],
+  [Object.keys(counts).length,'فئة موحّدة'],[before?Math.round(clean.length/before*100)+'%':'—','نسبة الصفوف السليمة']]
+  .map(x=>`<div class="kpi"><b>${x[0]}</b>${x[1]}</div>`).join('');
+ $('chartTitle').textContent='التوزيع حسب '+(headers[ci]||'الفئة');
+ let max=Math.max(...Object.values(counts),1);
+ $('chart').innerHTML=Object.entries(counts).sort((a,b)=>b[1]-a[1])
+  .map(([k,v])=>`<div class="bar-row"><span>${k}</span><div class="bar" style="width:${v/max*60}%"></div><b>${v}</b></div>`).join('');
+ drawTable(clean);
+ $('status').textContent='تم التنظيف بنجاح ✅';
+}
+function drawTable(rows){
+ const{headers}=RESULT;
+ $('tbl').innerHTML='<tr>'+headers.map(h=>`<th>${h}</th>`).join('')+'</tr>'+
+ rows.slice(0,500).map(r=>'<tr>'+r.map(c=>c===''?'<td class="miss">ناقص</td>':`<td>${typeof c==='number'?c.toLocaleString('ar-EG'):c}</td>`).join('')+'</tr>').join('');
+}
+$('q').oninput=e=>{let q=e.target.value.trim();drawTable(RESULT.clean.filter(r=>r.join(' ').includes(q)));};
+async function handleFile(f){
+ $('status').textContent='جارٍ قراءة الملف…';
+ try{let buf=await f.arrayBuffer();let wb=XLSX.read(buf,{cellDates:true});
+  let ws=wb.Sheets[wb.SheetNames[0]];
+  let rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});
+  render(cleanData(rows));
+ }catch(err){$('status').textContent='تعذّرت قراءة الملف. جرّب ملف Excel أو CSV آخر.';}
+}
+$('file').onchange=e=>e.target.files[0]&&handleFile(e.target.files[0]);
+$('drop').ondragover=e=>e.preventDefault();
+$('drop').ondrop=e=>{e.preventDefault();e.dataTransfer.files[0]&&handleFile(e.dataTransfer.files[0]);};
+$('demo').onclick=()=>{
+ let rows=[['تقرير الطلبات - نسخة قديمة','','','','','',''],[],
+ [' رقم الطلب ',' العميل','القسم ','الحالة','تاريخ الطلب','قيمة الطلب','ملاحظات']];
+ let deps=['المبيعات ',' sales','SALES','خدمة العملاء','العمليات','operations','المالية'];
+ let st=['تم','مكتمل','قيد التنفيذ','pending','متأخر','ملغي',''];
+ for(let i=1;i<=120;i++){let r=['REQ-'+(1000+i),['أحمد ','احمد','سارة','محمد علي','  منى','خالد',''][i%7],deps[i%7],st[i%7],
+   [i%28+1+'/12/2026','2026-11-'+(i%28+1),'',i%28+1+'-10-2026'][i%4],
+   [i*37,(i*13)+',500 ج.م','',i*91,'-'][i%5],['','عاجل!!','اتصل بالعميل'][i%3]];
+   rows.push(r);if(i%23===0)rows.push(r);if(i%31===0)rows.push(['','','','','','','']);}
+ rows.push(['الإجمالي','','','','','=SUM(F4:F200)','']);
+ render(cleanData(rows));
+};
+function download(name,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();}
+$('dlCsv').onclick=()=>{let csv='\ufeff'+[RESULT.headers,...RESULT.clean].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+ download('cleaned-data.csv',new Blob([csv],{type:'text/csv'}));};
+$('dlXlsx').onclick=()=>{let ws=XLSX.utils.aoa_to_sheet([RESULT.headers,...RESULT.clean]);
+ ws['!cols']=RESULT.headers.map(()=>({wch:18}));
+ let wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'البيانات النظيفة');
+ XLSX.writeFile(wb,'cleaned-data.xlsx');};
+</script></body></html>

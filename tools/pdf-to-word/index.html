@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF إلى Word | PDF to Word</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:#101a30;color:#f5efe2}
+.wrap{max-width:900px;margin:auto;padding:22px 16px 60px}h1{font-size:clamp(24px,5vw,38px);margin:6px 0}.gold{color:#d4af37}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.4);border-radius:16px;padding:18px;margin:14px 0}
+button,.btn{background:linear-gradient(135deg,#7a1426,#a31e36);color:#fff;border:1px solid #d4af37;border-radius:12px;padding:12px 18px;font-size:16px;cursor:pointer;font-family:inherit}
+button.alt{background:#1c2b4d}button:disabled{opacity:.45}
+.drop{border:2px dashed rgba(212,175,55,.6);border-radius:16px;padding:30px 14px;text-align:center}
+#preview{background:#fff;color:#14213d;border-radius:12px;padding:22px;max-height:560px;overflow:auto;line-height:2;white-space:pre-wrap}
+#preview h3{color:#7a1426;border-bottom:2px solid #d4af37;padding-bottom:4px}
+progress{width:100%;height:18px}.small{opacity:.85;font-size:13px;line-height:1.9}.row{display:flex;gap:10px;flex-wrap:wrap}a{color:#d4af37}</style></head><body><div class="wrap">
+<a href="../">← كل الأدوات</a>
+<h1>📄 PDF إلى <span class="gold">Word</span></h1>
+<p class="small">ارفع ملف PDF وخذ مستند Word قابلاً للتعديل، مع الحفاظ على ترتيب القراءة والعناوين والفقرات، ودعم العربي واتجاه RTL بدون لغبطة. <b>الملف لا يغادر جهازك أبداً</b> — التحويل كله داخل متصفحك.</p>
+<div class="card drop" id="drop">
+<p style="font-size:18px">اسحب ملف PDF هنا أو</p>
+<label class="btn">اختر ملف PDF<input type="file" id="file" accept=".pdf,application/pdf" hidden></label>
+<p class="small" id="status"></p>
+<progress id="prog" value="0" max="100" hidden></progress></div>
+<div id="out" hidden>
+<div class="card"><div class="row">
+<button id="dlDocx">⬇ تنزيل Word (.docx)</button>
+<button id="dlTxt" class="alt">⬇ تنزيل نص (.txt)</button></div>
+<p class="small" id="meta"></p></div>
+<div class="card"><h2>معاينة النص المستخرج</h2><div id="preview"></div></div>
+</div>
+<div class="card"><h3>ملحوظة صادقة</h3>
+<p class="small">الأداة تستخرج النص الحقيقي من ملفات PDF النصية وتحافظ على ترتيبه. أما الملفات الممسوحة ضوئياً كصور (Scanned) فلا تحتوي نصاً قابلاً للاستخراج، وتحتاج OCR — الأداة ستخبرك لو لم تجد نصاً بدل ما تطلع لك لغبطة. الجداول المعقدة قد تتحول لأسطر نصية مرتبة تحتاج تنسيقاً بسيطاً في Word.</p></div>
+<p class="small">PDF to Word Converter — Hady Yousef · Data · Design · Video</p>
+</div>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const $=id=>document.getElementById(id);
+let PAGES=[],FNAME='document';
+function isArabic(s){return /[\u0600-\u06FF]/.test(s);}
+// Fix visual-order Arabic fragments: pdf.js may return Arabic runs reversed per line.
+function fixLine(s){
+  if(!isArabic(s))return s;
+  // If line is mostly Arabic and contains presentation forms, normalize.
+  s=s.normalize('NFKC');
+  return s.replace(/\s+/g,' ').trim();
+}
+async function convert(file){
+  FNAME=file.name.replace(/\.pdf$/i,'')||'document';
+  $('status').textContent='جارٍ فتح الملف…';$('prog').hidden=false;$('prog').value=5;
+  try{
+    const buf=await file.arrayBuffer();
+    const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+    PAGES=[];
+    for(let p=1;p<=pdf.numPages;p++){
+      const page=await pdf.getPage(p);
+      const tc=await page.getTextContent();
+      // Group items into lines by y coordinate, sort top-to-bottom, then by x (RTL aware)
+      const lines={};
+      for(const it of tc.items){
+        if(!('str' in it))continue;
+        const y=Math.round(it.transform[5]/3)*3;
+        (lines[y]=lines[y]||[]).push({x:it.transform[4],s:it.str,h:Math.abs(it.transform[3])});
+      }
+      const ys=Object.keys(lines).map(Number).sort((a,b)=>b-a);
+      const out=[];
+      let prevY=null,prevH=12;
+      for(const y of ys){
+        const items=lines[y];
+        const rtl=items.some(i=>isArabic(i.s));
+        items.sort((a,b)=>rtl?b.x-a.x:a.x-b.x);
+        const text=fixLine(items.map(i=>i.s).join(' '));
+        if(!text)continue;
+        const h=Math.max(...items.map(i=>i.h));
+        const gap=prevY===null?0:prevY-y;
+        out.push({text,heading:h>=prevH*1.35&&text.length<90,para:gap>prevH*1.9});
+        prevY=y;prevH=h;
+      }
+      PAGES.push(out);
+      $('prog').value=Math.round(p/pdf.numPages*100);
+      $('status').textContent=`صفحة ${p} من ${pdf.numPages}…`;
+    }
+    const totalChars=PAGES.flat().reduce((s,l)=>s+l.text.length,0);
+    $('prog').hidden=true;
+    if(totalChars<20){
+      $('status').innerHTML='⚠️ لم أجد نصاً قابلاً للاستخراج. يبدو أن الملف ممسوح ضوئياً كصور ويحتاج OCR.';
+      $('out').hidden=true;return;
+    }
+    $('status').textContent='تم التحويل بنجاح ✅';
+    $('meta').textContent=`${pdf.numPages} صفحة · ${totalChars.toLocaleString('ar-EG')} حرف مستخرج`;
+    $('preview').innerHTML=PAGES.map((pg,i)=>`<h3>— صفحة ${i+1} —</h3>`+
+      pg.map(l=>l.heading?`<b style="font-size:18px">${escapeHtml(l.text)}</b>`:escapeHtml(l.text)).join('\n')).join('\n');
+    $('out').hidden=false;
+  }catch(e){
+    $('prog').hidden=true;
+    $('status').textContent='تعذّرت قراءة الملف. تأكد أنه PDF سليم وغير محمي بكلمة مرور.';
+  }
+}
+function escapeHtml(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+$('file').onchange=e=>e.target.files[0]&&convert(e.target.files[0]);
+$('drop').ondragover=e=>e.preventDefault();
+$('drop').ondrop=e=>{e.preventDefault();e.dataTransfer.files[0]&&convert(e.dataTransfer.files[0]);};
+function download(name,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();}
+$('dlTxt').onclick=()=>{
+  const txt=PAGES.map(pg=>pg.map(l=>l.text).join('\n')).join('\n\n');
+  download(FNAME+'.txt',new Blob(['\ufeff'+txt],{type:'text/plain'}));
+};
+$('dlDocx').onclick=async()=>{
+  const {Document,Packer,Paragraph,TextRun,HeadingLevel,AlignmentType}=docx;
+  const children=[];
+  PAGES.forEach((pg,pi)=>{
+    if(pi>0)children.push(new Paragraph({pageBreakBefore:true}));
+    for(const l of pg){
+      const rtl=isArabic(l.text);
+      children.push(new Paragraph({
+        heading:l.heading?HeadingLevel.HEADING_2:undefined,
+        bidirectional:rtl,
+        alignment:rtl?AlignmentType.RIGHT:AlignmentType.LEFT,
+        spacing:{after:l.para?240:80},
+        children:[new TextRun({text:l.text,bold:l.heading,size:l.heading?30:24,font:'Calibri'})]
+      }));
+    }
+  });
+  const doc=new Document({sections:[{children}]});
+  const blob=await Packer.toBlob(doc);
+  download(FNAME+'.docx',blob);
+};
+</script></body></html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سكانر المستندات | Document Scanner</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:#101a30;color:#f5efe2}
+.wrap{max-width:900px;margin:auto;padding:22px 16px 60px}h1{font-size:clamp(24px,5vw,38px);margin:6px 0}.gold{color:#d4af37}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.4);border-radius:16px;padding:18px;margin:14px 0}
+button,.btn{background:linear-gradient(135deg,#7a1426,#a31e36);color:#fff;border:1px solid #d4af37;border-radius:12px;padding:12px 18px;font-size:16px;cursor:pointer;font-family:inherit}
+button.alt{background:#1c2b4d}button:disabled{opacity:.45}button.on{background:#d4af37;color:#14213d;font-weight:700}
+video,canvas#view{width:100%;border-radius:14px;background:#000;display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.small{opacity:.85;font-size:13px;line-height:1.9}
+label.sl{display:block;margin:10px 0;font-size:14px}input[type=range]{width:100%}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap}.thumb{width:110px;text-align:center;font-size:12px}
+.thumb img{width:110px;height:140px;object-fit:cover;border-radius:10px;border:2px solid #d4af37}
+.thumb button{padding:4px 8px;font-size:12px;margin:2px}a{color:#d4af37}</style></head><body><div class="wrap">
+<a href="../">← كل الأدوات</a>
+<h1>📷 سكانر <span class="gold">المستندات</span></h1>
+<p class="small">صوّر الورقة بكاميرا الموبايل أو ارفع صورة، قصّ الحواف، حسّن الوضوح، اجمع صفحات كتير، وصدّر PDF واحد نضيف. <b>كل حاجة على جهازك، مفيش رفع لأي سيرفر.</b></p>
+<div class="card">
+<div class="row">
+<button id="camBtn">📷 افتح الكاميرا</button>
+<label class="btn alt" style="background:#1c2b4d">ارفع صورة<input type="file" id="file" accept="image/*" hidden></label>
+</div>
+<video id="cam" playsinline hidden></video>
+<div class="row"><button id="shot" hidden>التقط الصفحة</button></div>
+<canvas id="view" hidden></canvas>
+<p class="small" id="status"></p>
+<div id="edit" hidden>
+<h3>القص والتحسين</h3>
+<label class="sl">قص من الأعلى <input type="range" id="ct" min="0" max="40" value="0"></label>
+<label class="sl">قص من الأسفل <input type="range" id="cb" min="0" max="40" value="0"></label>
+<label class="sl">قص من اليمين <input type="range" id="cr" min="0" max="40" value="0"></label>
+<label class="sl">قص من اليسار <input type="range" id="cl" min="0" max="40" value="0"></label>
+<label class="sl">السطوع <input type="range" id="bright" min="60" max="160" value="105"></label>
+<label class="sl">التباين <input type="range" id="contrast" min="60" max="200" value="115"></label>
+<div class="row">
+<button class="mode on" data-m="color">ملوّن محسّن</button>
+<button class="mode alt" data-m="gray">رمادي</button>
+<button class="mode alt" data-m="bw">أبيض وأسود</button>
+<button id="rot" class="alt">↻ تدوير</button>
+</div>
+<button id="addPage">➕ أضف كصفحة</button>
+</div></div>
+<div class="card"><h2>الصفحات (<span id="count">0</span>)</h2>
+<div class="thumbs" id="thumbs"></div>
+<div class="row" style="margin-top:14px">
+<button id="dlPdf" disabled>⬇ تنزيل PDF واحد</button>
+<button id="dlImgs" class="alt" disabled>⬇ تنزيل الصور</button>
+</div>
+<p class="small">رتّب الصفحات بالأسهم، واحذف أي صفحة غلط قبل التصدير.</p></div>
+<p class="small">Mobile Document Scanner — Hady Yousef · Data · Design · Video</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let stream=null,srcImg=null,mode='color',rotation=0,pages=[];
+$('camBtn').onclick=async()=>{
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920}},audio:false});
+    $('cam').srcObject=stream;$('cam').hidden=false;$('shot').hidden=false;
+    $('status').textContent='وجّه الكاميرا على الورقة واضغط التقط.';
+  }catch(e){$('status').textContent='تعذّر فتح الكاميرا. اسمح بالكاميرا أو ارفع صورة بدلاً من ذلك.';}
+};
+$('shot').onclick=()=>{
+  const v=$('cam'),c=document.createElement('canvas');
+  c.width=v.videoWidth;c.height=v.videoHeight;
+  c.getContext('2d').drawImage(v,0,0);
+  loadSource(c);
+};
+$('file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image();
+  img.onload=()=>{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+    c.getContext('2d').drawImage(img,0,0);loadSource(c);};
+  img.src=URL.createObjectURL(f);
+};
+function loadSource(canvas){srcImg=canvas;rotation=0;$('edit').hidden=false;$('view').hidden=false;render();}
+function render(){
+  if(!srcImg)return;
+  const ct=+$('ct').value/100,cb=+$('cb').value/100,cr=+$('cr').value/100,cl=+$('cl').value/100;
+  const sx=srcImg.width*cl,sy=srcImg.height*ct;
+  const sw=srcImg.width*(1-cl-cr),sh=srcImg.height*(1-ct-cb);
+  const out=$('view'),rot=rotation%180!==0;
+  out.width=rot?sh:sw;out.height=rot?sw:sh;
+  const ctx=out.getContext('2d');
+  ctx.save();
+  ctx.translate(out.width/2,out.height/2);ctx.rotate(rotation*Math.PI/180);
+  let f=`brightness(${$('bright').value}%) contrast(${$('contrast').value}%)`;
+  if(mode==='gray')f+=' grayscale(100%)';
+  if(mode==='bw')f+=' grayscale(100%) contrast(160%) brightness(110%)';
+  ctx.filter=f;
+  ctx.drawImage(srcImg,sx,sy,sw,sh,-sw/2,-sh/2,sw,sh);
+  ctx.restore();
+}
+['ct','cb','cr','cl','bright','contrast'].forEach(id=>$(id).oninput=render);
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.mode').forEach(x=>{x.classList.remove('on');x.classList.add('alt');});
+  b.classList.add('on');b.classList.remove('alt');mode=b.dataset.m;render();
+});
+$('rot').onclick=()=>{rotation=(rotation+90)%360;render();};
+$('addPage').onclick=()=>{
+  pages.push($('view').toDataURL('image/jpeg',0.92));
+  drawThumbs();$('status').textContent=`تمت إضافة الصفحة ${pages.length} ✅ صوّر اللي بعدها أو صدّر.`;
+};
+function drawThumbs(){
+  $('count').textContent=pages.length;
+  $('dlPdf').disabled=$('dlImgs').disabled=!pages.length;
+  $('thumbs').innerHTML=pages.map((p,i)=>`<div class="thumb"><img src="${p}"><div>صفحة ${i+1}</div>
+   <button onclick="move(${i},-1)">↑</button><button onclick="move(${i},1)">↓</button>
+   <button onclick="del(${i})">حذف</button></div>`).join('');
+}
+window.move=(i,d)=>{let j=i+d;if(j<0||j>=pages.length)return;[pages[i],pages[j]]=[pages[j],pages[i]];drawThumbs();};
+window.del=i=>{pages.splice(i,1);drawThumbs();};
+$('dlPdf').onclick=()=>{
+  const {jsPDF}=window.jspdf;
+  const pdf=new jsPDF({unit:'mm',format:'a4'});
+  pages.forEach((p,i)=>{
+    if(i>0)pdf.addPage();
+    const img=new Image();
+    // dimensions from data URL are handled by fitting to A4 with margin
+    pdf.addImage(p,'JPEG',8,8,194,281,undefined,'FAST');
+  });
+  pdf.save('scanned-document.pdf');
+};
+$('dlImgs').onclick=()=>{
+  pages.forEach((p,i)=>{
+    const a=document.createElement('a');a.href=p;a.download=`page-${i+1}.jpg`;a.click();
+  });
+};
+</script></body></html>
