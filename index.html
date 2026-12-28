@@ -164,7 +164,7 @@ Error generating stack: `+i.message+`
 .l5-stat span{font-size:.85rem;color:#f3ead8}
 .l5-nav{position:sticky;top:52px;z-index:40;background:#fffdf8;border-bottom:1px solid #e2d5ba;padding:.55rem .8rem;display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none}
 .l5-nav::-webkit-scrollbar{display:none}
-.l5-nav button{flex:0 0 auto;background:#f1e8d2;color:#16233a;border:1px solid #ddd2bd;border-radius:999px;padding:.45rem 1rem;font-weight:800;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;line-height:1.5}
+.l5-nav button{min-height:44px;flex:0 0 auto;background:#f1e8d2;color:#16233a;border:1px solid #ddd2bd;border-radius:999px;padding:.45rem 1rem;font-weight:800;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;line-height:1.5}
 .l5-nav button:hover{background:#14263f;color:#fff}
 .l5-wrap{max-width:72rem;margin:0 auto;padding:1rem 1rem 4rem}
 .l5-sec{margin-top:2.6rem;scroll-margin-top:120px}
@@ -199,12 +199,12 @@ button.l5-card.sel{border:2px solid #1f7a72;background:#eef7f4}
 .l5-r b{display:block;line-height:1.6}
 .l5-r.sel{background:#1f7a72}
 .l5-steps{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
-.l5-step{background:#fffdf8;border:1px solid #ddd2bd;border-radius:999px;padding:.5rem 1rem;font-weight:800;cursor:pointer;font-family:inherit;color:#16233a;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;line-height:1.5}
+.l5-step{min-height:44px;background:#fffdf8;border:1px solid #ddd2bd;border-radius:999px;padding:.5rem 1rem;font-weight:800;cursor:pointer;font-family:inherit;color:#16233a;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;line-height:1.5}
 .l5-step .n{display:inline-flex;align-items:center;justify-content:center;width:1.6rem;height:1.6rem;border-radius:50%;background:#f1e8d2;color:#7a5510;font-weight:900;font-size:.85rem;line-height:1}
 .l5-step.sel{background:#14263f;color:#fff}
 .l5-step.sel .n{background:#c98a2d;color:#14263f}
 .l5-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-.l5-tab{background:#fffdf8;border:1px solid #ddd2bd;border-radius:999px;padding:.55rem 1.15rem;font-weight:900;cursor:pointer;font-family:inherit;color:#16233a;display:inline-flex;align-items:center;justify-content:center;line-height:1.5}
+.l5-tab{min-height:44px;background:#fffdf8;border:1px solid #ddd2bd;border-radius:999px;padding:.55rem 1.15rem;font-weight:900;cursor:pointer;font-family:inherit;color:#16233a;display:inline-flex;align-items:center;justify-content:center;line-height:1.5}
 .l5-tab.sel{background:#1f7a72;color:#fff;border-color:#1f7a72}
 .l5-big{font-size:clamp(2rem,6vw,3.2rem);font-weight:900;color:#14263f;line-height:1.3}
 .l5-game-q{background:#fffdf8;border:1px solid #e2d5ba;border-radius:1.25rem;padding:1.2rem;margin-top:1rem}
@@ -309,6 +309,13 @@ function fixTexts(){
     t=t.replace(/درسًا، وجاوبت/g,"درسًا في المحاضرات الأربع الأولى، غير فصول المحاضرة الخامسة (15 فصلًا)، وجاوبت");
     t=t.replace(/— أربع أسئلة، رحلة واحدة\./g,"— أربع أسئلة في المحاضرات الأربع الأولى، وبعدها المحاضرة 5: رحلة الشحنة اللوجستية من المورّد للمستهلك.");
     t=t.replace(/الدرس (\d+) من (\d+)/g,"الدرس\u00A0$1\u00A0من\u00A0$2");
+    /* One numeral system per phrase: counts beside Arabic-Indic totals
+       were western (أجبت عن 0 من ١٢٥ / لقطة 1 من ٦). */
+    t=t.replace(/أجبت عن ([0-9]+) من ([٠-٩]+)/g,function(m,a,b){return "أجبت عن "+ar(a)+" من "+b;});
+    t=t.replace(/تدربت على ([0-9]+) من ([٠-٩]+) — صح ([0-9]+)/g,function(m,a,b,c){return "تدربت على "+ar(a)+" من "+b+" — صح "+ar(c);});
+    t=t.replace(/لقطة ([0-9]+) من ([٠-٩]+)/g,function(m,a,b){return "لقطة "+ar(a)+" من "+b;});
+    t=t.replace(/100 سؤالًا — صفحة/g,"١٠٠ سؤالًا — صفحة");
+    t=t.replace(/190 مثالًا/g,"١٩٠ مثالًا");
     return t===o?null:t;
   }
   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
@@ -345,14 +352,14 @@ function updateLec5ProgressUI(){
   var hb=document.getElementById("lec5-prog-bar");
   if(hb){
     hb.style.width=lec5Pct+"%";
-    setText(document.getElementById("lec5-prog-pct"),lec5Pct+"٪");
+    setText(document.getElementById("lec5-prog-pct"),ar(lec5Pct)+"٪");
     setText(document.getElementById("lec5-prog-label"),lec5Pct>=100?"١٥ فصل تفاعلي — خلصت الرحلة 🏆":(lec5Pct>0?"١٥ فصل تفاعلي — تقدمك في الرحلة":"١٥ فصل تفاعلي — لسه ما بدأتش"));
     var openBtn=document.getElementById("lec5-open");
     setText(openBtn,lec5Pct>=100?"راجع المحاضرة 5":(lec5Pct>0?"كمّل المحاضرة 5":"ابدأ المحاضرة 5"));
   }
   $$(".lec5-status").forEach(function(el){setText(el,lec5StatusText());});
   $$(".lec5-bar-fill").forEach(function(el){el.style.width=lec5Pct+"%";});
-  $$(".lec5-pct-text").forEach(function(el){setText(el,lec5Pct+"٪");});
+  $$(".lec5-pct-text").forEach(function(el){setText(el,ar(lec5Pct)+"٪");});
   $$(".lec5-open-btn").forEach(function(el){
     setText(el,el.getAttribute("data-open-label")==="progress"
       ?"افتح المحاضرة"
@@ -386,7 +393,7 @@ function buildStage(){
     +'<p class="lec5-status" style="font-size:.9rem;font-weight:700;color:var(--dim,#5b6579);line-height:1.8;margin:0"></p></div>'
     +'<button type="button" class="lec5-open-btn" style="border:0;border-radius:999px;background:var(--accent,#7a1f2b);color:var(--on-accent,#fff7ea);padding:.65rem 1.4rem;font-weight:900;font-family:inherit;cursor:pointer">ابدأ المرحلة</button></div>'
     +'<div style="display:flex;align-items:center;gap:.6rem;margin-top:.8rem"><div style="flex:1;height:.6rem;border-radius:999px;background:var(--surface-2,#f3ecdd);overflow:hidden"><i class="lec5-bar-fill" style="display:block;height:100%;width:0;background:#1f7a72"></i></div><span class="lec5-pct-text" style="font-weight:900;color:var(--gold,#7c5a14)">0٪</span></div>'
-    +'<details style="margin-top:.8rem"><summary style="cursor:pointer;border-radius:999px;background:var(--surface-2,#f3ecdd);padding:.55rem 1rem;font-weight:900">فصول المرحلة بالترتيب (15)</summary>'
+    +'<details style="margin-top:.8rem"><summary style="cursor:pointer;border-radius:999px;background:var(--surface-2,#f3ecdd);padding:.55rem 1rem;font-weight:900">فصول المرحلة بالترتيب (١٥)</summary>'
     +'<ol style="display:grid;gap:.4rem;margin:.8rem 0 0;padding:0;list-style:none">'+chapters+'</ol></details>';
   $(".lec5-open-btn",li).addEventListener("click",function(){openLec5();});
   $$(".lec5-chapter",li).forEach(function(b){
@@ -463,11 +470,16 @@ function normAr(t){
 }
 var L5_SEARCH=[
  [/حاسبه|تحميل الحاويات|كرتون/,"calc","حاسبة تحميل الحاويات","احسب كراتينك في حاوية ٢٠ أو ٤٠ قدم وراقب الوزن الأقصى."],
- [/مستندات|بوليصه|بوالص/,"docs","لعبة مطابقة المستندات","سبعة أنواع مستندات: طابق كل وصف بنوعه."],
+ [/مستندات|بوليصه|بوالص|جمارك|تخليص/,"docs","لعبة مطابقة المستندات","سبعة أنواع مستندات: طابق كل وصف بنوعه."],
+ [/بضائع|بضاعه/,"cargo","أنواع البضائع","عامة وحاويات وصب وحيوانات حية ودحرجة وبضائع مشروعات."],
+ [/مؤشرات|kpi/,"kpi","مؤشرات الأداء والتوصيات","زمن التسليم والتكلفة ولوحة مؤشرات تفاعلية."],
+ [/مانجو|برتقال|دراسه الحاله|منتج زراعي/,"case","دراسة الحالة: منتج زراعي","محاكاة من المزارع للمستهلك، قرار في كل محطة."],
+ [/مهام/,"tasks","المهام السبع الأساسية","امتثال وشحن وتخزين وأعمال ورقية وتتبع وقوى عاملة."],
+ [/تقنيات|tms|wms/,"tech","تقنيات مقدمي الحلول اللوجستية","TMS وWMS والتتبع والذكاء الاصطناعي."],
  [/مخزون|jit/,"stock","إدارة المخزون وJIT","خطط الدفع والجذب والجلب الفوري."],
  [/حاويات|حاويه|تحويه|تستيف/,"cont","علم التحوية والحاويات","أنواع الحاويات وأبعاد ٢٠ و٤٠ قدم وقواعد التستيف."],
  [/مخاطر/,"risk","إدارة المخاطر اللوجستية","قرارات في اختناق الميناء وارتفاع تكاليف الشحن."],
- [/لوجست|سلاسل|امداد|برغوت|7rs|باب الي باب|باب لباب|شحن دولي|خامسه|رحله الشحنه/,"journey","المنظومة اللوجستية وسلاسل الإمداد للتصدير","المحاضرة 5 كاملة: ١٥ فصل تفاعلي من المورّد للمستهلك."]
+ [/لوجست|سلاسل|سلسله|امداد|برغوت|7rs|باب الي باب|باب لباب|شحن دولي|خامسه|رحله الشحنه/,"journey","المنظومة اللوجستية وسلاسل الإمداد للتصدير","المحاضرة 5 كاملة: ١٥ فصل تفاعلي من المورّد للمستهلك."]
 ];
 function syncSearch(){
   var region=document.querySelector("div[role='region'][aria-label='نتائج البحث']");
@@ -519,6 +531,25 @@ mo.observe(document.body,{childList:true,subtree:true,characterData:true});
    finishes without a further mutation we would otherwise catch. */
 document.addEventListener("click",function(){
   setTimeout(syncLec5,0);setTimeout(syncLec5,150);setTimeout(syncLec5,450);
+},true);
+/* "ادخل امتحان المحاضرة" lands at the top of the lecture page while the
+   exam sits far below; scroll straight to it once the page renders. */
+document.addEventListener("click",function(e){
+  var b=e.target&&e.target.closest?e.target.closest("button"):null;
+  if(!b||b.textContent.trim()!=="ادخل امتحان المحاضرة")return;
+  /* Scenes above the exam keep expanding as they render, pushing the
+     heading down; keep re-aiming until it stays in view. */
+  var tries=0,stable=0;
+  var iv=setInterval(function(){
+    tries++;
+    var h=$$("h3").filter(function(x){return x.textContent.indexOf("امتحان نهاية المحاضرة")>-1;})[0];
+    if(h){
+      var top=h.getBoundingClientRect().top;
+      if(Math.abs(top-76)<140){stable++;if(stable>=2){clearInterval(iv);return;}}
+      else{stable=0;window.scrollTo(0,window.scrollY+top-76);}
+    }
+    if(tries>=16)clearInterval(iv);
+  },450);
 },true);
 syncLec5();
 
@@ -768,7 +799,7 @@ function build(){
   h+=sec("quiz",15,"اختبار المحاضرة: ١٠ أسئلة",
     "أسئلة تدريبية من محتوى المحاضرة، والإجابات مستنتجة من الشرح ومُعلّمة كده. كل إجابة معاها تفسير.",
     narr("وصلنا لآخر الرحلة. عشر أسئلة سريعة تثبّت بيها أهم أفكار المحاضرة: التعريف، المهام السبع، 7Rs، المستندات، والحاويات.")
-    +'<div id="l5-quiz-box"></div><div class="l5-detail" id="l5-quiz-score" style="display:none"></div>'
+    +'<div class="l5-detail" id="l5-quiz-progress" role="status">جاوبت ٠ من ١٠ — نتيجتك بتظهر هنا أول بأول، والنتيجة النهائية بعد آخر سؤال على طول.</div><div id="l5-quiz-box"></div><div class="l5-detail" id="l5-quiz-score" role="status" style="display:none"></div>'
     +'<div class="l5-note"><b>الخلاصة:</b> اللوجستيات عنصر حاسم للتصدير. من المورّد للمستهلك، سبع مهام وسبع قواعد وسبعة أنواع مستندات وحاوية واحدة ممكن تغيّر مصير شحنة كاملة. شكرًا د. مهندس حمدي برغوت.</div>');
 
   h+='<div class="l5-footer">المحاضرة 5 — التعريف بالمنظومة اللوجستية وسلاسل الإمداد للتصدير<br>المصدر: د. مهندس حمدي برغوت، 2026 — الأمثلة والمحاكاة توضيحية من المحتوى</div></div>';
@@ -953,9 +984,20 @@ function wire(ov){
     $$("[data-quiz]",box).forEach(function(x){x.disabled=true;if(+x.getAttribute("data-oi")===q.a)x.classList.add("right");});
     if(oi===q.a)qScore++;else b.classList.add("wrong");
     $("#l5-qf-"+qi,ov).textContent=(oi===q.a?"✅ صح. ":"❌ ")+q.w;
+    var prog=$("#l5-quiz-progress",ov);
+    if(prog)prog.textContent="جاوبت "+ar(qDone)+" من ١٠ — صح لحد دلوقتي: "+ar(qScore)+(qDone===QUIZ.length?" — خلصت الاختبار، نتيجتك النهائية تحت.":"");
     if(qDone===QUIZ.length){
-      var s=$("#l5-quiz-score",ov);s.style.display="";
-      s.innerHTML="<h3>نتيجتك: "+ar(qScore)+" من ١٠</h3><p>"+(qScore>=8?"ممتاز — المنظومة اللوجستية بقت واضحة من المورّد للمستهلك.":qScore>=5?"كويس — راجع الفصول اللي غلطت فيها وكمل.":"ارجع امشِ الرحلة من الأول، محطة محطة، وهتثبت.")+"</p>";
+      var s=$("#l5-quiz-score",ov);s.style.display="block";
+      s.innerHTML="<h3>نتيجتك النهائية: "+ar(qScore)+" من ١٠</h3><p>"+(qScore>=8?"ممتاز — المنظومة اللوجستية بقت واضحة من المورّد للمستهلك.":qScore>=5?"كويس — راجع الفصول اللي غلطت فيها وكمل.":"ارجع امشِ الرحلة من الأول، محطة محطة، وهتثبت.")+"</p><div class='l5-opts'><button type='button' class='l5-opt' id='l5-quiz-again'>العب الاختبار تاني 🔁</button></div>";
+      s.scrollIntoView({block:"center"});
+      $("#l5-quiz-again",ov).addEventListener("click",function(){
+        qScore=0;qDone=0;s.style.display="none";s.innerHTML="";
+        $$(".l5-game-q",qbox).forEach(function(box){box.removeAttribute("data-done");});
+        $$("[data-quiz]",qbox).forEach(function(x){x.disabled=false;x.classList.remove("right","wrong");});
+        $$(".l5-feed",qbox).forEach(function(x){x.textContent="";});
+        if(prog)prog.textContent="جاوبت ٠ من ١٠ — نتيجتك بتظهر هنا أول بأول، والنتيجة النهائية بعد آخر سؤال على طول.";
+        qbox.scrollIntoView({block:"start"});
+      });
     }
   });});
 }
