@@ -25,6 +25,7 @@ td,th{overflow-wrap:anywhere}
 pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
 button,a,input,select,textarea{touch-action:manipulation}
 .pb-safe{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))!important}
+li .num{white-space:nowrap;flex:0 0 auto}
 @media (max-width:640px){
   body{font-size:16px}
   .container{width:100%;max-width:100%}
@@ -238,6 +239,25 @@ button.l5-card.sel{border:2px solid #1f7a72;background:#eef7f4}
 .l5-footer{text-align:center;padding:2.5rem 1rem 1rem;color:#3c4a63;line-height:2}
 @media(max-width:900px){.l5-nav{position:static;flex-wrap:wrap;overflow-x:visible}}
 @media(max-width:640px){.l5-arrow{display:none}.l5-station{flex:1 1 30%}#lec5-home-card img{height:190px}#lec5-home-card .l5shade{display:none}#lec5-home-card .l5body{position:static;background:#14263f;padding:1.2rem 1.25rem 1.4rem}}
+html[data-theme="dark"] #lec5-overlay{background:#0c1524;color:#e8eef7}
+html[data-theme="dark"] .l5-sec>h2,html[data-theme="dark"] .l5-card h3,html[data-theme="dark"] .l5-detail h3,html[data-theme="dark"] .l5-big,html[data-theme="dark"] .l5-kpi label{color:#f0ead9}
+html[data-theme="dark"] .l5-sec .lead,html[data-theme="dark"] .l5-card p,html[data-theme="dark"] .l5-card li{color:#b9c6da}
+html[data-theme="dark"] .l5-card,html[data-theme="dark"] .l5-detail,html[data-theme="dark"] .l5-game-q,html[data-theme="dark"] .l5-kpi{background:#14213a;border-color:#2b3d5c}
+html[data-theme="dark"] .l5-nav{background:#101c30;border-bottom-color:#2b3d5c}
+html[data-theme="dark"] .l5-nav button{background:#1b2c47;color:#e8eef7;border-color:#2b3d5c}
+html[data-theme="dark"] .l5-station,html[data-theme="dark"] .l5-step,html[data-theme="dark"] .l5-tab,html[data-theme="dark"] .l5-check{background:#14213a;color:#e8eef7;border-color:#2b3d5c}
+html[data-theme="dark"] .l5-station.sel,html[data-theme="dark"] .l5-step.sel{background:#1f7a72;color:#fff}
+html[data-theme="dark"] .l5-opt{background:#1b2c47;color:#e8eef7;border-color:#2b3d5c}
+html[data-theme="dark"] .l5-note{background:#241d10;border-color:#57451c;color:#f3ead8}
+html[data-theme="dark"] .l5-footer{color:#b9c6da}
+html[data-theme="dark"] .l5-chip{background:#2b3d5c;color:#f2c66d}
+html[data-theme="dark"] button.l5-card.sel{background:#123b36}
+html[data-theme="dark"] .l5-opt.right{background:#123b36;border-color:#2ea89b;color:#9fe3d4}
+html[data-theme="dark"] .l5-opt.wrong{background:#3d1712;border-color:#d96a5b;color:#ffb4a6}
+html[data-theme="dark"] .l5-tab.sel{background:#1f7a72;color:#fff;border-color:#1f7a72}
+html[data-theme="dark"] .l5-chip.teal{background:#123b36;color:#9fe3d4}
+html[data-theme="dark"] .l5-bar,html[data-theme="dark"] .l5-progress{background:#2b3d5c}
+html[data-theme="dark"] .l5-check.done{border-color:#2ea89b}
 @media(prefers-reduced-motion:reduce){#lec5-overlay *{transition:none!important}}
 </style>
 <script>
@@ -284,6 +304,10 @@ function fixTexts(){
     t=t.replace(/٣٠ سؤالًا من المحاضرات الأربع\./g,"٣٠ سؤالًا من المحاضرات الأربع الأولى، والمحاضرة ٥ ليها اختبارها الخاص جواها (١٠ أسئلة).");
     t=t.replace(/خلصت المحاضرات الأربع(?! الأولى)/g,"خلصت المحاضرات الأربع الأولى");
     t=t.replace(/المحاضرة ([١-٤1-4]) من [٤4](?![٠-٩0-9])/g,"المحاضرة $1 من ٥");
+    /* Overall lesson count covers lectures 1-4; lecture 5's 15 chapters
+       are tracked separately, so say that instead of implying 38 is all. */
+    t=t.replace(/درسًا، وجاوبت/g,"درسًا في المحاضرات الأربع الأولى، غير فصول المحاضرة ٥ الـ١٥، وجاوبت");
+    t=t.replace(/— أربع أسئلة، رحلة واحدة\./g,"— أربع أسئلة في المحاضرات الأربع الأولى، وبعدها المحاضرة ٥: رحلة الشحنة اللوجستية من المورّد للمستهلك.");
     return t===o?null:t;
   }
   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
@@ -418,6 +442,61 @@ function syncLec5(){
     prog.remove();lec5Prog=prog;
   }
   updateLec5ProgressUI();
+  syncSearch();
+}
+/* ---------- SEARCH INTEGRATION ----------
+   The React search index only knows lectures 1-4, so a search for
+   لوجستيات/حاويات/سلاسل الإمداد never surfaced lecture 5. Inject a
+   lecture-5 result at the top when the query matches its topics. */
+function normAr(t){
+  return String(t||"").replace(/[ً-ٰٟ]/g,"").replace(/[أإآ]/g,"ا")
+    .replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase();
+}
+var L5_SEARCH=[
+ [/حاسبه|تحميل الحاويات|كرتون/,"calc","حاسبة تحميل الحاويات","احسب كراتينك في حاوية ٢٠ أو ٤٠ قدم وراقب الوزن الأقصى."],
+ [/مستندات|بوليصه|بوالص/,"docs","لعبة مطابقة المستندات","سبعة أنواع مستندات: طابق كل وصف بنوعه."],
+ [/مخزون|jit/,"stock","إدارة المخزون وJIT","خطط الدفع والجذب والجلب الفوري."],
+ [/حاويات|حاويه|تحويه|تستيف/,"cont","علم التحوية والحاويات","أنواع الحاويات وأبعاد ٢٠ و٤٠ قدم وقواعد التستيف."],
+ [/مخاطر/,"risk","إدارة المخاطر اللوجستية","قرارات في اختناق الميناء وارتفاع تكاليف الشحن."],
+ [/لوجست|سلاسل|امداد|برغوت|7rs|باب الي باب|باب لباب|شحن دولي|خامسه|رحله الشحنه/,"journey","المنظومة اللوجستية وسلاسل الإمداد للتصدير","المحاضرة ٥ كاملة: ١٥ فصل تفاعلي من المورّد للمستهلك."]
+];
+function syncSearch(){
+  var region=document.querySelector("div[role='region'][aria-label='نتائج البحث']");
+  var input=document.querySelector("input[aria-label='ابحث في المحاضرات والدروس والمشاهد والمحاكاة']");
+  if(!region||!input)return;
+  var q=normAr(input.value).trim(),hit=null,i;
+  if(q.length>=2)for(i=0;i<L5_SEARCH.length;i++)if(L5_SEARCH[i][0].test(q)){hit=L5_SEARCH[i];break;}
+  var existing=document.getElementById("lec5-search-hit");
+  var emptyP=region.querySelector("p");
+  if(!hit){
+    if(existing)existing.remove();
+    if(emptyP&&emptyP.style.display==="none")emptyP.style.display="";
+    return;
+  }
+  if(existing&&existing.getAttribute("data-chapter")!==hit[1]){existing.remove();existing=null;}
+  if(!existing){
+    existing=document.createElement("li");
+    existing.id="lec5-search-hit";existing.setAttribute("data-chapter",hit[1]);
+    existing.innerHTML='<button type="button" class="w-full rounded-2xl bg-[var(--surface)] p-3.5 text-right" style="border:2px solid #1f7a72"><span class="text-sm font-bold text-[var(--dim)]">محاضرة · المحاضرة ٥ — اللوجستيات</span><span class="mt-1 block font-extrabold">'+hit[2]+'</span><span class="mt-0.5 block text-sm leading-relaxed text-[var(--dim)]">'+hit[3]+'</span></button>';
+    (function(chapter){
+      existing.querySelector("button").addEventListener("click",function(){
+        var close=document.querySelector("button[aria-label='إغلاق البحث']");
+        if(close)close.click();
+        openLec5At(chapter);
+      });
+    })(hit[1]);
+  }
+  var ul=region.querySelector("ul");
+  if(ul){
+    if(existing.parentElement!==ul)ul.insertBefore(existing,ul.firstChild);
+    else if(ul.firstChild!==existing)ul.insertBefore(existing,ul.firstChild);
+  }else{
+    if(emptyP)emptyP.style.display="none";
+    if(existing.parentElement!==region){
+      var nul=document.createElement("ul");nul.className="grid gap-2";
+      nul.appendChild(existing);region.insertBefore(nul,region.firstChild);
+    }
+  }
 }
 function queueSync(){
   if(syncQueued)return;
@@ -656,7 +735,7 @@ function build(){
     +'<div class="box"><b id="l5-o-fill">—</b><span>نسبة استغلال الحجم</span></div></div>'
     +'<p id="l5-c-msg" style="margin:.9rem 0 0"></p><div class="l5-viz" id="l5-c-viz" aria-hidden="true"></div>'
     +'<p style="color:#cdbf9f;line-height:1.9;margin:.7rem 0 0">كل مربع صغير = كرتونة واحدة في طبقة الأرضية (لحد ٤٠٠ مربع للعرض). الحساب على الأبعاد الداخلية من المحاضرة ومن غير تدوير الكرتونة.</p></div>'
-    +'<h3 style="margin:1.6rem 0 .3rem;color:#14263f">قواعد تستيف الحاويات — علّم على كل قاعدة فهمتها</h3>'
+    +'<h3 style="margin:1.6rem 0 .3rem">قواعد تستيف الحاويات — علّم على كل قاعدة فهمتها</h3>'
     +'<p class="lead" id="l5-stow-count">أنجزت ٠ من ٩ قواعد</p>'
     +STOW.map(function(s){return '<button type="button" class="l5-check l5-stow"><span class="box">✓</span><span>'+s+'</span></button>';}).join(""));
 
@@ -670,7 +749,7 @@ function build(){
     +'<label>الشفافية والتتبع <span class="l5-chip teal" id="l5-k3v">٥٠٪</span></label><input type="range" id="l5-k3" min="0" max="100" value="50">'
     +'<label>رضا العميل <span class="l5-chip teal" id="l5-k4v">٥٠٪</span></label><input type="range" id="l5-k4" min="0" max="100" value="50">'
     +'<div class="l5-score"><div class="l5-big" id="l5-k-score">٥٠٪</div><div id="l5-k-msg" style="font-weight:900;line-height:1.9"></div><div class="l5-bar"><i id="l5-k-bar"></i></div></div>'
-    +'<p style="color:#3c4a63;line-height:1.9">لوحة توضيحية للتدريب على فكرة المؤشرات؛ مؤشرا المحاضرة الأساسيان: زمن التسليم والتكلفة. <span class="l5-chip">توضيح</span></p></div>'
+    +'<p style="line-height:1.9">لوحة توضيحية للتدريب على فكرة المؤشرات؛ مؤشرا المحاضرة الأساسيان: زمن التسليم والتكلفة. <span class="l5-chip">توضيح</span></p></div>'
     +'<div class="l5-grid"><div class="l5-card"><span class="l5-num">١</span><h3>تخطيط</h3><p>خطط لكل حاجة مقدمًا: شحن وتخزين ومخزون ومسارات بديلة.</p></div>'
     +'<div class="l5-card"><span class="l5-num">٢</span><h3>تكنولوجيا</h3><p>TMS وWMS وتتبع لحظي وذكاء اصطناعي يحوّلوا القرار من تخمين لمعلومة.</p></div>'
     +'<div class="l5-card"><span class="l5-num">٣</span><h3>شراكات</h3><p>علاقات قوية مع الموردين والعملاء ومقدمي الخدمات تصنع سلسلة متماسكة.</p></div></div>');
@@ -699,7 +778,7 @@ function wire(ov){
   });
   $$("[data-goto]",ov).forEach(function(b){b.addEventListener("click",function(){
     var el=document.getElementById(b.getAttribute("data-goto"));
-    if(el)ov.scrollTo({top:el.offsetTop-110,behavior:"auto"});
+    if(el)ov.scrollTo({top:el.offsetTop-128,behavior:"auto"});
   });});
   function pick(sel,attr,fn){
     $$(sel,ov).forEach(function(b){b.addEventListener("click",function(){
@@ -806,7 +885,11 @@ function wire(ov){
     var l=parseFloat($("#l5-c-l",ov).value),b=parseFloat($("#l5-c-b",ov).value),
         h=parseFloat($("#l5-c-h",ov).value),w=parseFloat($("#l5-c-w",ov).value);
     var msg=$("#l5-c-msg",ov);
-    if(!(l>0&&b>0&&h>0)||isNaN(w)||w<0){msg.innerHTML="<span class='l5-warn'>دخّل أبعاد ووزن صحيحة أكبر من صفر.</span>";return;}
+    if(!(l>0&&b>0&&h>0)||!(w>0)){
+      ["l5-o-long","l5-o-wide","l5-o-high","l5-o-total","l5-o-weight","l5-o-fill"].forEach(function(id){$("#"+id,ov).textContent="—";});
+      $("#l5-c-viz",ov).innerHTML="";
+      msg.innerHTML="<span class='l5-warn'>دخّل أبعاد ووزن صحيحة أكبر من صفر.</span>";return;
+    }
     var nl=Math.floor(L/l),nb=Math.floor(B/b),nh=Math.floor(H/h);
     var total=nl*nb*nh,weight=total*w,fill=total*l*b*h/1e6/vol*100;
     $("#l5-o-long",ov).textContent=ar(nl);
@@ -866,24 +949,25 @@ function wire(ov){
     }
   });});
 }
+var lec5Opened=false;
 function openLec5(){
   build();
   var ov=$("#lec5-overlay");
   ov.classList.add("open");
   document.documentElement.style.overflow="hidden";
-  ov.scrollTop=0;
+  if(!lec5Opened){ov.scrollTop=0;lec5Opened=true;}
 }
 function openLec5At(id){
   openLec5();
   var ov=$("#lec5-overlay"),el=document.getElementById("l5-"+id);
-  if(ov&&el)ov.scrollTop=Math.max(0,el.offsetTop-110);
+  if(ov&&el)ov.scrollTop=Math.max(0,el.offsetTop-128);
 }
 function closeLec5(){
   var ov=$("#lec5-overlay");
   if(ov)ov.classList.remove("open");
   document.documentElement.style.overflow="";
 }
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLec5();});
+document.addEventListener("keydown",function(e){var ov=$("#lec5-overlay");if(e.key==="Escape"&&ov&&ov.classList.contains("open"))closeLec5();});
 window.__openLecture5=openLec5;
 })();
 </script>
